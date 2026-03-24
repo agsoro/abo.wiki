@@ -58,12 +58,12 @@ ABO uses a code-based workflow engine (`WorkflowEngine.cs`) to route issues thro
 
 ## 5. Release Flow
 
-**Role**: Product Manager  
+**Role**: Release Engineer / Product Manager  
 **Start State**: `check`  
-**Description**: The final validation phase. The Product Manager adds necessary final documentation to the wiki and ensures the ticket corresponds to release expectations.
+**Description**: The final validation and release phase. The Release Engineer merges the feature branch into master.
 
 **Transitions**:
-- **Documentation and release steps finished** → Goes to `done` (closes the issue).
+- **Released** → Goes to `done` (closes the issue).
 
 ---
 
