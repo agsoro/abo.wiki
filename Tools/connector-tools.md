@@ -1,0 +1,165 @@
+# Tools – Connector Tools (SpecialistAgent)
+
+Connector tools are automatically mounted during `SpecialistAgent.InitializeWorkspaceAsync()`, which is called by `ManagerAgent` before the specialist agent loop starts. All filesystem paths are confined to the checked-out issue environment's `Dir`. They are located in `Abo.Core/Tools/Connector/`.
+
+> **Note**: Which tools are actually available depends on the role's `AllowedTools` list defined in `Abo.Core/Core/AvailableRoles.cs`. See [Agents Overview – Roles](../Agents/overview.md#roles).
+
+---
+
+## Lifecycle Tools
+
+These are always available to `SpecialistAgent` regardless of role.
+
+### `complete_task`
+- **Implemented in**: `SpecialistAgent.HandleCompleteTaskAsync`
+- **Description**: Marks the current task in your checked-out issue as completed and updates its status. This will also terminate your session.
+- **Parameters**:
+  - `resultNotes` (string, **required**) – A detailed summary of the work performed, results, and any context needed by the next agent. These notes are automatically added as a comment to the issue.
+  - `keyword` (string, optional) – If the current step leads to a decision gateway with multiple possible next steps, provide a keyword matching the condition name of the path to take.
+- **Behavior**: Uses the `AgentSentinels.CompleteTaskResult` (`[COMPLETE_TASK_RESULT]:`) sentinel. The `resultNotes` are returned **directly** to the caller — no extra LLM synthesis round-trip. The orchestrator detects the sentinel prefix and short-circuits the loop.
+
+### `request_ceo_help`
+- **Implemented in**: `SpecialistAgent.HandleRequestCeoHelp`
+- **Description**: Stops work and escalates a question or issue to the human CEO.
+- **Parameters**: `message` (string, **required**)
+
+---
+
+## Filesystem Tools
+
+### `read_file`
+- **Class**: `ReadFileTool`
+- **Description**: Reads the contents of a file using a relative path. Files are limited to 50KB by default.
+- **Parameters**:
+  - `relativePath` (string, **required**)
+  - `important` (bool, optional) – Set to `true` to raise the size limit to 250KB for critical files.
+
+### `write_file`
+- **Class**: `WriteFileTool`
+- **Description**: Writes content to a file (creates or overwrites).
+- **Parameters**: `relativePath`, `content`
+
+### `delete_file`
+- **Class**: `DeleteFileTool`
+- **Description**: Deletes a file from the issue directory.
+- **Parameters**: `relativePath`
+
+### `list_dir`
+- **Class**: `ListDirTool`
+- **Description**: Lists the contents of a directory.
+- **Parameters**: `relativePath`
+
+### `mkdir`
+- **Class**: `MkDirTool`
+- **Description**: Creates a new directory in the issue.
+- **Parameters**: `relativePath`
+
+### `search_regex`
+- **Class**: `SearchRegexTool`
+- **Description**: Searches for a regex pattern within filenames and file contents across the specified directory. Useful for finding code patterns, usages, or content across multiple files.
+- **Parameters**:
+  - `searchPath` (string) – Relative path to search within. Use `'.'` or empty string for the issue root.
+  - `pattern` (string) – A valid .NET regular expression pattern.
+  - `limitLinesPerFile` (integer, optional) – Maximum number of matching lines returned per file. Defaults to `10`.
+- **Returns**: A list of files with matching lines (file path + line number + content). If a filename itself matches the pattern, it is also flagged.
+- **Limits**: Results per file are capped at `limitLinesPerFile` lines and at 10 KB of output per file.
+
+---
+
+## Shell Tools
+
+### `git`
+- **Class**: `GitTool`
+- **Description**: Executes a git command in the issue directory. The word `git` must **not** be included in the arguments.
+- **Parameters**: `arguments`
+
+### `dotnet`
+- **Class**: `DotnetTool`
+- **Description**: Executes a .NET CLI command in the issue directory. The word `dotnet` must **not** be included in the arguments.
+- **Parameters**: `arguments`
+
+### `python`
+- **Class**: `PythonTool`
+- **Description**: Runs a Python command in the issue directory. The word `python` must **not** be included in the arguments. Uses the system's `python` executable (must be in PATH).
+- **Parameters**: `arguments` (string) – e.g., `script.py`, `-m pytest`, `-m venv .venv`, `-m pip install -r requirements.txt`
+
+---
+
+## HTTP Tool
+
+### `http_get`
+- **Class**: `HttpGetTool`
+- **Description**: Sends an HTTP GET request to the specified URL and returns the HTTP status code and response body. Response is limited to 100 KB.
+- **Parameters**:
+  - `url` (string, **required**) – Must start with `http://` or `https://`.
+  - `headers` (object, optional) – Key-value pairs, e.g. `{ "Authorization": "Bearer token" }`.
+  - `timeoutSeconds` (integer, optional) – Default: `30`. Maximum: `120`.
+- **Security**:
+  - **SSRF Protection**: Loopback and RFC-1918 private IPs are blocked.
+  - **Schema Restriction**: Only `http://` and `https://` are allowed.
+  - **Response Cap**: Body truncated at 100 KB.
+  - **Header Injection Prevention**: System headers cannot be overridden.
+  - **Timeout Cap**: Maximum 120 seconds.
+
+---
+
+## Issue Tracker Tools
+
+### `list_issues`
+- **Class**: `ListIssuesTool`
+- **Description**: Lists open issues from the configured issue tracker (e.g., GitHub).
+- **Parameters**: `state` (optional), `labels` (optional array)
+
+### `get_issue`
+- **Class**: `GetIssueTool`
+- **Description**: Retrieves the details of a specific issue by ID, optionally including comments.
+- **Parameters**: `issueId`, `includeDetails` (bool, optional)
+
+### `create_issue`
+- **Class**: `CreateIssueTool`
+- **Description**: Creates a new issue, feature request, or bug report. Maps `type` and `size` to issue tracker labels automatically.
+- **Parameters**: `title`, `body`, `type`, `size` (optional)
+
+### `add_issue_comment`
+- **Class**: `AddIssueCommentTool`
+- **Description**: Adds a comment to an existing issue.
+- **Parameters**: `issueId`, `body`
+
+---
+
+## Wiki Tools
+
+### `get_wiki_page`
+- **Class**: `GetWikiPageTool`
+- **Description**: Retrieves the contents of a wiki page.
+- **Parameters**: `pathOrId` – For filesystem/GitHub wiki: relative markdown file path. For XpectoLive: the Page ID.
+
+### `create_wiki_page`
+- **Class**: `CreateWikiPageTool`
+- **Description**: Creates a new wiki page.
+- **Parameters**: `title`, `content`, `parentPathOrId` (optional)
+
+### `update_wiki_page`
+- **Class**: `UpdateWikiPageTool`
+- **Description**: Updates the contents of an existing wiki page. **Warning: Overwrites entirely.**
+- **Parameters**: `pathOrId`, `content`
+
+### `move_wiki_page`
+- **Class**: `MoveWikiPageTool`
+- **Description**: Moves (and optionally renames) an existing wiki page to a new parent location.
+- **Parameters**:
+  - `pathOrId` (string, **required**) – For filesystem wiki: relative markdown file path. For XpectoLive: the Page ID.
+  - `newPathOrParentId` (string, **required**) – For filesystem wiki: relative path of target parent directory. For XpectoLive: the target parent Page ID. Use empty string for root.
+  - `newTitle` (string, optional) – New title for the page. For filesystem wiki, this also determines the new filename slug.
+- **Behavior by connector**:
+  - **FileSystemWikiConnector** / **GitHubWikiConnector**: Uses `File.Move` to relocate the `.md` file; creates the target directory if it does not exist; commits and pushes with message `"Move wiki page: {source} -> {dest}"`.
+  - **XpectoLiveWikiConnector**: Delegates to `_client.MovePageAsync`. If `newTitle` is provided, additionally calls `UpdatePageDraftAsync` + `PublishPageDraftAsync`.
+
+### `search_wiki`
+- **Class**: `SearchWikiTool`
+- **Description**: Searches for content or titles in the configured wiki.
+- **Parameters**: `query`
+
+---
+
+*See also: [Tools Overview](overview.md) | [SpecialistAgent](../Agents/specialist-agent.md) | [Connectors](../Architecture/connectors.md)*
