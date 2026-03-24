@@ -147,3 +147,11 @@ foreach (var issue in group)
 - Issue #42 — `CronjobAutoStartService` was introduced here; see wiki page `cronjob-autostart-open-work-issue-42.md`.
 - `GetOpenWorkTool.cs` — Reference for the `env:` label extraction pattern.
 - `ListActiveIssuesTool.cs` — Reference for the `env:` label extraction pattern.
+
+---
+## QA Notes
+✅ Verified implementation details.
+- Code implemented in `Abo.Pm/Program.cs` and `Abo.Pm/Services/CronjobAutoStartService.cs`.
+- Logic correctly resolves `envName` and handles missing environment with `?`.
+- Build and tests pass.
+- All product requirements fulfilled.
