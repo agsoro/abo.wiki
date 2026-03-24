@@ -58,7 +58,7 @@ Stops work and escalates to the human CEO.
 
 Connector tools are mounted automatically during `InitializeWorkspaceAsync()` and are accessible after initialization. All paths are confined to the checked-out environment's `Dir`.
 
-> Which tools are available depends on the role's `AllowedTools` list. See [Roles](agents-overview#roles).
+> Which tools are available depends on the role's `AllowedTools` list. See [Roles Reference](roles-reference).
 
 ### Filesystem & Shell
 | Tool | Description |
@@ -81,6 +81,8 @@ Connector tools are mounted automatically during `InitializeWorkspaceAsync()` an
 | `get_issue` | Retrieve a specific issue by ID (with or without comments). |
 | `create_issue` | Create a new issue, feature, or bug. |
 | `add_issue_comment` | Add a comment to an existing issue. |
+| `update_issue` | Update the title and/or body of an existing issue. |
+| `create_sub_issue` | Create a sub-issue linked to a parent issue. |
 
 ### Wiki
 | Tool | Description |
@@ -103,4 +105,4 @@ Connector tools are mounted automatically during `InitializeWorkspaceAsync()` an
 
 ---
 
-*See also: [ManagerAgent](agents-manager-agent) | [Connector Tools Reference](tools-connector) | [Workflows](workflows-overview)*
+*See also: [ManagerAgent](agents-manager-agent) | [Connector Tools Reference](tools-connector) | [Roles Reference](roles-reference) | [Workflows](workflows-overview)*

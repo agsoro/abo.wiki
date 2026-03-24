@@ -88,4 +88,4 @@ The `WorkflowEngine` (`Abo.Core/Core/WorkflowEngine.cs`) resolves the current wo
 
 ---
 
-*See also: [Roles Reference](agents-overview#roles) | [ManagerAgent](agents-manager-agent) | [SpecialistAgent](agents-specialist-agent)*
+*See also: [Roles Reference](roles-reference) | [ManagerAgent](agents-manager-agent) | [SpecialistAgent](agents-specialist-agent)*

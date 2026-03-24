@@ -46,13 +46,15 @@ The primary connector for filesystem and shell operations. It is instantiated au
 | `get_issue` | `GetIssueTool` | Retrieve a specific issue by ID |
 | `create_issue` | `CreateIssueTool` | Create a new issue |
 | `add_issue_comment` | `AddIssueCommentTool` | Add a comment to an issue |
+| `update_issue` | `UpdateIssueTool` | Update issue title and/or body |
+| `create_sub_issue` | `CreateSubIssueTool` | Create a sub-issue linked to a parent |
 | `get_wiki_page` | `GetWikiPageTool` | Retrieve a wiki page |
 | `create_wiki_page` | `CreateWikiPageTool` | Create a new wiki page |
 | `update_wiki_page` | `UpdateWikiPageTool` | Update an existing wiki page |
 | `move_wiki_page` | `MoveWikiPageTool` | Move/rename a wiki page |
 | `search_wiki` | `SearchWikiTool` | Search the configured wiki |
 
-> **Note:** Role-based tool restrictions apply. Each role's `AllowedTools` list determines which connector tools are available. See [SpecialistAgent](agents-specialist-agent) and [Roles](agents-overview#roles).
+> **Note:** Role-based tool restrictions apply. Each role's `AllowedTools` list determines which connector tools are available. See [Roles Reference](roles-reference).
 
 ---
 

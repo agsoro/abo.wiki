@@ -30,7 +30,8 @@ ABO is a lightweight, privacy-first AI orchestration platform for automating iss
 
 ### Tools
 - [Overview](tools-overview) — IAboTool pattern, security model
-- [Global Tools](tools-general) — Tools available to all agents
+- [Global Tools](tools-general) — Tools available to ManagerAgent
+- [PMO Tools](tools-pmo) — Issue management tools (update_issue, create_sub_issue)
 - [Connector Tools](tools-connector) — All SpecialistAgent connector tools
 
 ### Configuration
@@ -43,8 +44,9 @@ ABO is a lightweight, privacy-first AI orchestration platform for automating iss
 - [Application Services](services-application) — SessionService, UserService, StartupStatusService
 - [Integrations](services-integrations) — MattermostClient, XpectoLiveClient, XpectoLiveWikiClient
 
-### Workflows
-- [Overview](workflows-overview) — All 5 workflow phases, roles, transitions
+### Reference
+- [Workflows](workflows-overview) — All 5 workflow phases, roles, transitions
+- [Roles Reference](roles-reference) — Authoritative per-role tool lists and system prompts
 
 ---
 

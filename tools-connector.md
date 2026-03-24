@@ -1,8 +1,8 @@
 # Tools – Connector Tools (SpecialistAgent)
 
-Connector tools are automatically mounted during `SpecialistAgent.InitializeWorkspaceAsync()`, which is called by `ManagerAgent` before the specialist agent loop starts. All filesystem paths are confined to the checked-out issue environment's `Dir`. They are located in `Abo.Core/Tools/Connector/`.
+Connector tools are automatically mounted during `SpecialistAgent.InitializeWorkspaceAsync()`, which is called by `ManagerAgent` before the specialist agent loop starts. All filesystem paths are confined to the checked-out issue environment's `Dir`. They are located in `Abo.Pm/Tools/Connector/`.
 
-> **Note**: Which tools are actually available depends on the role's `AllowedTools` list defined in `Abo.Core/Core/AvailableRoles.cs`. See [Agents Overview – Roles](agents-overview#roles).
+> **Note**: Which tools are actually available depends on the role's `AllowedTools` list defined in `Abo.Core/Core/AvailableRoles.cs`. See [Roles Reference](roles-reference) for the full per-role tool list.
 
 ---
 
@@ -125,6 +125,26 @@ These are always available to `SpecialistAgent` regardless of role.
 - **Description**: Adds a comment to an existing issue.
 - **Parameters**: `issueId`, `body`
 
+### `update_issue`
+- **Class**: `UpdateIssueTool`
+- **Description**: Updates the title and/or body of an existing issue. Use this to standardize issue titles to the format `type: component: reason` (5–15 words) and rephrase the body to a concise, technical description.
+- **Parameters**:
+  - `issueId` (string, **required**) – The ID or number of the issue to update.
+  - `title` (string, optional) – New title for the issue.
+  - `body` (string, optional) – New body/description for the issue.
+- **Roles with access**: `Role_Productmanager`
+
+### `create_sub_issue`
+- **Class**: `CreateSubIssueTool`
+- **Description**: Creates a new sub-issue linked to a parent issue. The sub-issue automatically inherits the parent's project and environment label. A `parent: <id>` label is added for tracking, and GitHub's native sub-issue link is established where available.
+- **Parameters**:
+  - `parentIssueId` (string, **required**) – The numeric ID of the parent issue.
+  - `title` (string, **required**) – The title of the sub-issue.
+  - `body` (string, **required**) – The detailed body description.
+  - `type` (string, **required**) – The type: `bug`, `feature`, `task`.
+  - `size` (string, optional) – Relative size estimate: `S`, `M`, `L`.
+- **Roles with access**: `Role_Architect`
+
 ---
 
 ## Wiki Tools
@@ -162,4 +182,4 @@ These are always available to `SpecialistAgent` regardless of role.
 
 ---
 
-*See also: [Tools Overview](tools-overview) | [SpecialistAgent](agents-specialist-agent) | [Connectors](architecture-connectors)*
+*See also: [Tools Overview](tools-overview) | [PMO Tools](tools-pmo) | [SpecialistAgent](agents-specialist-agent) | [Roles Reference](roles-reference) | [Connectors](architecture-connectors)*

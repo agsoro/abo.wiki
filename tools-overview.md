@@ -47,7 +47,7 @@ The tool execution model ensures the AI has **no direct access** to databases or
 
 ### Role-Based Tool Filtering
 
-For `SpecialistAgent`, the active role's `AllowedTools` list restricts which connector tools are actually available. See [Roles Reference](agents-overview#roles).
+For `SpecialistAgent`, the active role's `AllowedTools` list restricts which connector tools are actually available. See [Roles Reference](roles-reference).
 
 ---
 
@@ -56,9 +56,9 @@ For `SpecialistAgent`, the active role's `AllowedTools` list restricts which con
 | Category | Location | Description |
 |---|---|---|
 | **Global Tools** | `Abo.Pm/Tools/` | Available to `ManagerAgent` and the agent supervisor |
-| **Connector Tools** | `Abo.Core/Tools/Connector/` | Mounted for `SpecialistAgent` via `InitializeWorkspaceAsync()` |
+| **Connector Tools** | `Abo.Pm/Tools/Connector/` | Mounted for `SpecialistAgent` via `InitializeWorkspaceAsync()` |
 | **Lifecycle Tools** | `SpecialistAgent` (inline) | `complete_task`, `request_ceo_help` — always available to `SpecialistAgent` |
 
 ---
 
-*See also: [Global Tools](tools-general) | [Connector Tools](tools-connector) | [Agents Overview](agents-overview)*
+*See also: [Global Tools](tools-general) | [PMO Tools](tools-pmo) | [Connector Tools](tools-connector) | [Roles Reference](roles-reference) | [Agents Overview](agents-overview)*
