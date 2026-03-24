@@ -49,4 +49,4 @@ Requires `Integrations:Mattermost:BaseUrl` and `Integrations:Mattermost:BotToken
 
 ---
 
-*See also: [Application Services](application-services.md) | [Integrations](integrations.md) | [Configuration – Environments](../Configuration/environments.md)*
+*See also: [Application Services](services-application) | [Integrations](services-integrations) | [Configuration – Environments](configuration-environments)*

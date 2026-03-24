@@ -47,7 +47,7 @@ The tool execution model ensures the AI has **no direct access** to databases or
 
 ### Role-Based Tool Filtering
 
-For `SpecialistAgent`, the active role's `AllowedTools` list restricts which connector tools are actually available. See [Roles Reference](../Agents/overview.md#roles).
+For `SpecialistAgent`, the active role's `AllowedTools` list restricts which connector tools are actually available. See [Roles Reference](agents-overview#roles).
 
 ---
 
@@ -61,4 +61,4 @@ For `SpecialistAgent`, the active role's `AllowedTools` list restricts which con
 
 ---
 
-*See also: [Global Tools](global-tools.md) | [Connector Tools](connector-tools.md) | [Agents Overview](../Agents/overview.md)*
+*See also: [Global Tools](tools-general) | [Connector Tools](tools-connector) | [Agents Overview](agents-overview)*

@@ -52,7 +52,7 @@ The primary connector for filesystem and shell operations. It is instantiated au
 | `move_wiki_page` | `MoveWikiPageTool` | Move/rename a wiki page |
 | `search_wiki` | `SearchWikiTool` | Search the configured wiki |
 
-> **Note:** Role-based tool restrictions apply. Each role's `AllowedTools` list determines which connector tools are available. See [SpecialistAgent](../Agents/specialist-agent.md) and [Roles](../Agents/overview.md#roles).
+> **Note:** Role-based tool restrictions apply. Each role's `AllowedTools` list determines which connector tools are available. See [SpecialistAgent](agents-specialist-agent) and [Roles](agents-overview#roles).
 
 ---
 
@@ -104,4 +104,4 @@ The `http_get` tool enforces a multi-layered security model via `HttpGetSecurity
 
 ---
 
-*See also: [Connector Tools Reference](../Tools/connector-tools.md) | [Environments Configuration](../Configuration/environments.md)*
+*See also: [Connector Tools Reference](tools-connector) | [Environments Configuration](configuration-environments)*

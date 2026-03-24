@@ -59,4 +59,4 @@ Application services are singleton services that provide core business logic and
 
 ---
 
-*See also: [Background Services](background-services.md) | [Integrations](integrations.md) | [Web API](../Architecture/web-api.md)*
+*See also: [Background Services](services-background) | [Integrations](services-integrations) | [Web API](architecture-web-api)*

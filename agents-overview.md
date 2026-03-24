@@ -60,4 +60,4 @@ Roles are defined in `Abo.Core/Core/AvailableRoles.cs` (authoritative source). E
 
 ---
 
-*See also: [ManagerAgent](manager-agent.md) | [SpecialistAgent](specialist-agent.md) | [Workflows](../Workflows/overview.md)*
+*See also: [ManagerAgent](agents-manager-agent) | [SpecialistAgent](agents-specialist-agent) | [Workflows](workflows-overview)*

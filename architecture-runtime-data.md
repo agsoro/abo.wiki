@@ -74,4 +74,4 @@ The `/Data/` directory (located under `bin/{config}/net9.0/Data/` at runtime) co
 
 ---
 
-*See also: [Environments Configuration](../Configuration/environments.md) | [Web API](web-api.md)*
+*See also: [Environments Configuration](configuration-environments) | [Web API](architecture-web-api)*

@@ -7,7 +7,7 @@ ABO is a lightweight, privacy-first AI orchestration platform for automating iss
 ## Quick Start
 
 1. **Clone the repository** and ensure all dependencies are present.
-2. **Configure** secrets and environments (see [Configuration](Configuration/appsettings.md)).
+2. **Configure** secrets and environments (see [Configuration](configuration-appsettings)).
 3. **Run** the application: `dotnet run --project Abo.Pm`
 4. **Test**: `dotnet test Abo.sln`
 5. Access the **Web UI** at `http://localhost:{port}/` or connect via **Mattermost**.
@@ -17,34 +17,34 @@ ABO is a lightweight, privacy-first AI orchestration platform for automating iss
 ## Documentation
 
 ### Architecture
-- [Overview](Architecture/overview.md) — Agent loop, lightweight vs MCP, data privacy
-- [Connectors](Architecture/connectors.md) — LocalWorkspaceConnector, wiki/issue tracker connectors, SSRF protection
-- [Runtime Data](Architecture/runtime-data.md) — `/Data/` folder structure and key files
-- [Web API](Architecture/web-api.md) — All REST endpoints with request/response schemas
-- [Directory Structure](Architecture/directory-structure.md) — Code directory overview
+- [Overview](architecture-overview) — Agent loop, lightweight vs MCP, data privacy
+- [Connectors](architecture-connectors) — LocalWorkspaceConnector, wiki/issue tracker connectors, SSRF protection
+- [Runtime Data](architecture-runtime-data) — `/Data/` folder structure and key files
+- [Web API](architecture-web-api) — All REST endpoints with request/response schemas
+- [Directory Structure](architecture-directory-structure) — Code directory overview
 
 ### Agents
-- [Overview](Agents/overview.md) — AgentSupervisor, IAgent, agent selection
-- [ManagerAgent](Agents/manager-agent.md) — Project Lead / delegation workflow
-- [SpecialistAgent](Agents/specialist-agent.md) — Role-based worker, lifecycle, connector tools
+- [Overview](agents-overview) — AgentSupervisor, IAgent, agent selection
+- [ManagerAgent](agents-manager-agent) — Project Lead / delegation workflow
+- [SpecialistAgent](agents-specialist-agent) — Role-based worker, lifecycle, connector tools
 
 ### Tools
-- [Overview](Tools/overview.md) — IAboTool pattern, security model
-- [Global Tools](Tools/global-tools.md) — Tools available to all agents
-- [Connector Tools](Tools/connector-tools.md) — All SpecialistAgent connector tools
+- [Overview](tools-overview) — IAboTool pattern, security model
+- [Global Tools](tools-general) — Tools available to all agents
+- [Connector Tools](tools-connector) — All SpecialistAgent connector tools
 
 ### Configuration
-- [appsettings](Configuration/appsettings.md) — Config keys and setup
-- [Secrets](Configuration/secrets.md) — Secret management, user-secrets, env vars
-- [Environments](Configuration/environments.md) — environments.json, wiki types, issue tracker config
+- [appsettings](configuration-appsettings) — Config keys and setup
+- [Secrets](configuration-secrets) — Secret management, user-secrets, env vars
+- [Environments](configuration-environments) — environments.json, wiki types, issue tracker config
 
 ### Services
-- [Background Services](Services/background-services.md) — MattermostListenerService, CronjobAutoStartService, EnvironmentValidationService
-- [Application Services](Services/application-services.md) — SessionService, UserService, StartupStatusService
-- [Integrations](Services/integrations.md) — MattermostClient, XpectoLiveClient, XpectoLiveWikiClient
+- [Background Services](services-background) — MattermostListenerService, CronjobAutoStartService, EnvironmentValidationService
+- [Application Services](services-application) — SessionService, UserService, StartupStatusService
+- [Integrations](services-integrations) — MattermostClient, XpectoLiveClient, XpectoLiveWikiClient
 
 ### Workflows
-- [Overview](Workflows/overview.md) — All 5 workflow phases, roles, transitions
+- [Overview](workflows-overview) — All 5 workflow phases, roles, transitions
 
 ---
 

@@ -88,4 +88,4 @@ ABO integrates with external platforms via typed `HttpClient` services. HTTP inf
 
 ---
 
-*See also: [Background Services](background-services.md) | [Application Services](application-services.md) | [Configuration – Secrets](../Configuration/secrets.md) | [Architecture – Connectors](../Architecture/connectors.md)*
+*See also: [Background Services](services-background) | [Application Services](services-application) | [Configuration – Secrets](configuration-secrets) | [Architecture – Connectors](architecture-connectors)*

@@ -58,4 +58,4 @@ ABO automatically logs all AI API requests and responses to a JSONL file:
 
 ---
 
-*See also: [Secrets & Integrations](secrets.md) | [Environments Configuration](environments.md)*
+*See also: [Secrets & Integrations](configuration-secrets) | [Environments Configuration](configuration-environments)*

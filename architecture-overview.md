@@ -68,4 +68,4 @@ This pattern prevents LLM tools from being bloated with authentication and HTTP 
 
 ---
 
-*See also: [Connectors](connectors.md) | [Runtime Data](runtime-data.md) | [Web API](web-api.md) | [Directory Structure](directory-structure.md)*
+*See also: [Connectors](architecture-connectors) | [Runtime Data](architecture-runtime-data) | [Web API](architecture-web-api) | [Directory Structure](architecture-directory-structure)*

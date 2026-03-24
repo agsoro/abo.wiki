@@ -85,4 +85,4 @@ Named `HttpClient` instances (e.g., `"XpectoLiveClient"`, `"MattermostClient"`) 
 
 ---
 
-*See also: [appsettings Configuration](appsettings.md) | [Environments Configuration](environments.md) | [Services – Integrations](../Services/integrations.md)*
+*See also: [appsettings Configuration](configuration-appsettings) | [Environments Configuration](configuration-environments) | [Services – Integrations](services-integrations)*

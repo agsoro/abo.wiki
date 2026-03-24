@@ -56,4 +56,4 @@ When `delegate_task` is called:
 
 ---
 
-*See also: [SpecialistAgent](specialist-agent.md) | [Agents Overview](overview.md) | [Workflows](../Workflows/overview.md)*
+*See also: [SpecialistAgent](agents-specialist-agent) | [Agents Overview](agents-overview) | [Workflows](workflows-overview)*

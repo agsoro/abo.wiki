@@ -127,4 +127,4 @@ ABO serves static files from `wwwroot/`:
 
 ---
 
-*See also: [Architecture Overview](overview.md) | [Services](../Services/background-services.md)*
+*See also: [Architecture Overview](architecture-overview) | [Services](services-background)*

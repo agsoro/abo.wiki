@@ -93,4 +93,4 @@ Located at `Data/Environments/environments.json` (relative to the `Abo.Pm` worki
 
 ---
 
-*See also: [Architecture – Runtime Data](../Architecture/runtime-data.md) | [Architecture – Connectors](../Architecture/connectors.md) | [Secrets Configuration](secrets.md)*
+*See also: [Architecture – Runtime Data](architecture-runtime-data) | [Architecture – Connectors](architecture-connectors) | [Secrets Configuration](configuration-secrets)*

@@ -46,4 +46,4 @@ Global tools are C# services registered in `Program.cs` and are available to the
 
 ---
 
-*See also: [Tools Overview](overview.md) | [Connector Tools](connector-tools.md) | [ManagerAgent](../Agents/manager-agent.md)*
+*See also: [Tools Overview](tools-overview) | [Connector Tools](tools-connector) | [ManagerAgent](agents-manager-agent)*

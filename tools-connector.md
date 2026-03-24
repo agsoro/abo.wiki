@@ -2,7 +2,7 @@
 
 Connector tools are automatically mounted during `SpecialistAgent.InitializeWorkspaceAsync()`, which is called by `ManagerAgent` before the specialist agent loop starts. All filesystem paths are confined to the checked-out issue environment's `Dir`. They are located in `Abo.Core/Tools/Connector/`.
 
-> **Note**: Which tools are actually available depends on the role's `AllowedTools` list defined in `Abo.Core/Core/AvailableRoles.cs`. See [Agents Overview – Roles](../Agents/overview.md#roles).
+> **Note**: Which tools are actually available depends on the role's `AllowedTools` list defined in `Abo.Core/Core/AvailableRoles.cs`. See [Agents Overview – Roles](agents-overview#roles).
 
 ---
 
@@ -162,4 +162,4 @@ These are always available to `SpecialistAgent` regardless of role.
 
 ---
 
-*See also: [Tools Overview](overview.md) | [SpecialistAgent](../Agents/specialist-agent.md) | [Connectors](../Architecture/connectors.md)*
+*See also: [Tools Overview](tools-overview) | [SpecialistAgent](agents-specialist-agent) | [Connectors](architecture-connectors)*
