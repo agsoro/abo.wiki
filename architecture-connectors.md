@@ -14,7 +14,7 @@ The primary connector for filesystem and shell operations. It is instantiated au
 [SpecialistAgent]
   ↓ connector tools bound to environment Dir
 [LocalWorkspaceConnector]
-  ↓ read_file / write_file / git / dotnet / python / search_regex / http_get ...
+  ↓ read_file / write_file / git / dotnet / python / shell / search_regex / http_get ...
 [Filesystem (confined to Dir) / External HTTP (SSRF-protected)]
 ```
 
@@ -40,6 +40,7 @@ The primary connector for filesystem and shell operations. It is instantiated au
 | `git` | `GitTool` | Execute git commands |
 | `dotnet` | `DotnetTool` | Execute .NET CLI commands |
 | `python` | `PythonTool` | Execute Python commands |
+| `shell` | `ShellTool` | Execute named shell commands (e.g., pyenv) |
 | `search_regex` | `SearchRegexTool` | Search for regex patterns across files and filenames |
 | `http_get` | `HttpGetTool` | Send HTTP GET requests (SSRF-protected, 100 KB cap) |
 | `list_issues` | `ListIssuesTool` | List open issues from the issue tracker |
