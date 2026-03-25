@@ -51,7 +51,7 @@ ABO uses a code-based workflow engine (`WorkflowEngine.cs`) to route issues thro
 > **Note**: The QA role does **not** have `write_file`, `delete_file`, or `mkdir` in its `AllowedTools` — code changes are not permitted during review.
 
 **Transitions**:
-- **Should the solution be rejected?** → Goes back to `work` (returns to the developer).
+- **Should the solution be rejected?** → Goes back to `planned` (returns to the Architect for re-planning).
 - **Solution accepted** → Goes to `check`.
 
 ---
