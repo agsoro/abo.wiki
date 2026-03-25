@@ -118,7 +118,11 @@ These are always available to `SpecialistAgent` regardless of role.
 ### `create_issue`
 - **Class**: `CreateIssueTool`
 - **Description**: Creates a new issue, feature request, or bug report. Maps `type` and `size` to issue tracker labels automatically.
-- **Parameters**: `title`, `body`, `type`, `size` (optional)
+- **Parameters**:
+  - `title` (string, **required**) – The title of the issue.
+  - `body` (string, **required**) – The detailed body description of the issue.
+  - `type` (string, **required**) – The issue type. Must be one of: `feature`, `bug`, `improvement`, `task`, `chore`. Invalid values are rejected with an error.
+  - `size` (string, optional) – Relative size estimate: `S`, `M`, `L`.
 
 ### `add_issue_comment`
 - **Class**: `AddIssueCommentTool`
@@ -127,12 +131,12 @@ These are always available to `SpecialistAgent` regardless of role.
 
 ### `update_issue`
 - **Class**: `UpdateIssueTool`
-- **Description**: Updates the title, body, and/or type of an existing issue. Use this to standardize issue titles to the format `type: component: reason` (5–15 words) and rephrase the body to a concise, technical description. Also used during triage to fill or correct the `type` label.
+- **Description**: Updates the title, body, and/or type label of an existing issue. Use this to standardize issue titles to the format `type: component: reason` (5–15 words), rephrase the body, and correct the issue type during triage.
 - **Parameters**:
   - `issueId` (string, **required**) – The ID or number of the issue to update.
   - `title` (string, optional) – New title for the issue.
   - `body` (string, optional) – New body/description for the issue.
-  - `type` (string, optional, enum) – Set or correct the issue type label. Allowed values: `feature`, `bug`, `improvement`, `task`, `chore`. Used during triage to fill a missing or invalid type. Replaces any existing `type: *` label while preserving all other labels.
+  - `type` (string, optional) – Correct or set the issue type label. Must be one of: `feature`, `bug`, `improvement`, `task`, `chore`. Invalid values are rejected with an error. Replaces any existing `type: *` label while preserving all other labels.
 - **Roles with access**: `Role_Productmanager`
 
 ### `create_sub_issue`
@@ -142,7 +146,7 @@ These are always available to `SpecialistAgent` regardless of role.
   - `parentIssueId` (string, **required**) – The numeric ID of the parent issue.
   - `title` (string, **required**) – The title of the sub-issue.
   - `body` (string, **required**) – The detailed body description.
-  - `type` (string, **required**) – The type: `bug`, `feature`, `task`.
+  - `type` (string, **required**) – The issue type. Must be one of: `feature`, `bug`, `improvement`, `task`, `chore`. Invalid values are rejected with an error.
   - `size` (string, optional) – Relative size estimate: `S`, `M`, `L`.
 - **Roles with access**: `Role_Architect`
 
