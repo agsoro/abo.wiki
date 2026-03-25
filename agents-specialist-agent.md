@@ -24,9 +24,23 @@ The `SpecialistAgent` lifecycle is fully managed by `ManagerAgent`:
 1. `ManagerAgent` instantiates `SpecialistAgent` with role title, systemPrompt, and allowedTools.
 2. `SpecialistAgent.InitializeWorkspaceAsync()` is called automatically — no `checkout_task` needed.
 3. `Orchestrator.RunAgentLoopAsync(specialist, ...)` executes the specialist's loop.
-4. Agent calls `complete_task` with `resultNotes` (and optionally `keyword`).
-5. `resultNotes` are posted as an issue comment; the issue advances to the next workflow step.
-6. `[COMPLETE_TASK_RESULT]:` sentinel is detected — loop terminates immediately (no extra LLM call).
+4. Agent calls `complete_task` with `resultNotes` (and optionally `keyword`), **or** calls `postpone_task` to suspend work gracefully.
+5. On `complete_task`: `resultNotes` are posted as an issue comment; the issue advances to the next workflow step. `[COMPLETE_TASK_RESULT]:` sentinel detected — loop terminates immediately.
+6. On `postpone_task`: `contextNotes` are posted as an issue comment; issue state is **unchanged**; `[POSTPONE_TASK_RESULT]:` sentinel detected — loop terminates immediately. Next agent session can resume from the context comment.
+
+---
+
+## Loop-Limit Behaviour
+
+The Orchestrator enforces a maximum of **200 loops** per agent session. At **loop 180 (90% threshold)**, a warning message is injected into the LLM's context, instructing it to choose one of three exit strategies:
+
+| Option | Action | Outcome |
+|---|---|---|
+| **A — Commit** | Call `complete_task` with partial `resultNotes` | Workflow advances normally |
+| **B — Postpone** | Optionally call `create_sub_issue`, then call `postpone_task` with `contextNotes` | Issue stays in current step; context comment posted for next session |
+| **C — Discard** | Call `postpone_task` with a note explaining why work is discarded | Same as postpone |
+
+If the LLM ignores the warning and all 200 loops are exhausted, the existing fallback `"Error: Max agent loops reached."` is returned (no regression).
 
 ---
 
@@ -44,6 +58,17 @@ Marks the current task as completed and advances the workflow. **Terminates the 
 
 > `resultNotes` are returned **directly** to the caller — no extra LLM synthesis call is made.  
 > Do **not** call `add_issue_comment` to duplicate the resultNotes content — it is added automatically.
+
+### `postpone_task`
+Suspends work on the current task **without advancing the workflow**. Posts a context comment and exits the agent session gracefully. **Terminates the agent session.**
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `contextNotes` | string | ✅ Yes | Detailed summary posted as an issue comment. Must include: what was completed, what sub-issues were created (with IDs), and what remains with guidance for the next agent. |
+
+> The issue `stepId`, `state`, and labels are left **completely unchanged** after `postpone_task`.  
+> The `[POSTPONE_TASK_RESULT]:` sentinel is detected by the Orchestrator, which returns `[POSTPONED] <contextNotes>` to the caller.  
+> Use `create_sub_issue` before calling `postpone_task` to decompose remaining work into smaller, scoped tasks.
 
 ### `request_ceo_help`
 Stops work and escalates to the human CEO.
@@ -99,10 +124,10 @@ Connector tools are mounted automatically during `InitializeWorkspaceAsync()` an
 
 1. **Get Issue**: Read the issue via `issueId` provided in your instructions.
 2. **Execute**: Use tools to perform your work. All relative paths root in the checked-out directory.
-3. **Complete**: Call `complete_task` with `resultNotes`. If there are multiple next steps (decision gateway), also provide `keyword` matching the condition name.
+3. **Complete**: Call `complete_task` with `resultNotes`. If there are multiple next steps (decision gateway), also provide `keyword` matching the condition name. If approaching the loop limit and cannot complete, call `postpone_task` instead.
 
 **Security rule**: Do not attempt to bypass relative path confinement.
 
 ---
 
-*See also: [ManagerAgent](agents-manager-agent) | [Connector Tools Reference](tools-connector) | [Roles Reference](roles-reference) | [Workflows](workflows-overview)*
+*See also: [ManagerAgent](agents-manager-agent) | [Connector Tools Reference](tools-connector) | [Roles Reference](roles-reference) | [Workflows](workflows-overview) | [Solution Plan #167 — Graceful Loop-Limit Handling](issue-167-graceful-loop-limit-handling-specialist-agent)*
