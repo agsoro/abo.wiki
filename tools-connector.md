@@ -80,8 +80,17 @@ These are always available to `SpecialistAgent` regardless of role.
 
 ### `python`
 - **Class**: `PythonTool`
-- **Description**: Runs a Python command in the issue directory. The word `python` must **not** be included in the arguments. Uses the system's `python` executable (must be in PATH).
+- **Description**: Runs a Python command in the issue directory. The word `python` must **not** be included in the arguments. Uses `python` on Windows (`Os: "win"`) or `python3` on Linux/macOS (`Os: "linux"` / `Os: "mac"`).
 - **Parameters**: `arguments` (string) – e.g., `script.py`, `-m pytest`, `-m venv .venv`, `-m pip install -r requirements.txt`
+
+### `shell`
+- **Class**: `ShellTool`
+- **Description**: Runs a named shell command (e.g., `pyenv`, `bash`, `npm`) in the project directory. Use for pyenv version management, running scripts, or tools not covered by `git`, `dotnet`, or `python`.
+- **Parameters**:
+  - `command` (string, **required**) – The executable/command name (e.g., `"pyenv"`, `"bash"`).
+  - `arguments` (string, **required**) – Arguments to pass to the command (e.g., `"install 3.11.9"`, `"local 3.11.9"`, `"versions"`).
+- **Note**: Does NOT invoke a shell interpreter — passes the command directly to `Process`. Safe from shell injection.
+- **Roles**: `Developer`, `QA` only.
 
 ---
 
