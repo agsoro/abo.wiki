@@ -10,6 +10,8 @@ Located at `Data/Environments/environments.json` (relative to the `Abo.Pm` worki
 
 ### Example Configuration
 
+#### Windows
+
 ```json
 [
   {
@@ -36,6 +38,37 @@ Located at `Data/Environments/environments.json` (relative to the `Abo.Pm` worki
   }
 ]
 ```
+
+#### Linux
+
+```json
+[
+  {
+    "Name": "abo",
+    "Type": "local",
+    "Os": "linux",
+    "Technology": "python",
+    "Dir": "/home/user/repos/abo",
+    "IssueTracker": {
+      "Type": "github",
+      "Owner": "agsoro",
+      "Repository": "abo",
+      "ProjectTitles": {
+        "planned": "planned",
+        "requested": "requested",
+        "release-current": "release 1.1",
+        "release-next": "release 1.2"
+      }
+    },
+    "Wiki": {
+      "Type": "github",
+      "RootPath": "agsoro/abo"
+    }
+  }
+]
+```
+
+> **POSIX paths (Linux/macOS):** On Linux/macOS, `Dir` must use POSIX absolute paths (e.g., `/home/user/repos/abo`). No drive letters, no backslashes.
 
 ### Fields
 
