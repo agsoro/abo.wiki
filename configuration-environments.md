@@ -16,6 +16,7 @@ Located at `Data/Environments/environments.json` (relative to the `Abo.Pm` worki
     "Name": "abo",
     "Type": "local",
     "Os": "win",
+    "Technology": "dotnet",
     "Dir": "C:\\src\\agsoro\\abo",
     "IssueTracker": {
       "Type": "github",
@@ -38,14 +39,32 @@ Located at `Data/Environments/environments.json` (relative to the `Abo.Pm` worki
 
 ### Fields
 
-| Field | Description |
-|---|---|
-| `Name` | Environment identifier (referenced by issue labels like `env: abo`) |
-| `Type` | Environment type (currently `local`) |
-| `Os` | Operating system hint (`win`, `linux`, `mac`) |
-| `Dir` | Absolute path to the repository root on the local filesystem |
-| `IssueTracker` | Issue tracker configuration (see below) |
-| `Wiki` | Wiki configuration (see below) |
+| Field | Required | Description |
+|---|---|---|
+| `Name` | ✅ | Environment identifier (referenced by issue labels like `env: abo`) |
+| `Type` | ✅ | Environment type (currently `local`) |
+| `Os` | ✅ | Operating system hint (`win`, `linux`, `mac`) |
+| `Technology` | ✅ | Technology stack of the environment's projects. Controls which runtime tools agents can use. See below. |
+| `Dir` | ✅ | Absolute path to the repository root on the local filesystem |
+| `IssueTracker` | ✅ | Issue tracker configuration (see below) |
+| `Wiki` | optional | Wiki configuration (see below) |
+
+---
+
+## Technology Field
+
+The `Technology` field is **mandatory**. It tells the `SpecialistAgent` which runtime tools to make available, reducing LLM noise by only presenting relevant tools.
+
+| Value | Description | Tools mounted |
+|---|---|---|
+| `dotnet` | .NET projects only | `dotnet` |
+| `python` | Python projects only | `python`, `shell` |
+| `node` | Node.js projects only | `shell` |
+| `mixed` | Multi-technology projects | `dotnet`, `python`, `shell` |
+
+> Non-runtime tools (`git`, `read_file`, `write_file`, `list_dir`, `mkdir`, `search_regex`, `http_get`, issue tracker and wiki tools) are always available regardless of `Technology`.
+
+**Startup enforcement:** `EnvironmentValidationService` validates the `Technology` field at startup. A missing or invalid value logs an error and is reported to the CEO in the startup greeting.
 
 ---
 
