@@ -127,11 +127,12 @@ These are always available to `SpecialistAgent` regardless of role.
 
 ### `update_issue`
 - **Class**: `UpdateIssueTool`
-- **Description**: Updates the title and/or body of an existing issue. Use this to standardize issue titles to the format `type: component: reason` (5–15 words) and rephrase the body to a concise, technical description.
+- **Description**: Updates the title, body, and/or type of an existing issue. Use this to standardize issue titles to the format `type: component: reason` (5–15 words) and rephrase the body to a concise, technical description. Also used during triage to fill or correct the `type` label.
 - **Parameters**:
   - `issueId` (string, **required**) – The ID or number of the issue to update.
   - `title` (string, optional) – New title for the issue.
   - `body` (string, optional) – New body/description for the issue.
+  - `type` (string, optional, enum) – Set or correct the issue type label. Allowed values: `feature`, `bug`, `improvement`, `task`, `chore`. Used during triage to fill a missing or invalid type. Replaces any existing `type: *` label while preserving all other labels.
 - **Roles with access**: `Role_Productmanager`
 
 ### `create_sub_issue`
