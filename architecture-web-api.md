@@ -29,6 +29,7 @@ ABO exposes a minimal REST API (ASP.NET Core Minimal APIs) and a static Web UI.
     "id": "57",
     "title": "documentation: move /Docs to the wiki",
     "typeId": "",
+    "project": "release-next",
     "currentStep": {
       "stepId": "planned",
       "stepName": "Solution Planning",
@@ -40,6 +41,8 @@ ABO exposes a minimal REST API (ASP.NET Core Minimal APIs) and a static Web UI.
   }
 ]
 ```
+
+> **Note**: The `project` field was added as part of issue #180 (Dashboard feature). Values: `requested`, `release-current`, `release-next`, `planned`, or empty.
 
 ---
 
@@ -120,6 +123,7 @@ ABO serves static files from `wwwroot/`:
 | Path | Description |
 |------|-------------|
 | `/` or `/index.html` | Main Chat UI |
+| `/dashboard/index.html` | Environment Dashboard (lifecycle overview + live agent status) |
 | `/agents/index.html` | Agent / session overview |
 | `/open-work/index.html` | Open work dashboard |
 | `/llm-traffic/index.html` | LLM traffic log viewer |
