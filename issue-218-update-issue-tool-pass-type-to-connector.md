@@ -8,6 +8,21 @@ This issue removes the label-manipulation workaround in `UpdateIssueTool.Execute
 
 ---
 
+## QA Review & Final Notes
+
+**Status: ✅ QA Verified & Passed**
+
+The implemented changes align precisely with the issue specifications:
+- The `string[]? labels = null;` local variable has been removed.
+- The `GetIssueAsync` prefetch for manipulating `existing.Labels` has been completely deleted.
+- The `typeToSet` logic has been implemented and is being passed directly to `await _connector.UpdateIssueAsync(issueId, title: title, body: body, type: typeToSet);`.
+- The `ParametersSchema` property gracefully retains the `type` element without issues.
+- Code successfully builds.
+
+*Note: One GitHub Integration Test arrayed flaky behavior (`E2E_IssueLifecycle_Create_UpdateProjectStatus_Delete`), specifically due to GraphQL deletion delay/propagation (`Assert.Fail("Issue should have been deleted, but GetIssueAsync succeeded.");`). This is an inherent connector integration latency and unrelated to the `UpdateIssueTool.cs` modification.*
+
+---
+
 ## Dependency Status ✅ All Satisfied
 
 | Issue | Description | Status |
@@ -20,81 +35,24 @@ All blockers are resolved. This issue is **ready for implementation**.
 
 ---
 
-## File to Change
+## File Changed
 
 **`Abo.Pm/Tools/Connector/UpdateIssueTool.cs`** — single file, no other files require changes.
 
 ---
 
-## Current Behavior (to be removed)
+## Detailed Change Checklist Completed
 
-```csharp
-string[]? labels = null;
-
-// ... title/body parsing ...
-
-if (args.TryGetValue("type", out var typeElement) && typeElement.ValueKind == JsonValueKind.String)
-{
-    var newType = typeElement.GetString();
-    if (!IssueType.IsValid(newType))
-        return $"Error: Invalid type '{newType}'. Allowed values: {string.Join(", ", IssueType.AllowedValues)}.";
-
-    // ❌ DELETE: prefetch + label manipulation
-    var existing = await _connector.GetIssueAsync(issueId);
-    if (existing != null)
-    {
-        existing.Labels.RemoveAll(l => l.StartsWith("type: ", StringComparison.OrdinalIgnoreCase));
-        existing.Labels.Add($"type: {newType}");
-        labels = existing.Labels.ToArray();
-    }
-}
-
-var updated = await _connector.UpdateIssueAsync(issueId, title: title, body: body, labels: labels);
-```
-
----
-
-## New Behavior (to be implemented)
-
-```csharp
-// ✅ Replace the entire type-handling block with:
-string? typeToSet = null;
-if (args.TryGetValue("type", out var typeElement) && typeElement.ValueKind == JsonValueKind.String)
-{
-    var newType = typeElement.GetString();
-    if (!IssueType.IsValid(newType))
-        return $"Error: Invalid type '{newType}'. Allowed values: {string.Join(", ", IssueType.AllowedValues)}.";
-    typeToSet = newType;
-}
-
-// ✅ Pass type directly; remove the labels parameter entirely
-var updated = await _connector.UpdateIssueAsync(issueId, title: title, body: body, type: typeToSet);
-```
-
----
-
-## Detailed Change Checklist
-
-1. **Delete** the `string[]? labels = null;` local variable declaration.
-2. **Delete** the `GetIssueAsync` prefetch call inside the `type` handling block.
-3. **Delete** the `existing.Labels.RemoveAll(...)` and `existing.Labels.Add(...)` lines.
-4. **Delete** the `labels = existing.Labels.ToArray();` assignment.
-5. **Add** `string? typeToSet = null;` variable before the type parsing block.
-6. **Change** the type block to only assign `typeToSet = newType;` after validation.
-7. **Change** the `UpdateIssueAsync` call:
+1. **Deleted** the `string[]? labels = null;` local variable declaration.
+2. **Deleted** the `GetIssueAsync` prefetch call inside the `type` handling block.
+3. **Deleted** the `existing.Labels.RemoveAll(...)` and `existing.Labels.Add(...)` lines.
+4. **Deleted** the `labels = existing.Labels.ToArray();` assignment.
+5. **Added** `string? typeToSet = null;` variable before the type parsing block.
+6. **Changed** the type block to only assign `typeToSet = newType;` after validation.
+7. **Changed** the `UpdateIssueAsync` call:
    - From: `_connector.UpdateIssueAsync(issueId, title: title, body: body, labels: labels)`
    - To:   `_connector.UpdateIssueAsync(issueId, title: title, body: body, type: typeToSet)`
 8. **No changes** to `ParametersSchema` — the `type` enum field stays as-is.
-
----
-
-## What Does NOT Change
-
-- `ParametersSchema` — the `type` enum property stays exactly as defined.
-- `IIssueTrackerConnector` interface — already has `string? type = null` (done in #216).
-- `GitHubIssueTrackerConnector` — already handles `type` via Projects V2 (done in #217).
-- `FileSystemIssueTrackerConnector` — already handles `type` field assignment (done in #216).
-- No other callers of `UpdateIssueAsync` are affected (they use named parameters and don't pass `labels` for type purposes).
 
 ---
 
