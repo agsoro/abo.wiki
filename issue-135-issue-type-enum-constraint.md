@@ -1,5 +1,9 @@
 # Issue #135 — Issue Type: Enforce Limited Value List
 
+> **Update (Issue #188)**: The label-based type storage described here has been superseded. As of #188, issue type is now stored in a dedicated GitHub Projects V2 single-select field named `"Type"`. Labels are no longer used for type. `IssueRecord.Type` is now a first-class property populated from the Projects V2 field. See [issue-188-persist-issue-type-in-dedicated-field](issue-188-persist-issue-type-in-dedicated-field) for full details.
+
+---
+
 ## Summary
 
 The `type` field used when creating and updating issues is currently a free-form string. This allows agents to use arbitrary, inconsistent type labels (e.g. `"task"`, `"chore"`, `"enhancement"`). This document specifies the technical plan to enforce a canonical, limited set of allowed values.
@@ -109,7 +113,7 @@ type = new
 
 **Description**: Update to mention `type` can be corrected during triage.
 
-**ExecuteAsync**: Read the `type` argument and, if provided, pass it to `UpdateIssueAsync` via label manipulation. Specifically:
+**ExecuteAsync** *(original label-based approach, superseded by #188 — see update note above)*: Read the `type` argument and, if provided, pass it to `UpdateIssueAsync` via label manipulation. Specifically:
 - Fetch the existing issue labels
 - Remove any existing `type: *` label
 - Add the new `type: <value>` label
@@ -133,13 +137,15 @@ if (args.TryGetValue("type", out var typeElement) && typeElement.ValueKind == Js
 }
 ```
 
-Then pass `labels` to `UpdateIssueAsync`.
+> **Note**: This label manipulation approach was superseded by #188. `type` is now passed directly as a parameter to `UpdateIssueAsync`, which writes to the Projects V2 `"Type"` field. No label manipulation is performed.
 
 ---
 
-### 5. Update `IIssueTrackerConnector.UpdateIssueAsync` — No Interface Change Required
+### 5. Update `IIssueTrackerConnector.UpdateIssueAsync` — No Interface Change Required *(at time of #135)*
 
 The existing `UpdateIssueAsync(string issueId, ..., string[]? labels = null, ...)` already accepts a `labels` array, so label-based type updates can flow through the existing interface without modification.
+
+> **Note**: As of #188, a `string? type = null` parameter was added directly to `UpdateIssueAsync` (both interface and implementation), superseding the label-based approach.
 
 ---
 
@@ -182,7 +188,7 @@ Update the documentation for `create_issue`, `create_sub_issue`, and `update_iss
 
 - All changes are isolated to `Abo.Pm` (tool layer) and `Abo.Core/Contracts` (shared model). No infrastructure or connector changes required.
 - The `@enum` keyword in the JSON schema object communicates the constraint directly to the LLM, which is the primary enforcement mechanism. Runtime validation is a secondary defense.
-- The `UpdateIssueTool` label manipulation requires a `GetIssueAsync` fetch to preserve other existing labels. This is a single extra API call per update and is acceptable.
+- The `UpdateIssueTool` label manipulation requires a `GetIssueAsync` fetch to preserve other existing labels. This is a single extra API call per update and is acceptable. *(Superseded by #188 — see update note above.)*
 - In `UpdateIssueTool`, the `labels` local variable must be introduced at the top of `ExecuteAsync` and unified with the type-update path to avoid duplication.
 
 ---
