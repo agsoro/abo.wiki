@@ -132,6 +132,7 @@ These are always available to `SpecialistAgent` regardless of role.
   - `body` (string, **required**) – The detailed body description of the issue.
   - `type` (string, **required**) – The issue type. Must be one of: `feature`, `bug`, `improvement`, `task`, `chore`. Invalid values are rejected with an error.
   - `size` (string, optional) – Relative size estimate: `S`, `M`, `L`.
+- **Type storage**: As of [#188](https://github.com/issues/188), `type` is stored as a **GitHub Projects V2 single-select field** named `"Type"` — not as a label. `IssueRecord.Type` is populated reliably on both open and closed issues via the Projects V2 enrichment pass.
 
 ### `add_issue_comment`
 - **Class**: `AddIssueCommentTool`
@@ -140,12 +141,13 @@ These are always available to `SpecialistAgent` regardless of role.
 
 ### `update_issue`
 - **Class**: `UpdateIssueTool`
-- **Description**: Updates the title, body, and/or type label of an existing issue. Use this to standardize issue titles to the format `type: component: reason` (5–15 words), rephrase the body, and correct the issue type during triage.
+- **Description**: Updates the title, body, and/or type of an existing issue. Use this to standardize issue titles to the format `type: component: reason` (5–15 words), rephrase the body, and correct the issue type during triage.
 - **Parameters**:
   - `issueId` (string, **required**) – The ID or number of the issue to update.
   - `title` (string, optional) – New title for the issue.
   - `body` (string, optional) – New body/description for the issue.
-  - `type` (string, optional) – Correct or set the issue type label. Must be one of: `feature`, `bug`, `improvement`, `task`, `chore`. Invalid values are rejected with an error. Replaces any existing `type: *` label while preserving all other labels.
+  - `type` (string, optional) – Correct or set the issue type. Must be one of: `feature`, `bug`, `improvement`, `task`, `chore`. Invalid values are rejected with an error.
+- **Type storage**: As of [#188](https://github.com/issues/188), setting `type` writes to the dedicated **GitHub Projects V2 `"Type"` single-select field** — not to GitHub issue labels. No label manipulation occurs. `IssueRecord.Type` is a first-class property populated from the Projects V2 field.
 - **Roles with access**: `Role_Productmanager`
 
 ### `create_sub_issue`
@@ -157,6 +159,7 @@ These are always available to `SpecialistAgent` regardless of role.
   - `body` (string, **required**) – The detailed body description.
   - `type` (string, **required**) – The issue type. Must be one of: `feature`, `bug`, `improvement`, `task`, `chore`. Invalid values are rejected with an error.
   - `size` (string, optional) – Relative size estimate: `S`, `M`, `L`.
+- **Type storage**: As of [#188](https://github.com/issues/188), `type` is stored as a **GitHub Projects V2 single-select field** named `"Type"` — not as a label. `IssueRecord.Type` is populated reliably on both open and closed issues via the Projects V2 enrichment pass.
 - **Roles with access**: `Role_Architect`
 
 ---
