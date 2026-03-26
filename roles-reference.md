@@ -16,7 +16,7 @@ Each role specifies:
 
 **Workflow Step**: `open` (Triage)
 
-**System Prompt Summary**: Oversees features, triages requests, and plans priorities. Does not write code or modify files directly.
+**System Prompt Summary**: Oversees features, triages requests, and plans priorities. Does not write code or modify files directly. At triage, makes a **binary decision only**: valid issues route to `release-planning`; invalid/duplicate issues route to `invalid`. Release bucket assignment is **not** done at triage — that is the Release Planner's responsibility.
 
 **Allowed Tools**:
 
@@ -30,6 +30,25 @@ Each role specifies:
 | `read_file` | Filesystem |
 | `list_dir` | Filesystem |
 | `search_wiki` | Wiki |
+
+---
+
+### `Role_Releaseplanner` — Release Planner
+
+**Workflow Step**: `release-planning` (Release Bucket Assignment)
+
+**System Prompt Summary**: Prioritizes issues from the planning backlog and assigns them to the correct release bucket. Reviews the issue in context of the current `release-current` workload and decides whether the issue belongs in `release-current`, `release-next`, or remains in `planned` (backlog). Does **not** write code or modify source files.
+
+**Allowed Tools**:
+
+| Tool | Category |
+|---|---|
+| `list_issues` | Issue Tracker |
+| `get_issue` | Issue Tracker |
+| `update_issue` | Issue Tracker (PMO) |
+| `add_issue_comment` | Issue Tracker |
+| `search_wiki` | Wiki |
+| `get_wiki_page` | Wiki |
 
 ---
 
@@ -135,6 +154,7 @@ Each role specifies:
 | RoleId | Title | Workflow Step |
 |---|---|---|
 | `Role_Productmanager` | Product Manager | `open` (Triage) |
+| `Role_Releaseplanner` | Release Planner | `release-planning` (Release Bucket Assignment) |
 | `Role_Architect` | Software Architect | `planned` (Solution Planning) |
 | `Role_Developer` | Developer | `work` (Development) |
 | `Role_QA` | QA Engineer | `review` (QA Review) |
