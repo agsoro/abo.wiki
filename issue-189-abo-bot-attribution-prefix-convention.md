@@ -102,8 +102,10 @@ After this change:
 
 ## Sub-Issues
 
-None required — the change is contained in two files, two methods each.
+Implemented via:
+- **#220** – `GitHubIssueTrackerConnector`: prefix issue comments and new issue titles
+- **#221** – `GitHubWikiConnector`: prefix wiki git commit messages
 
 ---
 
-*Assigned to: Developer | Status: ready for implementation*
+*Assigned to: QA Engineer | Status: Completed, tested and merged to main*
