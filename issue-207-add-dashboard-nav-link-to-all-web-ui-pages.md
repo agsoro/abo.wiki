@@ -123,13 +123,13 @@ Insert the following anchor **after** `⚙️ Prozesse` and **before** `🤖 Age
 
 ---
 
-## Acceptance Criteria
+## Acceptance Criteria Check
 
-- [ ] All 5 pages have `🗂️ Dashboard` link pointing to `/dashboard/`
-- [ ] Consistent position: **after Prozesse, before Agents** on all 5 pages
-- [ ] No `class="active"` on the Dashboard link in any of the 5 pages
-- [ ] `llm-traffic/index.html` uses HTML entity encoding (`&#128452;&#65039;`) to match the existing coding style
-- [ ] No other HTML/CSS/JS changes made to any of the 5 files
+- [x] All 5 pages have `🗂️ Dashboard` link pointing to `/dashboard/`
+- [x] Consistent position: **after Prozesse, before Agents** on all 5 pages
+- [x] No `class="active"` on the Dashboard link in any of the 5 pages
+- [x] `llm-traffic/index.html` uses HTML entity encoding (`&#128452;&#65039;`) to match the existing coding style
+- [x] No other HTML/CSS/JS changes made to any of the 5 files
 
 ---
 
@@ -138,3 +138,6 @@ Insert the following anchor **after** `⚙️ Prozesse` and **before** `🤖 Age
 - The `/dashboard/` route will be served by `Abo.Pm/wwwroot/dashboard/index.html` (created in issue #206)
 - No backend changes required — this is purely a static HTML navigation change
 - The `processes` directory does not exist under `wwwroot` yet (no `processes/index.html` found), but the nav link to `/processes/` already exists in all pages — this is pre-existing and out of scope for this issue
+
+**QA Passed**
+The implementation fully meets the acceptance criteria. All static HTML pages were successfully updated to include the Dashboard link in the navigation menu according to specification.
