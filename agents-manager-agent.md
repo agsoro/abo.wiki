@@ -62,23 +62,88 @@ When `delegate_task` is called:
 
 When `delegate_task` is called, ManagerAgent creates a sub-session for the SpecialistAgent. Sub-sessions follow the naming format `sub-{guid}` and run the SpecialistAgent independently within the parent session's context. This allows the system to track delegation chains and maintain a clear audit trail of which agent performed which work.
 
-### The Tracking Fix
+### Session Tracking Architecture
+
+The `SessionService` maintains session state including issue context for dashboard visibility:
+
+```
+┌─────────────────┐     delegate_task      ┌──────────────────┐
+│  ManagerAgent  │ ─────────────────────▶ │  SpecialistAgent  │
+│  (parent)      │                        │  (sub-session)    │
+└────────┬───────┘                        └────────┬─────────┘
+         │                                          │
+         │ SetCurrentIssue(sessionId, issueId)     │ SetCurrentIssue(subSessionId, issueId)
+         ▼                                          ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                        SessionService                            │
+│  ┌──────────────────────────────────────────────────────────┐   │
+│  │ _sessions: ConcurrentDictionary<string, SessionInfo>      │   │
+│  │   - sessionId: "dashboard-action-290-{timestamp}"        │   │
+│  │   - currentIssueId: "290"                                │   │
+│  │   - currentIssueTitle: "Improve dashboard feedback"       │   │
+│  │                                                              │   │
+│  │ _subSessions: ConcurrentDictionary<string, SessionInfo>    │   │
+│  │   - sessionId: "sub-{guid}"                               │   │
+│  │   - currentIssueId: "290"                                 │   │
+│  │   - currentIssueTitle: "Improve dashboard feedback"        │   │
+│  └──────────────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+### The Tracking Fix (Issue #347)
 
 Previously, SpecialistAgent sub-sessions weren't linked to issues in the dashboard's Live Agent Sessions section. The fix was implemented in `Orchestrator.RunAgentLoopAsync`, which now calls `SessionService.SetCurrentIssue()` at the start of every agent loop run. This ensures that both ManagerAgent sessions and SpecialistAgent sub-sessions are properly linked to their parent issue, enabling accurate tracking across the delegation chain.
 
-### Dashboard Visibility Improvement
+### Dashboard Visibility Improvement (Issue #352)
 
-The Live Agent Sessions section now properly shows:
-- Active sessions linked to their issue ID and title
-- Both ManagerAgent and SpecialistAgent session types
-- Sessions automatically disappear after approximately 5 minutes of inactivity
+Two improvements to the Live Agent Sessions section:
 
-This gives administrators a clear view of which agents are active on which issues at any given time.
+1. **Session Timeout Reduction**: The backend cutoff for active sessions was reduced from 24 hours to 30 minutes. This aligns with the frontend's 5-minute "live" filter and ensures only genuinely active sessions are displayed.
+
+2. **Issue Links**: Sessions now display clickable links to their associated issues. When a session has `currentIssueId` and `currentIssueTitle`, the Live Agent Sessions section shows:
+   - A clickable badge: `#ISSUE_ID: Issue Title`
+   - Clicking navigates to and highlights the issue row in the dashboard
+
+### Session Lifecycle
+
+| Phase | Session State | Dashboard Visibility |
+|-------|--------------|---------------------|
+| Action triggered | Session created with issue context | Shows in Live Agent Sessions with issue link |
+| Manager delegates | ManagerAgent session active | Shows with issue link |
+| Specialist running | Sub-session active (linked to same issue) | Shows in Live Agent Sessions |
+| Work completes | Session becomes inactive | Disappears after ~5 minutes |
+| Stale sessions | >30 minutes old | Not returned by `/api/sessions` |
+
+### Dashboard Integration
+
+The Live Agent Sessions section (`renderLiveAgentsSection()`) displays:
+
+- **Session ID** — The unique identifier (e.g., `dashboard-action-290-1705318245000` or `sub-{guid}`)
+- **Issue Link** — A clickable badge showing `#ISSUE_ID: Issue Title` when issue context is available
+- **Message Count** — Number of messages exchanged in the session
+- **Activity Time** — Relative time showing how recently the agent was active (e.g., "5s ago", "2m ago")
+
+Sessions automatically disappear from the dashboard after approximately 5 minutes of inactivity.
 
 ### Technical Reference
 
-The fix is implemented in `Abo.Core/Core/Orchestrator.cs` within the `RunAgentLoopAsync` method. The key addition is the `SessionService.SetCurrentIssue()` call that runs at the beginning of each agent loop iteration.
+The delegation session tracking is implemented across multiple components:
+
+| File | Method | Purpose |
+|------|--------|---------|
+| `Orchestrator.cs` | `RunAgentLoopAsync` | Calls `SetCurrentIssue()` at start of every agent loop |
+| `SessionService.cs` | `SetCurrentIssue(sessionId, issueId, issueTitle)` | Links session to issue context |
+| `SessionService.cs` | `GetActiveSessions()` | Returns sessions with issue context (30-min cutoff) |
+| `Program.cs` | `/api/interact` handler | Sets initial issue context when action triggered |
+| `dashboard/index.html` | `renderLiveAgentsSection()` | Displays sessions with issue links |
 
 ---
 
-*See also: [SpecialistAgent](agents-specialist-agent) | [Agents Overview](agents-overview) | [Workflows](workflows-overview)*
+## Related Documentation
+
+- [SpecialistAgent](agents-specialist-agent) — Role-based worker agent
+- [Agents Overview](agents-overview) — AgentSupervisor, IAgent, agent selection
+- [Dashboard Agent Feedback](issue-290-complete-feature-summary-dashboard-agent-feedback) — Real-time action feedback
+- [Specialist Delegation Tracking Fix](issue-347-dashboard-specialist-delegation-tracking-md) — Bug fix details
+- [Stale Sessions Fix & Issue Links](issue-352-fix-stale-live-sessions-add-issue-links) — Session timeout improvements
+- [Workflows Overview](workflows-overview) — Workflow phases and transitions
