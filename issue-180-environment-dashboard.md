@@ -146,6 +146,14 @@ Each issue row within a section:
 - If `sessionId` matches an issue ID (format `issue-{id}` or similar), also show inline issue status
 - Active session indicator: pulsing green dot (reuse `.live` class from existing pages)
 
+**Enhanced with Issue Links (Issue #352):**
+Sessions now display clickable issue links when `currentIssueId` and `currentIssueTitle` are available:
+```html
+<a href="#" onclick="navigateToIssue('290')" class="issue-link" title="Improve dashboard feedback">
+    #290: Improve dashboard feedback
+</a>
+```
+
 ### Live Indicator Dot
 
 Reuse the exact pattern from existing pages:
@@ -153,13 +161,30 @@ Reuse the exact pattern from existing pages:
 - Pulsing green animation via `@keyframes pulse`
 - Show "Live" text when any session is active within 5 minutes
 
-### Header Navigation (add to ALL existing pages)
+---
 
-All existing pages (`/`, `/agents/`, `/open-work/`, `/llm-traffic/`, `/llm-stats/`) need the new nav link added:
+## Session Timeout Behavior (Issue #352)
 
-```html
-<a href="/dashboard/">🗂️ Dashboard</a>
-```
+### Session Activity Window
+
+The Live Agent Sessions section uses a **30-minute backend cutoff** (reduced from 24 hours in Issue #352). This ensures:
+- Sessions older than 30 minutes are not returned by `/api/sessions`
+- The dashboard's frontend filter (5 minutes) aligns with expected session duration
+- More responsive memory management
+
+| Setting | Value | Purpose |
+|---------|-------|---------|
+| Backend cutoff | 30 minutes | `/api/sessions` only returns sessions from the last 30 minutes |
+| Frontend filter | 5 minutes | Dashboard displays only sessions active within 5 minutes |
+| Session timeout | 10 seconds | Actions timeout if no activity detected for 10 seconds |
+
+### Issue Links in Live Agent Sessions
+
+When a session has `currentIssueId` and `currentIssueTitle` (populated via `SessionService.SetCurrentIssue()`), the Live Agent Sessions section displays:
+- A clickable badge showing `#ISSUE_ID: Issue Title`
+- Clicking the link scrolls to the issue row in the dashboard
+
+This enables direct navigation from active agent sessions to the issues they're processing, improving traceability during delegation workflows.
 
 ---
 
@@ -288,6 +313,21 @@ Additional CSS needed for section cards:
 }
 ```
 
+### Issue Link Styling
+
+```css
+/* Issue link styling in Live Agent Sessions */
+.issue-link {
+    color: var(--blue-text);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+.issue-link:hover {
+    color: var(--text-color);
+    text-decoration: underline;
+}
+```
+
 ---
 
 ## JavaScript Architecture
@@ -371,6 +411,25 @@ function updateLiveIndicator() {
 }
 ```
 
+### Issue Navigation Helper
+
+```js
+function navigateToIssue(issueId) {
+    event.preventDefault();
+    // Find the issue row by ID and scroll to it
+    const allRows = document.querySelectorAll('.issue-row');
+    for (const row of allRows) {
+        const idSpan = row.querySelector('.issue-id');
+        if (idSpan && idSpan.textContent.includes(issueId)) {
+            row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            row.style.backgroundColor = 'rgba(59, 130, 246, 0.15)';
+            setTimeout(() => { row.style.backgroundColor = ''; }, 2000);
+            break;
+        }
+    }
+}
+```
+
 ---
 
 ## Summary Card (optional, above sections)
@@ -406,5 +465,12 @@ The new `/dashboard/` page must be added to the navigation in **all** existing p
 - No authentication
 
 ---
+
+## Related Documentation
+
+- [Dashboard Agent Feedback Feature](issue-290-complete-feature-summary-dashboard-agent-feedback) — Real-time action feedback system
+- [Dashboard Agent Feedback Technical Architecture](issue-290-dashboard-agent-feedback-technical-architecture) — Technical implementation details
+- [Specialist Delegation Tracking](issue-347-dashboard-specialist-delegation-tracking-md) — Fix for session tracking during delegation
+- [Stale Sessions Fix & Issue Links](issue-352-fix-stale-live-sessions-add-issue-links) — Session timeout and navigation improvements
 
 *See also: [Web API](architecture-web-api) | [Architecture Overview](architecture-overview)*
