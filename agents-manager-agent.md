@@ -56,4 +56,29 @@ When `delegate_task` is called:
 
 ---
 
+## Delegation Session Tracking
+
+### How Delegation Creates Sub-Sessions
+
+When `delegate_task` is called, ManagerAgent creates a sub-session for the SpecialistAgent. Sub-sessions follow the naming format `sub-{guid}` and run the SpecialistAgent independently within the parent session's context. This allows the system to track delegation chains and maintain a clear audit trail of which agent performed which work.
+
+### The Tracking Fix
+
+Previously, SpecialistAgent sub-sessions weren't linked to issues in the dashboard's Live Agent Sessions section. The fix was implemented in `Orchestrator.RunAgentLoopAsync`, which now calls `SessionService.SetCurrentIssue()` at the start of every agent loop run. This ensures that both ManagerAgent sessions and SpecialistAgent sub-sessions are properly linked to their parent issue, enabling accurate tracking across the delegation chain.
+
+### Dashboard Visibility Improvement
+
+The Live Agent Sessions section now properly shows:
+- Active sessions linked to their issue ID and title
+- Both ManagerAgent and SpecialistAgent session types
+- Sessions automatically disappear after approximately 5 minutes of inactivity
+
+This gives administrators a clear view of which agents are active on which issues at any given time.
+
+### Technical Reference
+
+The fix is implemented in `Abo.Core/Core/Orchestrator.cs` within the `RunAgentLoopAsync` method. The key addition is the `SessionService.SetCurrentIssue()` call that runs at the beginning of each agent loop iteration.
+
+---
+
 *See also: [SpecialistAgent](agents-specialist-agent) | [Agents Overview](agents-overview) | [Workflows](workflows-overview)*
