@@ -67,8 +67,39 @@ ABO exposes a minimal REST API (ASP.NET Core Minimal APIs) and a static Web UI.
 ---
 
 ### `GET /api/sessions`
-**Description**: Returns active agent sessions with history length and timestamps.  
+**Description**: Returns active agent sessions with history length, timestamps, and current issue context.  
 **Response (200)**: JSON array of session objects.
+
+```json
+[
+  {
+    "sessionId": "dashboard-action-290-1234567",
+    "messageCount": 5,
+    "lastActivity": "2024-01-15T10:30:45Z",
+    "lastRole": "assistant",
+    "currentIssueId": "290",
+    "currentIssueTitle": "improve dashboard feedback"
+  },
+  {
+    "sessionId": "web-session",
+    "messageCount": 12,
+    "lastActivity": "2024-01-15T10:25:30Z",
+    "lastRole": "user",
+    "currentIssueId": null,
+    "currentIssueTitle": null
+  }
+]
+```
+
+**Response Fields:**
+- `sessionId` (string): Unique session identifier.
+- `messageCount` (integer): Number of messages in the session history.
+- `lastActivity` (string): ISO 8601 timestamp of the most recent activity.
+- `lastRole` (string): Role of the last message (`"user"` or `"assistant"`).
+- `currentIssueId` (nullable string): ID of the issue currently being processed by this session. `null` if no issue context is set.
+- `currentIssueTitle` (nullable string): Title of the current issue for dashboard display. `null` if not provided or no issue context is set.
+
+> **Note**: The `currentIssueId` and `currentIssueTitle` fields were added as part of issues #296 and #297 (Session tracking with issue context).
 
 ---
 
@@ -96,15 +127,21 @@ ABO exposes a minimal REST API (ASP.NET Core Minimal APIs) and a static Web UI.
   "userId": "mm-user-id-123",
   "sessionId": "channel-id-abc",
   "channelId": "channel-id-abc",
-  "parentId": null
+  "parentId": null,
+  "issueId": "290",
+  "issueTitle": "improve dashboard feedback"
 }
 ```
+
+**Request Parameters:**
 - `message` (required): The user message.
 - `userName` (optional): Display name. Default: `"Web User"`.
 - `userId` (optional): Unique user ID. Default: `sessionId`.
 - `sessionId` (optional): Session/channel ID for conversation history. Default: `"web-session"`.
 - `channelId` (optional): Mattermost channel ID — when provided, a typing indicator is sent while the agent is processing.
 - `parentId` (optional): Mattermost thread/parent post ID for threading the typing indicator.
+- `issueId` (optional, string): ID of the issue this interaction is related to (e.g., `"290"`). When provided, the session is tagged with this issue context, enabling the dashboard to display real-time feedback linking the agent to the specific issue being processed.
+- `issueTitle` (optional, string): Title of the issue for dashboard display convenience. This field is optional and can be populated by the frontend; the backend primarily uses `issueId` for tracking.
 
 **Response (200)**:
 ```json
@@ -113,6 +150,8 @@ ABO exposes a minimal REST API (ASP.NET Core Minimal APIs) and a static Web UI.
 }
 ```
 **Response (400)**: If `message` is empty.
+
+> **Note**: The `issueId` and `issueTitle` parameters were added as part of issues #296 and #297 (Session tracking with issue context). Both fields are nullable for backward compatibility with existing clients.
 
 ---
 
