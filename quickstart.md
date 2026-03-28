@@ -1,0 +1,205 @@
+# Quickstart
+
+Get up and running with **ABO (Agsoro Bot Orchestrator)** in under 10 minutes. This guide walks you through the essential setup steps to start automating your issue management workflows.
+
+> **Last updated:** January 2025 | **Version:** `v1.0`
+
+---
+
+## Prerequisites
+
+Before you begin, ensure you have the following:
+
+| Requirement | Version | Notes |
+|-------------|---------|-------|
+| [.NET SDK](https://dotnet.microsoft.com/download) | `.NET 8+` | Required to run the application |
+| Git | Latest | To clone the repository |
+| Text editor | Any | VS Code recommended |
+| ✓ Linux environment | Ubuntu/Debian | For production deployments |
+
+> 🔧 **Tip:** Run `dotnet --version` in your terminal to verify .NET is installed.
+
+---
+
+## Step 1: Installation
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/agsoro/abo.git
+cd abo
+```
+
+### Build the Solution
+
+```bash
+dotnet build Abo.sln
+```
+
+> ⚠️ **Note:** Ensure all dependencies restore successfully before proceeding.
+
+### Verify Build
+
+```bash
+dotnet test Abo.sln
+```
+
+Expected output: `Build succeeded.` and tests pass with `✓` indicators.
+
+---
+
+## Step 2: Configuration
+
+### Create the Data Directory
+
+ABO requires a `Data` folder at runtime for configuration and state:
+
+```bash
+mkdir -p Abo.Pm/Data
+```
+
+### Configure Environment Settings
+
+Create `environments.json` in the `Data` folder:
+
+```json
+{
+  "EnvironmentName": "Development",
+  "WikiType": "XpectoLive",
+  "WikiBaseUrl": "https://your-wiki.example.com",
+  "IssueTrackerType": "GitHub",
+  "IssueTrackerUrl": "https://github.com/your-org/your-repo"
+}
+```
+
+### Set Up Secrets
+
+For sensitive configuration, use either:
+
+**Option A: Environment Variables**
+```bash
+export ABO_WIKI_TOKEN="your-wiki-token"
+export ABO_ISSUE_TRACKER_TOKEN="your-github-token"
+```
+
+**Option B: .NET User Secrets** (Development only)
+```bash
+dotnet user-secrets set "Wiki:Token" "your-wiki-token" --project Abo.Pm
+dotnet user-secrets set "IssueTracker:Token" "your-github-token" --project Abo.Pm
+```
+
+> 🔧 **Tip:** See [Configuration – Secrets](5-Configuration/configuration-secrets) for detailed secret management options.
+
+---
+
+## Step 3: First Run
+
+### Start the Application
+
+```bash
+dotnet run --project Abo.Pm
+```
+
+### Expected Output
+
+```
+ABO - Agsoro Bot Orchestrator
+Starting application...
+Environment: Development
+Wiki connected: ✓
+Issue Tracker connected: ✓
+Agent Supervisor initialized: ✓
+
+Application started successfully on http://localhost:5000
+```
+
+> ⚠️ **Note:** The actual port may vary. Check your `appsettings.json` for the `Urls` configuration.
+
+### Access the Web UI
+
+Open your browser and navigate to:
+```
+http://localhost:5000
+```
+
+---
+
+## Step 4: Basic Operations
+
+### Common Commands
+
+| Operation | Command | Description |
+|-----------|---------|-------------|
+| Start | `dotnet run --project Abo.Pm` | Launch the application |
+| Stop | `Ctrl+C` | Gracefully shutdown |
+| Build | `dotnet build Abo.sln` | Compile all projects |
+| Test | `dotnet test Abo.sln` | Run test suite |
+| Clean | `dotnet clean Abo.sln` | Remove build artifacts |
+
+### Issue Management
+
+- Create issues via the Web UI or Mattermost integration
+- Assign issues to agents using `@abo` commands in Mattermost
+- Monitor agent progress through the dashboard
+
+---
+
+## Step 5: Verify Setup
+
+### Health Check
+
+```bash
+curl http://localhost:5000/api/health
+```
+
+Expected response:
+```json
+{
+  "status": "healthy",
+  "environment": "Development",
+  "timestamp": "2025-01-15T10:30:00Z"
+}
+```
+
+### Test Agent Connection
+
+1. Open the Web UI
+2. Navigate to **Agents** → **Status**
+3. Verify both `ManagerAgent` and `SpecialistAgent` show **Active** status
+
+### Verify Wiki Connection
+
+```bash
+curl http://localhost:5000/api/wiki/status
+```
+
+Expected: `200 OK` with wiki connectivity confirmed.
+
+---
+
+## Troubleshooting
+
+| Issue | Solution |
+|-------|----------|
+| Build fails | Ensure .NET 8+ is installed: `dotnet --version` |
+| Wiki connection fails | Verify `environments.json` settings and API tokens |
+| Tests failing | Run `dotnet restore` before `dotnet build` |
+| Port already in use | Change port in `appsettings.json` or stop conflicting service |
+
+> 🔧 **Tip:** For detailed troubleshooting, see [Troubleshooting](8-Troubleshooting/Home).
+
+---
+
+## Next Steps
+
+Now that ABO is running, explore these resources:
+
+- 📖 **[Linux Setup Guide](1-Getting-Started/setup-linux)** — Full production setup instructions for Ubuntu/Debian
+- 🏗️ **[Architecture Overview](2-Architecture/architecture-overview)** — Understand the agent system and data flow
+- 🔧 **[Configuration Guide](5-Configuration/configuration-appsettings)** — Advanced configuration options
+- 🤖 **[Agent System](3-Agents/agents-overview)** — Learn about ManagerAgent and SpecialistAgent
+- 💬 **[Mattermost Integration](6-Services/services-integrations)** — Connect to your team chat
+
+---
+
+*Need help? Open an issue on [GitHub](https://github.com/agsoro/abo/issues) or contact the maintainers.*
