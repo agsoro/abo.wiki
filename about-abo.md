@@ -85,11 +85,50 @@ From creating issues to updating workflow states, ABO automates repetitive PM ta
 
 ---
 
+## Architecture at a Glance
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                     AgentSupervisor                              │
+│  (LLM-based agent selection)                                     │
+└────────────────────────┬────────────────────────────────────────┘
+                         │
+         ┌───────────────┴───────────────┐
+         ▼                               ▼
+┌─────────────────┐           ┌─────────────────────┐
+│  ManagerAgent  │           │   Mattermost Bot    │
+│  (Coordinator)  │           │   (User Interface)  │
+└────────┬────────┘           └─────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                     SpecialistAgent                              │
+│  (Role-based worker: Architect, Developer, QA, Release Eng.)    │
+│                                                                     │
+│  Tools: read_file, write_file, git, dotnet, python,              │
+│         get_issue, update_issue, get_wiki_page, ...               │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+---
+
 ## Learn More
 
 - **[Architecture Overview](2-Architecture/architecture-overview)** — Deep dive into agent loops, connectors, and runtime data structures
 - **[Getting Started](1-Getting-Started/Home)** — Set up ABO on your infrastructure
 - **[Tools Overview](4-Tools/tools-overview)** — Explore available automation tools and security model
+- **[Workflows Overview](7-Workflows/workflows-overview)** — Understand the five-phase workflow system
+
+---
+
+## Related Pages
+
+| Category | Page |
+|----------|------|
+| 🚀 Getting Started | [Quickstart](quickstart), [Installation](1-Getting-Started/setup-linux) |
+| 🏗️ Architecture | [Architecture Overview](2-Architecture/architecture-overview), [Agents](3-Agents/agents-overview) |
+| 📋 Workflows | [Workflows Overview](7-Workflows/workflows-overview), [Roles Reference](3-Agents/roles-reference) |
+| 🔧 Configuration | [Configuration](5-Configuration/configuration-appsettings), [Environments](5-Configuration/configuration-environments) |
 
 ---
 
