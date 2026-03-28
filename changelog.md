@@ -115,7 +115,7 @@ For more details on ABO architecture and development:
 |-------|-------------|
 | [Architecture Overview](2-Architecture/architecture-overview) | Agent loop, connectors, and technical context |
 | [Directory Structure](2-Architecture/architecture-directory-structure) | Code organization and project layout |
-| [Contributing](Project/contributing) | Developer contribution guidelines |
+| [Contributing](contributing) | Developer contribution guidelines |
 
 ---
 
