@@ -222,7 +222,7 @@ To understand the project layout better, see [Directory Structure](2-Architectur
 - [Architecture Overview](2-Architecture/architecture-overview) — Agent loop, connectors, runtime data, web API
 - [Directory Structure](2-Architecture/architecture-directory-structure) — Project structure and organization
 - [Testing Overview](1-Getting-Started/testing-overview) — Testing strategies and tools
-- [Changelog](Project/changelog) — Release history and notable changes
+- [Changelog](changelog) — Release history and notable changes
 
 ---
 
