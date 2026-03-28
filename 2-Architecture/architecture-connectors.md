@@ -34,6 +34,7 @@ The primary connector for filesystem and shell operations. It is instantiated au
 |---|---|---|
 | `read_file` | `ReadFileTool` | Read a file by relative path |
 | `write_file` | `WriteFileTool` | Write/create a file |
+| `patch_file` | `PatchFileTool` | Apply a unified diff/patch to selectively update file contents without full rewrite. |
 | `delete_file` | `DeleteFileTool` | Delete a file |
 | `list_dir` | `ListDirTool` | List directory contents |
 | `mkdir` | `MkDirTool` | Create a new directory |
