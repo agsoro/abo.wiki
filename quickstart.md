@@ -2,7 +2,7 @@
 
 Get up and running with **ABO (Agsoro Bot Orchestrator)** in under 10 minutes. This guide walks you through the essential setup steps to start automating your issue management workflows.
 
-> **Last updated:** January 2025 | **Version:** `v1.0`
+> **Last updated:** January 2025 | **Version:** `v1.2`
 
 ---
 
@@ -12,7 +12,7 @@ Before you begin, ensure you have the following:
 
 | Requirement | Version | Notes |
 |-------------|---------|-------|
-| [.NET SDK](https://dotnet.microsoft.com/download) | `.NET 8+` | Required to run the application |
+| [.NET SDK](https://dotnet.microsoft.com/download) | `.NET 9+` | Required to run the application |
 | Git | Latest | To clone the repository |
 | Text editor | Any | VS Code recommended |
 | ✓ Linux environment | Ubuntu/Debian | For production deployments |
@@ -56,36 +56,54 @@ ABO requires a `Data` folder at runtime for configuration and state:
 
 ```bash
 mkdir -p Abo.Pm/Data
+mkdir -p Abo.Pm/Data/Environments
 ```
 
 ### Configure Environment Settings
 
-Create `environments.json` in the `Data` folder:
+Create `environments.json` in the `Data/Environments` folder:
 
 ```json
-{
-  "EnvironmentName": "Development",
-  "WikiType": "XpectoLive",
-  "WikiBaseUrl": "https://your-wiki.example.com",
-  "IssueTrackerType": "GitHub",
-  "IssueTrackerUrl": "https://github.com/your-org/your-repo"
-}
+[
+  {
+    "Name": "abo",
+    "Type": "local",
+    "Os": "linux",
+    "Technology": "dotnet",
+    "Dir": "/path/to/your/abo",
+    "IssueTracker": {
+      "Type": "github",
+      "Owner": "your-org",
+      "Repository": "your-repo",
+      "ProjectTitles": {
+        "planned": "planned",
+        "requested": "requested",
+        "release-current": "release-current",
+        "release-next": "release-next"
+      }
+    },
+    "Wiki": {
+      "Type": "github",
+      "RootPath": "owner/repo"
+    }
+  }
+]
 ```
 
-### Set Up Secrets
+### Configure Secrets
 
 For sensitive configuration, use either:
 
-**Option A: Environment Variables**
+**Option A: Environment Variables** (Production)
 ```bash
-export ABO_WIKI_TOKEN="your-wiki-token"
-export ABO_ISSUE_TRACKER_TOKEN="your-github-token"
+export Integrations__GitHub__Token="your-github-token"
+export Integrations__Mattermost__BotToken="your-bot-token"
 ```
 
 **Option B: .NET User Secrets** (Development only)
 ```bash
-dotnet user-secrets set "Wiki:Token" "your-wiki-token" --project Abo.Pm
-dotnet user-secrets set "IssueTracker:Token" "your-github-token" --project Abo.Pm
+dotnet user-secrets set "Integrations:GitHub:Token" "your-github-token" --project Abo.Pm
+dotnet user-secrets set "Integrations:Mattermost:BotToken" "your-bot-token" --project Abo.Pm
 ```
 
 > 🔧 **Tip:** See [Configuration – Secrets](5-Configuration/configuration-secrets) for detailed secret management options.
@@ -157,7 +175,7 @@ Expected response:
 {
   "status": "healthy",
   "environment": "Development",
-  "timestamp": "2025-01-15T10:30:00Z"
+  "timestamp": "2025-01-20T10:30:00Z"
 }
 ```
 
@@ -181,7 +199,7 @@ Expected: `200 OK` with wiki connectivity confirmed.
 
 | Issue | Solution |
 |-------|----------|
-| Build fails | Ensure .NET 8+ is installed: `dotnet --version` |
+| Build fails | Ensure .NET 9+ is installed: `dotnet --version` |
 | Wiki connection fails | Verify `environments.json` settings and API tokens |
 | Tests failing | Run `dotnet restore` before `dotnet build` |
 | Port already in use | Change port in `appsettings.json` or stop conflicting service |
@@ -199,7 +217,16 @@ Now that ABO is running, explore these resources:
 - 🔧 **[Configuration Guide](5-Configuration/configuration-appsettings)** — Advanced configuration options
 - 🤖 **[Agent System](3-Agents/agents-overview)** — Learn about ManagerAgent and SpecialistAgent
 - 💬 **[Mattermost Integration](6-Services/services-integrations)** — Connect to your team chat
+- 📋 **[Usage Guide](usage-guide)** — Common workflows and operations
 
 ---
+
+## What's New in v1.2
+
+This release includes:
+- Expanded troubleshooting documentation
+- Improved error messages with actionable guidance
+- Enhanced wiki navigation structure
+- Integration test coverage improvements
 
 *Need help? Open an issue on [GitHub](https://github.com/agsoro/abo/issues) or contact the maintainers.*
