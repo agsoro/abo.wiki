@@ -148,7 +148,7 @@ Your input shapes the future of ABO. Here's how to get involved:
 |-------|------|
 | Architecture Overview | [2-Architecture/architecture-overview](2-Architecture/architecture-overview) |
 | Workflows Reference | [7-Workflows/workflows-overview](7-Workflows/workflows-overview) |
-| Troubleshooting Guide | [8-Troubleshooting/Home](8-Troubleshooting/Home) |
+| Troubleshooting Guide | [8-Troubleshooting/Home](8-Workflows/Home) |
 | Configuration Guide | [5-Configuration/configuration-appsettings](5-Configuration/configuration-appsettings) |
 
 ### Parked Ideas Reference
