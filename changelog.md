@@ -4,35 +4,6 @@
 
 ---
 
-## Table of Contents
-
-1. [Introduction](#introduction)
-2. [Version History](#version-history)
-3. [Release Notes](#release-notes)
-4. [Cross-References](#cross-references)
-
----
-
-## Introduction
-
-The ABO project follows [Semantic Versioning](https://semver.org/) (SemVer) to communicate meaningful changes:
-
-- **Major versions** (`x.0.0`) — Breaking changes to APIs or architecture
-- **Minor versions** (`x.x.0`) — New features, backward-compatible
-- **Patch versions** (`x.x.x`) — Bug fixes, backward-compatible
-
-Each release includes categorized change notes:
-
-| Category | Description |
-|----------|-------------|
-| `Added` | New features or capabilities |
-| `Changed` | Changes to existing functionality |
-| `Fixed` | Bug fixes |
-| `Deprecated` | Features scheduled for removal |
-| `Removed` | Features removed in this release |
-
----
-
 ## Version History
 
 | Version | Date | Status | Notes |
@@ -52,18 +23,19 @@ Each release includes categorized change notes:
 #### Added
 
 - **Troubleshooting documentation** — Expanded common issues section with documented solutions for startup and configuration problems
-- **Error message improvements** — More actionable guidance in error responses
-- **Integration test coverage expansion** — Additional test cases for connector tools
+- **Wiki documentation restructure** — Unified documentation wiki with improved navigation structure
 
 #### Changed
 
 - **Configuration validation** — Improved startup validation messages
 - **Documentation structure** — Reorganized wiki sections for better discoverability
+- **Error messages** — More actionable guidance in error responses
 
 #### Fixed
 
 - **Connector URL validation** — Enhanced SSRF protection for outbound requests
 - **Session state handling** — Fixed race conditions in concurrent operations
+- **LLM traffic logging** — Improved log ordering and consistency
 
 ---
 
@@ -77,16 +49,19 @@ Each release includes categorized change notes:
 - **Background services architecture** — CronjobAutoStartService and EnvironmentValidationService
 - **PMO Tools** — Issue management tools for SpecialistAgent (create_sub_issue, update_issue)
 - **Wiki connector** — read_wiki_page and update_wiki_page tools
+- **Release Planner role** — New workflow phase for release bucket assignment
 
 #### Changed
 
 - **Agent selection logic** — Improved ManagerAgent delegation workflow
 - **Tool security model** — Enhanced IAboTool pattern with authorization checks
+- **Open work tool** — Improved release-planning priority filtering
 
 #### Fixed
 
 - **Issue tracker connector** — Fixed pagination handling for large issue lists
 - **API endpoint errors** — Resolved request validation issues
+- **Dashboard agent feedback** — Session timeout and issue link display
 
 ---
 
@@ -107,15 +82,26 @@ Each release includes categorized change notes:
 
 ---
 
-## Cross-References
+## Versioning Policy
 
-For more details on ABO architecture and development:
+The ABO project follows [Semantic Versioning](https://semver.org/) (SemVer):
+
+| Version Type | Format | Description |
+|-------------|--------|-------------|
+| Major | `x.0.0` | Breaking changes to APIs or architecture |
+| Minor | `x.x.0` | New features, backward-compatible |
+| Patch | `x.x.x` | Bug fixes, backward-compatible |
+
+---
+
+## Cross-References
 
 | Topic | Description |
 |-------|-------------|
 | [Architecture Overview](2-Architecture/architecture-overview) | Agent loop, connectors, and technical context |
 | [Directory Structure](2-Architecture/architecture-directory-structure) | Code organization and project layout |
 | [Contributing](contributing) | Developer contribution guidelines |
+| [Quickstart](quickstart) | Getting started guide |
 
 ---
 
@@ -126,7 +112,7 @@ When preparing a new release, update this page with:
 1. Add a new row to the [Version History](#version-history) table
 2. Create a new release section with the version and date
 3. Categorize changes using `Added`, `Changed`, `Fixed`, `Deprecated`, or `Removed`
-4. Update the status badges (`latest`, `stable`, `deprecated`)
+4. Update the status badges (`latest`, `stable`)
 5. Move the previous `latest` badge to `stable`
 6. Add `Last Updated` timestamp to the page footer
 
