@@ -8,6 +8,7 @@ ABO is a lightweight, privacy-first AI orchestration platform for automating iss
 
 ### [1. Getting Started](1-Getting-Started/Home)
 New to ABO? Start here for setup guides and testing documentation.
+- [Quickstart](quickstart) — 5-step setup guide
 - [Linux Setup](1-Getting-Started/setup-linux) — Install and configure ABO on Ubuntu/Debian
 - [Testing Overview](1-Getting-Started/testing-overview) — Test suite structure and execution
 
@@ -52,6 +53,14 @@ Understand the workflow phases and transitions.
 ### [8. Troubleshooting](8-Troubleshooting/Home)
 Common issues and debugging guides.
 - [Common Issues](8-Troubleshooting/Home) — FAQ and troubleshooting tips
+
+---
+
+## For End Users
+
+User-focused guides for interacting with ABO through the Web UI and Mattermost integration.
+
+- [Usage Guide](usage-guide) — Common operations, workflows, and best practices for end users
 
 ---
 
