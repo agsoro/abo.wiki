@@ -10,7 +10,7 @@
 
 ## Quick Links
 
-[Quickstart Guide](1-Getting-Started/Home) | [Installation](1-Getting-Started/setup-linux) | [Architecture Overview](2-Architecture/architecture-overview)
+[Quickstart Guide](1-Getting-Started/Home) | [Installation](1-Getting-Started/setup-linux) | [Architecture Overview](2-Architecture/architecture-overview) | [Roadmap](Roadmap)
 
 ---
 
@@ -50,6 +50,7 @@ Want to extend or integrate ABO? Start here:
 ## Project Resources
 
 - [Changelog](changelog)
+- [Roadmap](Roadmap)
 - [Contributing](9-roadmap-roadmap-future#5-how-to-contribute)
 
 ---
@@ -72,7 +73,7 @@ Want to extend or integrate ABO? Start here:
 | Getting Started | [Home](1-Getting-Started/Home), [Quickstart](1-Getting-Started/Home#quickstart), [Installation](1-Getting-Started/setup-linux) |
 | Architecture | [Overview](2-Architecture/architecture-overview), [Agents](3-Agents/agents-overview), [Tools](4-Tools/tools-overview) |
 | Configuration & Usage | [Configuration](5-Configuration/configuration-appsettings), [Workflows](7-Workflows/workflows-overview) |
-| Support | [Troubleshooting](8-Troubleshooting/Home), [Roadmap](9-roadmap-roadmap-future) |
+| Support | [Troubleshooting](8-Troubleshooting/Home), [Roadmap](Roadmap), [Future Roadmap](9-roadmap-roadmap-future) |
 
 ---
 
