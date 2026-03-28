@@ -1,19 +1,20 @@
 # Roadmap
 
-🟨 Active Development  
+🟢 Active Development
+
 *Last updated: January 2025*
 
 ---
 
 ## Project Vision
 
-ABO (Agsoro Bot Orchestrator) aims to be the **most efficient AI-powered issue management orchestrator**. We achieve this through:
+ABO (AgSoro Bot Orchestrator) aims to be the **most efficient AI-powered issue management orchestrator**. We achieve this through:
 
-- **Privacy-first architecture** – All data processing happens locally; AI services only see anonymized summaries
-- **Intelligent automation** – AI agents handle routine tasks while humans focus on decisions  
-- **Continuous improvement** – Regular updates based on user feedback and emerging needs
+- **Privacy-first architecture** — All data processing happens locally; AI services only see anonymized summaries
+- **Intelligent automation** — AI agents handle routine tasks while humans focus on decisions
+- **Continuous improvement** — Regular updates based on user feedback and emerging needs
 
-See [Future Roadmap](./future-roadmap-abo-project) for full details.
+> 📖 See [Future Roadmap](./future-roadmap-abo-project) for full details on our strategic direction and milestones.
 
 ---
 
@@ -21,15 +22,23 @@ See [Future Roadmap](./future-roadmap-abo-project) for full details.
 
 | | |
 |---|---|
-| **Current Release** | v1.0.0 |
+| **Current Version** | 🔵 v1.0.0 |
+| **Phase** | Release +1: Stabilization & Documentation |
 | **Status** | 🔄 In Progress |
 
-### Progress
+### Progress Overview
 
 ```
 Release +1 (Stabilization & Documentation)
-[████████████████░░░░░░░░] 60%
+[██████████░░░░░░░░░░░░░░░░░] ~40%
 ```
+
+| Item | Progress |
+|------|:--------:|
+| Troubleshooting documentation expansion | 60% |
+| Error message improvements | 50% |
+| Integration test coverage | 30% |
+| Connector tool simplification | 25% |
 
 ### What's Being Worked On
 
@@ -40,53 +49,84 @@ Stabilization, documentation expansion, and addressing known pain points from th
 ## Milestone Timeline
 
 | Phase | Status | Description |
-|-------|--------|-------------|
-| **Past Releases** | ✅ Completed | v1.0.0 initial release |
-| **Current Development** | 🔄 In Progress | Release +1 stabilization & documentation |
-| **Upcoming Features** | 📋 Planned | Release +2 enhancements & integrations |
-| **Future Vision** | 🔮 Long-term | Release +3 strategic direction |
+|-------|:------:|-------------|
+| **Past Releases** | ✅ Completed | v1.0.0 initial release with core issue management |
+| **Current Development** | 🔄 In Progress | Release +1: Stabilization & documentation |
+| **Upcoming Features** | 📋 Planned | Release +2: Feature enhancements & integrations |
+| **Future Vision** | 🔮 Long-term | Release +3: Strategic expansion |
+
+### Release Timeline Overview
+
+| Release | Timeframe | Focus |
+|---------|-----------|-------|
+| **Release +1** | 1-3 months | Stabilization & Documentation |
+| **Release +2** | 3-6 months | Feature Enhancements & Integrations |
+| **Release +3** | 6-12 months | Strategic Expansion |
 
 ---
 
 ## Quick Wins & Priorities
 
-| Item | Priority | Status |
-|------|:--------:|:------:|
-| Troubleshooting documentation expansion | 🔴 High | 🔄 In Progress |
-| API documentation examples | 🟠 Medium | 📋 Planned |
-| Startup validation improvements | 🟠 Medium | 📋 Planned |
-| Configuration validation tooling | 🟠 Medium | 📋 Planned |
+### 🔴 High Priority
+
+| Item | Description | Progress |
+|------|-------------|:--------:|
+| 📚 Troubleshooting Documentation | Expand troubleshooting with documented solutions | 🔴 60% |
+| 💬 Improved Error Messages | Add actionable context to error messages | 🔴 50% |
+
+### 🟠 Medium Priority
+
+| Item | Description | Progress |
+|------|-------------|:--------:|
+| 🧪 Integration Test Coverage | Increase test coverage by 25% | 🟠 30% |
+| 🔧 Connector Tool Simplification | Simplify connector tool onboarding | 🟠 25% |
+| 📖 API Documentation Examples | Add request/response examples for all endpoints | 🟠 40% |
 
 ---
 
 ## How to Contribute to Roadmap
 
-Help shape ABO's future by contributing your ideas and priorities.
+We welcome your input to shape ABO's future! Here's how you can contribute:
 
-### Submit Your Ideas
+### Submit Ideas & Feature Requests
 
-1. Open a [GitHub Issue](https://github.com/agsoro/abo/issues) with the `roadmap` label
+1. **Open a [GitHub Issue](https://github.com/agsoro/abo/issues)** with the `roadmap` label
 2. Describe the problem you're solving or the enhancement you're proposing
 3. Include context on the user impact
 
 ### Vote on Priorities
 
 - Use **reactions** (👍/👎) on existing roadmap issues to indicate importance
-- Add labels to help categorize: `type: feature`, `type: improvement`, `type: bug`
+- Add labels to help categorize:
+  - `type: feature` – New functionality
+  - `type: improvement` – Enhancement to existing features
+  - `type: bug` – Problem to fix
+  - `priority: high/medium/low` – Urgency assessment
 
-See [full contribution guide](./future-roadmap-abo-project#5-how-to-contribute) for detailed guidelines.
+### Contribution Areas
+
+| Area | How to Contribute |
+|------|-------------------|
+| 📝 Documentation | Submit PRs to improve wiki pages |
+| 🧪 Testing | Add integration tests for new features |
+| 💡 Ideas | Participate in GitHub Discussions |
+| 🐛 Bug Reports | Include reproduction steps and environment details |
+
+> 📖 See the [full contribution guide](./future-roadmap-abo-project#5-how-to-contribute) for detailed guidelines.
 
 ---
 
 ## Related Pages
 
-| | |
-|---|---|
-| 📋 **Detailed Roadmap** | [Future Roadmap](./future-roadmap-abo-project) |
-| 🏗️ **Architecture** | [Architecture Overview](./2-Architecture/architecture-overview) |
-| 🚀 **Getting Started** | [Getting Started](./1-Getting-Started/Home) |
-| ⚙️ **Workflows** | [Workflows](./7-Workflows/workflows-overview) |
+| Category | Page |
+|----------|------|
+| 📋 Detailed Roadmap | [Future Roadmap](./future-roadmap-abo-project) |
+| 🏗️ Architecture | [Architecture Overview](./2-Architecture/architecture-overview) |
+| 🚀 Getting Started | [Getting Started](./1-Getting-Started/Home) |
+| ⚙️ Workflows | [Workflows Overview](./7-Workflows/workflows-overview) |
+| 🔧 Troubleshooting | [Troubleshooting](./8-Troubleshooting/Home) |
+| ⚙️ Configuration | [Configuration Overview](./5-Configuration/configuration-overview) |
 
 ---
 
-*Maintained by: Release team*
+*This roadmap reflects current priorities and is subject to change based on user feedback and project evolution.*
