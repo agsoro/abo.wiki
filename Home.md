@@ -1,79 +1,96 @@
-# ABO – Agsoro Bot Orchestrator Handbook
+# ABO – Agsoro Bot Orchestrator
 
 [![Project Status](https://img.shields.io/badge/Project%20Status-Active-brightgreen)](https://github.com/agsoro/abo)
 [![Version](https://img.shields.io/badge/Version-1.0.0-blue)](https://github.com/agsoro/abo/releases)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
-> **Last updated:** January 2025
+> **Last updated:** January 2025 | **Privacy-first AI orchestration for issue management**
 
 ---
 
-## Quick Links
+## 🚀 Quick Navigation
 
-[Quickstart Guide](1-Getting-Started/Home) | [Installation](1-Getting-Started/setup-linux) | [Architecture Overview](2-Architecture/architecture-overview) | [Roadmap](Roadmap)
+| [Quickstart](quickstart) | [Roadmap](roadmap) | [Installation](#-for-end-users) | [Architecture](#-for-developers) |
 
 ---
 
-## For End Users
+## 📌 Root Level Pages
+
+| Page | Purpose | Target Audience |
+|------|---------|-----------------|
+| **[Quickstart](quickstart)** | 5-step setup guide | End Users |
+| **[Roadmap](roadmap)** | Project milestones, progress | All |
+
+---
+
+## 👤 For End Users
 
 If you're using ABO to manage your project, start here:
 
-- [Installation Guide](1-Getting-Started/setup-linux)
-- [Configuration](5-Configuration/configuration-appsettings)
-- [Usage & Workflows](7-Workflows/workflows-overview)
-- [Troubleshooting](8-Troubleshooting/Home)
+| Page | Purpose |
+|------|---------|
+| **[Installation](1-Getting-Started/setup-linux)** | Prerequisites, install steps |
+| **[Configuration](5-Configuration/configuration-appsettings)** | appsettings, secrets, environments |
+| **[Usage Guide](usage-guide)** | Basic operations, common workflows |
+| **[Troubleshooting](8-Troubleshooting/Home)** | FAQ, common issues |
 
 ---
 
-## For Guests
+## 🌐 For Guests
 
 Curious about what ABO does? Start here:
 
-- [About ABO](about-abo)
-- [Architecture Overview](2-Architecture/architecture-overview)
-- [Security Model](2-Architecture/architecture-connectors#security)
+| Page | Purpose |
+|------|---------|
+| **[About ABO](about-abo)** | Overview, key features, security model |
+| **[Architecture Overview](2-Architecture/architecture-overview)** | High-level diagram, concepts |
 
 ---
 
-## For Developers
+## 👨‍💻 For Developers
 
 Want to extend or integrate ABO? Start here:
 
-- [Architecture Overview](2-Architecture/architecture-overview)
-- [Agents System](3-Agents/agents-overview)
-- [Tools Overview](4-Tools/tools-overview)
-- [Services Overview](6-Services/services-background)
-- [Workflows Overview](7-Workflows/workflows-overview)
+| Page | Purpose |
+|------|---------|
+| **[Architecture](2-Architecture/architecture-overview)** | Agent loop, connectors, runtime data |
+| **[Agents](3-Agents/agents-overview)** | ManagerAgent, SpecialistAgent |
+| **[Tools](4-Tools/tools-overview)** | IAboTool pattern, all tools |
+| **[Services](6-Services/services-background)** | Background services, integrations |
+| **[Workflows](7-Workflows/workflows-overview)** | BPMN workflow phases |
+| **[Roles Reference](3-Agents/roles-reference)** | Per-role tool lists |
+| **[Directory Structure](2-Architecture/architecture-directory-structure)** | Code organization |
 
 ---
 
-## Project Resources
+## 📦 Project
 
-- [Changelog](changelog)
-- [Contributing](contributing)
-- [Roadmap](Roadmap)
+| Page | Purpose |
+|------|---------|
+| **[Changelog](changelog)** | Version history |
+| **[Contributing](contributing)** | Dev setup, PR guidelines |
 
 ---
 
-## Appendix
-
-### Repository Layout
+## 📂 Repository Layout
 
 | Directory | Purpose |
-|---|---|
+|-----------|---------|
 | `/Abo.Pm/` | Main backend: agents, API, services, tools |
 | `/Abo.Core/` | Shared contracts, connectors, orchestrator |
 | `/Abo.Tests/` | Unit and integration tests |
 | `/Ideas/` | Experimental/parked features (Abo.Quiz, Abo.Workflow) |
 
-### Related Pages
+---
+
+## 🔗 Related Pages
 
 | Section | Pages |
 |---------|-------|
-| Getting Started | [Home](1-Getting-Started/Home), [Quickstart](1-Getting-Started/Home#quickstart), [Installation](1-Getting-Started/setup-linux) |
+| Getting Started | [Home](1-Getting-Started/Home), [Quickstart](quickstart), [Installation](1-Getting-Started/setup-linux) |
 | Architecture | [Overview](2-Architecture/architecture-overview), [Agents](3-Agents/agents-overview), [Tools](4-Tools/tools-overview) |
 | Configuration & Usage | [Configuration](5-Configuration/configuration-appsettings), [Workflows](7-Workflows/workflows-overview) |
-| Support | [Troubleshooting](8-Troubleshooting/Home), [Roadmap](Roadmap), [Future Roadmap](9-roadmap-roadmap-future) |
+| Support | [Troubleshooting](8-Troubleshooting/Home), [Roadmap](roadmap), [Future Roadmap](future-roadmap-abo-project) |
 
 ---
 
