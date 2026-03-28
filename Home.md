@@ -1,97 +1,209 @@
-# ABO – Agsoro Bot Orchestrator
+# Troubleshooting
 
-[![Project Status](https://img.shields.io/badge/Project%20Status-Active-brightgreen)](https://github.com/agsoro/abo)
-[![Version](https://img.shields.io/badge/Version-1.0.0-blue)](https://github.com/agsoro/abo/releases)
-[![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
-
-> **Last updated:** January 2025 | **Privacy-first AI orchestration for issue management**
+Common issues, error codes, and debugging guides for ABO.
 
 ---
 
-## 🚀 Quick Navigation
+## Quick Reference
 
-| [Quickstart](quickstart) | [Roadmap](roadmap) | [Installation](#-for-end-users) | [Architecture](#-for-developers) |
-
----
-
-## 📌 Root Level Pages
-
-| Page | Purpose | Target Audience |
-|------|---------|-----------------|
-| **[Quickstart](quickstart)** | 5-step setup guide | End Users |
-| **[Roadmap](roadmap)** | Project milestones, progress | All |
+| Error | Cause | Solution |
+|-------|-------|----------|
+| Build fails | .NET SDK not installed or wrong version | Run `dotnet --version`; install .NET 9 SDK if needed |
+| Wiki connection fails | Incorrect `environments.json` or missing token | Verify wiki configuration and API tokens |
+| Tests failing | Missing dependencies | Run `dotnet restore` before `dotnet build` |
+| Port already in use | Another process using the port | Change port in `appsettings.json` or stop conflicting service |
+| Agent not responding | Session timeout or model configuration | Check `/api/status` for agent health |
 
 ---
 
-## 👤 For End Users
+## Installation Issues
 
-If you're using ABO to manage your project, start here:
+### .NET SDK Not Found
 
-| Page | Purpose |
-|------|---------|
-| **[Installation](1-Getting-Started/setup-linux)** | Prerequisites, install steps |
-| **[Configuration](5-Configuration/configuration-appsettings)** | appsettings, secrets, environments |
-| **[Usage Guide](usage-guide)** | Basic operations, common workflows |
-| **[Troubleshooting](8-Troubleshooting/Home)** | FAQ, common issues |
+**Symptom:** `dotnet: command not found`
 
----
-
-## 🌐 For Guests
-
-Curious about what ABO does? Start here:
-
-| Page | Purpose |
-|------|---------|
-| **[About ABO](about-abo)** | Overview, key features, security model |
-| **[Architecture Overview](2-Architecture/architecture-overview)** | High-level diagram, concepts |
+**Solution:**
+1. Verify .NET is installed: `dotnet --version`
+2. If not installed, download from [dotnet.microsoft.com](https://dotnet.microsoft.com/download)
+3. For Linux, use the Microsoft package feed:
+   ```bash
+   wget https://packages.microsoft.com/config/ubuntu/$(lsb_release -rs)/packages-microsoft-prod.deb
+   sudo dpkg -i packages-microsoft-prod.deb
+   sudo apt update
+   sudo apt install dotnet-sdk-9.0
+   ```
 
 ---
 
-## 👨‍💻 For Developers
+### Build Errors
 
-Want to extend or integrate ABO? Start here:
+**Symptom:** `dotnet build` fails with errors
 
-| Page | Purpose |
-|------|---------|
-| **[Architecture](2-Architecture/architecture-overview)** | Agent loop, connectors, runtime data |
-| **[Agents](3-Agents/agents-overview)** | ManagerAgent, SpecialistAgent |
-| **[Tools](4-Tools/tools-overview)** | IAboTool pattern, all tools |
-| **[Services](6-Services/services-background)** | Background services, integrations |
-| **[Workflows](7-Workflows/workflows-overview)** | BPMN workflow phases |
-| **[Roles Reference](3-Agents/roles-reference)** | Per-role tool lists |
-| **[Directory Structure](2-Architecture/architecture-directory-structure)** | Code organization |
-
----
-
-## 📦 Project
-
-| Page | Purpose |
-|------|---------|
-| **[Changelog](changelog)** | Version history |
-| **[Contributing](contributing)** | Dev setup, PR guidelines |
+**Solutions:**
+1. Restore dependencies first:
+   ```bash
+   dotnet restore Abo.sln
+   ```
+2. Clean and rebuild:
+   ```bash
+   dotnet clean Abo.sln
+   dotnet build Abo.sln
+   ```
+3. Verify solution file exists: `ls Abo.sln`
 
 ---
 
-## 📂 Repository Layout
+## Configuration Issues
 
-| Directory | Purpose |
-|-----------|---------|
-| `/Abo.Pm/` | Main backend: agents, API, services, tools |
-| `/Abo.Core/` | Shared contracts, connectors, orchestrator |
-| `/Abo.Tests/` | Unit and integration tests |
-| `/Ideas/` | Experimental/parked features (Abo.Quiz, Abo.Workflow) |
+### Environment Validation Failures
 
----
+**Symptom:** `EnvironmentValidationService` logs warnings at startup
 
-## 🔗 Related Pages
+**Common causes:**
+- Missing `environments.json` file
+- Directory path doesn't exist
+- Invalid JSON syntax
 
-| Section | Pages |
-|---------|-------|
-| Getting Started | [Home](1-Getting-Started/Home), [Quickstart](quickstart), [Installation](1-Getting-Started/setup-linux) |
-| Architecture | [Overview](2-Architecture/architecture-overview), [Agents](3-Agents/agents-overview), [Tools](4-Tools/tools-overview) |
-| Configuration & Usage | [Configuration](5-Configuration/configuration-appsettings), [Workflows](7-Workflows/workflows-overview) |
-| Support | [Troubleshooting](8-Troubleshooting/Home), [Roadmap](roadmap), [Future Roadmap](future-roadmap-abo-project) |
+**Solution:**
+1. Check `Abo.Pm/Data/Environments/environments.json` exists
+2. Validate JSON syntax using a JSON linter
+3. Ensure all referenced directories exist
 
 ---
 
-*For repository-level entry points see the [README](https://github.com/agsoro/abo#readme). Non-documentation artifacts (`wiki_schemas.json`, `xpectolive-swagger.json`) remain in `/Abo.Pm/Docs/`.*
+### Secrets Not Loading
+
+**Symptom:** Integration connections fail with authentication errors
+
+**For local development:**
+```bash
+dotnet user-secrets set "Integrations:GitHub:Token" "your-token" --project Abo.Pm
+dotnet user-secrets set "Integrations:Mattermost:BotToken" "your-token" --project Abo.Pm
+```
+
+**For production:** Use environment variables:
+```bash
+export Integrations__GitHub__Token="your-token"
+export Integrations__Mattermost__BotToken="your-token"
+```
+
+---
+
+## Runtime Issues
+
+### Application Won't Start
+
+**Checklist:**
+1. ✅ Port 5000 is available (or configured correctly in `appsettings.json`)
+2. ✅ `Data` directory exists at `Abo.Pm/Data`
+3. ✅ `environments.json` is valid and complete
+
+**Startup command:**
+```bash
+dotnet run --project Abo.Pm --verbosity detailed
+```
+
+---
+
+### Agent Not Processing Issues
+
+**Symptom:** Issues remain in `open` status, no agent activity
+
+**Solutions:**
+1. Verify `CronjobAutoStartService` is running (check logs)
+2. Manually trigger processing via Mattermost: `@abo status`
+3. Check agent health: `curl http://localhost:5000/api/status`
+
+---
+
+### Session Timeout
+
+**Symptom:** "Session expired" or "Agent disconnected"
+
+**Cause:** Active sessions timeout after 30 minutes of inactivity
+
+**Solution:** Re-trigger the agent by sending a new command via Mattermost or Web UI
+
+---
+
+## Integration Issues
+
+### Mattermost Connection Failed
+
+**Symptom:** Bot not responding to messages
+
+**Solutions:**
+1. Verify `Integrations:Mattermost:BaseUrl` is correct
+2. Check bot token hasn't expired
+3. Ensure bot is added to the channel
+4. Check Mattermost server is accessible
+
+---
+
+### GitHub API Rate Limiting
+
+**Symptom:** `429 Too Many Requests` errors
+
+**Solution:**
+1. Use a GitHub Personal Access Token (increases rate limit)
+2. Add token via user secrets or environment variable
+3. Wait for rate limit reset (GitHub: 5000 requests/hour with token)
+
+---
+
+## Health Checks
+
+### Verify System Status
+
+```bash
+# Application health
+curl http://localhost:5000/api/health
+
+# Expected response:
+# {"status":"healthy","environment":"Development","timestamp":"..."}
+
+# Agent status
+curl http://localhost:5000/api/status
+```
+
+---
+
+### View Logs
+
+Logs are written to:
+- Console (stdout during `dotnet run`)
+- `Abo.Pm/Data/Logs/` (if file logging configured)
+
+**LLM Traffic Log:**
+```bash
+curl http://localhost:5000/api/llm-traffic?limit=10
+```
+
+---
+
+## Getting Help
+
+If you encounter issues not covered here:
+
+1. Check the [GitHub Issues](https://github.com/agsoro/abo/issues) for known bugs
+2. Review the logs in `Abo.Pm/Data/Logs/` for detailed error messages
+3. Search the [wiki](https://github.com/agsoro/abo/wiki) for related topics
+4. Open a new issue with:
+   - Steps to reproduce
+   - Expected vs actual behavior
+   - Environment details (.NET version, OS, configuration)
+
+---
+
+## Related Pages
+
+| Category | Page |
+|----------|------|
+| 📋 Getting Started | [Quickstart](../quickstart), [Installation](1-Getting-Started/setup-linux) |
+| ⚙️ Configuration | [appsettings](5-Configuration/configuration-appsettings), [Environments](5-Configuration/configuration-environments), [Secrets](5-Configuration/configuration-secrets) |
+| 🏗️ Architecture | [Architecture Overview](2-Architecture/architecture-overview) |
+| 💬 Integrations | [Mattermost](6-Services/services-integrations), [GitHub](6-Services/services-integrations) |
+
+---
+
+*Last updated: January 2025*
