@@ -48,7 +48,7 @@ Each role specifies:
 
 **System Prompt Summary**: Implements solutions according to architectural plans. Writes code, creates files, compiles, tests, and performs technical refactorings. Does not push/release the code. Follows the mandatory Git branching workflow.
 
-**Allowed Tools**: `read_file`, `write_file`, `delete_file`, `list_dir`, `mkdir`, `git`, `dotnet`, `python`, `search_regex`, `http_get`, `get_issue`, `add_issue_comment`, `get_wiki_page`, `update_wiki_page`, `search_wiki`
+**Allowed Tools**: `read_file`, `write_file`, `patch_file`, `delete_file`, `list_dir`, `mkdir`, `git`, `dotnet`, `python`, `search_regex`, `http_get`, `get_issue`, `add_issue_comment`, `get_wiki_page`, `update_wiki_page`, `search_wiki`
 
 ---
 
