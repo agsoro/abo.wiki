@@ -36,6 +36,7 @@ These are always available to `SpecialistAgent` regardless of role.
 |---|---|---|
 | `read_file` | `ReadFileTool` | Read a file by relative path. Supports `important` flag for 250KB limit. |
 | `write_file` | `WriteFileTool` | Write/create a file. |
+| `patch_file` | `PatchFileTool` | Apply a unified diff/patch to selectively update file contents without full rewrite. |
 | `delete_file` | `DeleteFileTool` | Delete a file. |
 | `list_dir` | `ListDirTool` | List directory contents. |
 | `mkdir` | `MkDirTool` | Create a new directory. |
