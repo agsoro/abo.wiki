@@ -9,12 +9,15 @@
 ---
 
 ## Quick Links
+
 [Quickstart Guide](1-Getting-Started/Home) | [Installation](1-Getting-Started/setup-linux) | [Architecture Overview](2-Architecture/architecture-overview)
 
 ---
 
 ## For End Users
+
 If you're using ABO to manage your project, start here:
+
 - [Installation Guide](1-Getting-Started/setup-linux)
 - [Configuration](5-Configuration/configuration-appsettings)
 - [Usage & Workflows](7-Workflows/workflows-overview)
@@ -23,7 +26,9 @@ If you're using ABO to manage your project, start here:
 ---
 
 ## For Guests
+
 Curious about what ABO does? Start here:
+
 - [About ABO](about-abo)
 - [Architecture Overview](2-Architecture/architecture-overview)
 - [Security Model](2-Architecture/architecture-connectors#security)
@@ -31,7 +36,9 @@ Curious about what ABO does? Start here:
 ---
 
 ## For Developers
+
 Want to extend or integrate ABO? Start here:
+
 - [Architecture Overview](2-Architecture/architecture-overview)
 - [Agents System](3-Agents/agents-overview)
 - [Tools Overview](4-Tools/tools-overview)
@@ -41,8 +48,9 @@ Want to extend or integrate ABO? Start here:
 ---
 
 ## Project Resources
-- [Changelog](9-roadmap-roadmap-future)
-- [Contributing Guidelines](_archived/cronjob-autostart-open-work-issue-42) (placeholder - create if needed)
+
+- [Changelog](changelog)
+- [Contributing](9-roadmap-roadmap-future#5-how-to-contribute)
 
 ---
 
@@ -56,6 +64,15 @@ Want to extend or integrate ABO? Start here:
 | `/Abo.Core/` | Shared contracts, connectors, orchestrator |
 | `/Abo.Tests/` | Unit and integration tests |
 | `/Ideas/` | Experimental/parked features (Abo.Quiz, Abo.Workflow) |
+
+### Related Pages
+
+| Section | Pages |
+|---------|-------|
+| Getting Started | [Home](1-Getting-Started/Home), [Quickstart](1-Getting-Started/Home#quickstart), [Installation](1-Getting-Started/setup-linux) |
+| Architecture | [Overview](2-Architecture/architecture-overview), [Agents](3-Agents/agents-overview), [Tools](4-Tools/tools-overview) |
+| Configuration & Usage | [Configuration](5-Configuration/configuration-appsettings), [Workflows](7-Workflows/workflows-overview) |
+| Support | [Troubleshooting](8-Troubleshooting/Home), [Roadmap](9-roadmap-roadmap-future) |
 
 ---
 
