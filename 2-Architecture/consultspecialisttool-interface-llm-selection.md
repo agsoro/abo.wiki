@@ -66,49 +66,19 @@ The tool returns a structured `ConsultationResponse` object:
 
 ```json
 {
-  "type": "object",
-  "properties": {
-    "success": {
-      "type": "boolean",
-      "description": "Whether the consultation completed successfully"
-    },
-    "findings": {
-      "type": "string",
-      "description": "The specialist's analysis and findings"
-    },
-    "recommendations": {
-      "type": "array",
-      "description": "Structured list of recommendations",
-      "items": {
-        "type": "object",
-        "properties": {
-          "priority": {
-            "type": "string",
-            "enum": ["high", "medium", "low"]
-          },
-          "category": {
-            "type": "string"
-          },
-          "description": {
-            "type": "string"
-          },
-          "actionItems": {
-            "type": "array",
-            "items": { "type": "string" }
-          }
-        }
-      }
-    },
-    "turnsUsed": {
-      "type": "integer"
-    },
-    "specialistModel": {
-      "type": "string"
-    },
-    "terminationReason": {
-      "type": "string"
+  "success": true,
+  "findings": "The specialist's analysis and findings...",
+  "recommendations": [
+    {
+      "priority": "high",
+      "category": "Security",
+      "description": "Implement input validation",
+      "actionItems": ["1. Add validation layer", "2. Add sanitization"]
     }
-  }
+  ],
+  "turnsUsed": 2,
+  "specialistModel": "anthropic/claude-3-opus",
+  "terminationReason": "consultation_complete"
 }
 ```
 
@@ -116,13 +86,23 @@ The tool returns a structured `ConsultationResponse` object:
 
 ## 2. LLM Selection Strategy
 
-### 2.1 Requirements
+### 2.1 Integration with Existing Architecture
 
-1. **Different Vendor**: Specialist must use a different LLM vendor than the caller
-2. **Capable Model**: Specialist requires a capable model for quality analysis
-3. **Configurable**: Selection strategy should be configurable
+The existing `OpenRouterModelSelector` already implements vendor-differentiated model selection. The specialist selection will extend this pattern:
 
-### 2.2 Selection Algorithm
+**Existing Architecture:**
+- `OpenRouterModelSelector` (Abo.Core/Core/OpenRouterModelSelector.cs) already:
+  - Selects Review, Capable, and Generic models with combinatorial optimization
+  - Ensures different vendors for Review vs Capable models
+  - Uses Artificial Analysis coding benchmarks
+  - Persists selections to appsettings.json
+
+**New SpecialistModelSelector** will:
+- Accept the caller's model as input
+- Select a specialist model from a DIFFERENT vendor
+- Support domain hints for specialized models
+
+### 2.2 SpecialistModelSelector Implementation
 
 ```csharp
 public class SpecialistModelSelector
@@ -148,8 +128,8 @@ public class SpecialistModelSelector
         // Extract vendor from caller model
         var callerVendor = ExtractVendor(callerModel);
         
-        // Get capable models (from configuration)
-        var capableModels = _modelSelector.GetCapableModels();
+        // Get all capable models from configuration
+        var capableModels = GetConfiguredCapableModels();
         
         // Filter to different vendor
         var eligibleModels = capableModels
@@ -169,7 +149,7 @@ public class SpecialistModelSelector
             }
         }
         
-        // Select based on strategy (random, round-robin, or cheapest)
+        // Select based on strategy
         var strategy = _configuration["Consultation:ModelSelectionStrategy"] ?? "random";
         
         return strategy switch
@@ -187,17 +167,38 @@ public class SpecialistModelSelector
         return parts.Length > 1 ? parts[0] : "unknown";
     }
     
+    private List<string> GetConfiguredCapableModels()
+    {
+        // Return all capable models including:
+        // - Configured CapableModelName
+        // - Configured ReviewModelName
+        // - Additional specialist models from config
+        var models = new List<string>();
+        
+        var capableName = _configuration["Config:CapableModelName"];
+        var reviewName = _configuration["Config:ReviewModelName"];
+        var additional = _configuration.GetSection("Consultation:SpecialistModels").Get<List<string>>();
+        
+        if (!string.IsNullOrEmpty(capableName)) models.Add(capableName);
+        if (!string.IsNullOrEmpty(reviewName)) models.Add(reviewName);
+        if (additional != null) models.AddRange(additional);
+        
+        return models;
+    }
+    
     private bool MatchesDomain(string model, string domain)
     {
         // Domain-model mapping (configurable)
-        var domainMappings = new Dictionary<string, string[]>
-        {
-            ["security"] = { "claude", "gpt-4" },
-            ["performance"] = { "claude", "gemini" },
-            ["architecture"] = { "claude", "gpt-4" },
-            ["database"] = { "claude", "gpt-4" },
-            ["frontend"] = { "claude", "gpt-4" }
-        };
+        var domainMappings = _configuration.GetSection("Consultation:DomainMappings")
+            .Get<Dictionary<string, string[]>>() 
+            ?? new Dictionary<string, string[]>
+            {
+                ["security"] = { "claude", "gpt-4" },
+                ["performance"] = { "claude", "gemini" },
+                ["architecture"] = { "claude", "gpt-4" },
+                ["database"] = { "claude", "gpt-4" },
+                ["frontend"] = { "claude", "gpt-4" }
+            };
         
         if (domainMappings.TryGetValue(domain.ToLower(), out var vendors))
         {
@@ -217,6 +218,32 @@ public class SpecialistModelSelector
 | Anthropic | OpenAI, Google, Mistral |
 | Google | OpenAI, Anthropic |
 | Mistral | OpenAI, Anthropic |
+
+### 2.4 Configuration Additions
+
+```json
+{
+  "Consultation": {
+    "ModelSelectionStrategy": "random",
+    "MaxFollowUps": 2,
+    "SpecialistModels": [
+      "anthropic/claude-3-opus",
+      "openai/gpt-4-turbo",
+      "google/gemini-pro-1.5"
+    ],
+    "DomainMappings": {
+      "security": ["claude", "gpt-4"],
+      "performance": ["claude", "gemini"],
+      "architecture": ["claude", "gpt-4"]
+    },
+    "Triggers": {
+      "MessageCountThreshold": 100,
+      "CostThreshold": 0.80,
+      "LoopPercentageThreshold": 0.90
+    }
+  }
+}
+```
 
 ---
 
@@ -301,31 +328,38 @@ Consultation should be suggested when:
 ```csharp
 public class ConsultationTrigger
 {
-    public bool ShouldSuggestConsultation(
-        AgentMetrics metrics,
-        ConsultationTriggerConfig config)
+    private readonly ConsultationTriggerConfig _config;
+    
+    public ConsultationTrigger(IOptions<ConsultationTriggerConfig> config)
     {
-        return metrics.MessageCount >= config.MessageCountThreshold
-            || metrics.CostPerCall >= config.CostThreshold
-            || metrics.LoopIteration >= (metrics.MaxLoops * config.LoopPercentageThreshold);
+        _config = config.Value;
+    }
+    
+    public bool ShouldSuggestConsultation(
+        AgentMetrics metrics)
+    {
+        return metrics.MessageCount >= _config.MessageCountThreshold
+            || metrics.CostPerCall >= _config.CostThreshold
+            || metrics.LoopIteration >= (metrics.MaxLoops * _config.LoopPercentageThreshold);
+    }
+    
+    public string GetSuggestionMessage(int currentLoop, int maxLoops)
+    {
+        return $@"Approaching loop limit (iteration {currentLoop}/{maxLoops}).
+    
+Consider your options:
+1. Complete the task now with your current progress
+2. Use [summarize_task] to condense context and continue
+3. Use [consult_specialist] for expert guidance on remaining work
+    
+What would you like to do?";
     }
 }
 
 public class ConsultationTriggerConfig
 {
-    /// <summary>
-    /// Suggest consultation when message count exceeds this threshold
-    /// </summary>
     public int MessageCountThreshold { get; set; } = 100;
-    
-    /// <summary>
-    /// Suggest consultation when cost per call exceeds this amount (USD)
-    /// </summary>
     public decimal CostThreshold { get; set; } = 0.80m;
-    
-    /// <summary>
-    /// Suggest consultation when loop iteration reaches this percentage of max
-    /// </summary>
     public double LoopPercentageThreshold { get; set; } = 0.90;
 }
 ```
@@ -336,22 +370,6 @@ The consultation trigger should:
 1. Reuse existing summarization trigger logic in Orchestrator
 2. Add consultation suggestion as a non-blocking option
 3. Allow agent to choose between continuing, summarizing, or consulting
-
-```csharp
-// In Orchestrator when warning threshold reached (90% of 200 = 180):
-var warningMessage = new ChatMessage
-{
-    Role = "system",
-    Content = $@"Approaching loop limit (iteration {currentLoop}/{maxLoops}).
-    
-Consider your options:
-1. Complete the task now with your current progress
-2. Use [summarize_task] to condense context and continue
-3. Use [consult_specialist] for expert guidance on remaining work
-    
-What would you like to do?"
-};
-```
 
 ---
 
@@ -382,7 +400,28 @@ What would you like to do?"
 
 ---
 
-## 6. Related Documents
+## 6. File Locations
+
+| Component | Location |
+|-----------|----------|
+| ConsultSpecialistTool | `Abo.Core/Tools/ConsultSpecialistTool.cs` |
+| SpecialistModelSelector | `Abo.Core/Core/SpecialistModelSelector.cs` |
+| SpecialistSystemPrompt | `Abo.Core/Tools/SpecialistSystemPrompt.cs` |
+| ConsultationTrigger | `Abo.Core/Core/ConsultationTrigger.cs` |
+| ConsultationResponse | `Abo.Contracts/ConsultationResponse.cs` |
+| AgentMetrics | `Abo.Core/Models/AgentMetrics.cs` |
+
+---
+
+## 7. Dependencies
+
+- **Existing**: `OpenRouterModelSelector`, `IAboTool`, `IAgent`
+- **Contracts**: `ToolDefinition`, `ToolCall`, `ChatCompletionRequest/Response`
+- **NuGet**: Microsoft.Extensions.Configuration, Microsoft.Extensions.Options
+
+---
+
+## 8. Related Documents
 
 - [Consultation Message Protocol & Termination Mechanism](./consultation-message-protocol-termination-mechanism.md) — Issue #406
 - [Consultation Data Models & Orchestrator Integration](./issue-408-consultation-orchestrator-integration.md) — Issue #408
