@@ -54,7 +54,7 @@ Roles are defined in `Abo.Core/Core/AvailableRoles.cs` (authoritative source). E
 |---|---|---|
 | `Role_Productmanager` | Product Manager | `list_issues`, `get_issue`, `add_issue_comment`, `update_issue`, `get_wiki_page`, `read_file`, `list_dir`, `search_wiki` |
 | `Role_Architect` | Software Architect | `read_file`, `list_dir`, `search_regex`, `get_issue`, `add_issue_comment`, `get_wiki_page`, `create_wiki_page`, `update_wiki_page`, `search_wiki`, `create_sub_issue` |
-| `Role_Developer` | Developer | `read_file`, `write_file`, `delete_file`, `list_dir`, `mkdir`, `git`, `dotnet`, `python`, `search_regex`, `http_get`, `get_issue`, `add_issue_comment`, `get_wiki_page`, `update_wiki_page`, `search_wiki` |
+| `Role_Developer` | Developer | `read_file`, `write_file`, `patch_file`, `delete_file`, `list_dir`, `mkdir`, `git`, `dotnet`, `python`, `search_regex`, `http_get`, `get_issue`, `add_issue_comment`, `get_wiki_page`, `update_wiki_page`, `search_wiki` |
 | `Role_QA` | QA Engineer | `read_file`, `list_dir`, `git`, `dotnet`, `python`, `search_regex`, `http_get`, `get_issue`, `add_issue_comment`, `get_wiki_page`, `create_wiki_page`, `update_wiki_page`, `search_wiki` |
 | `Role_Releaseengineer` | Release Engineer | `read_file`, `list_dir`, `git`, `get_issue`, `add_issue_comment` |
 
