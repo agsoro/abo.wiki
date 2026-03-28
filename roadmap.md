@@ -14,15 +14,13 @@ ABO (AgSoro Bot Orchestrator) aims to be the **most efficient AI-powered issue m
 - **Intelligent automation** — AI agents handle routine tasks while humans focus on decisions
 - **Continuous improvement** — Regular updates based on user feedback and emerging needs
 
-> 📖 See [Future Roadmap](./future-roadmap-abo-project) for full details on our strategic direction and milestones.
-
 ---
 
 ## Current Phase Status
 
 | | |
 |---|---|
-| **Current Version** | 🔵 v1.0.0 |
+| **Current Version** | 🔵 v1.2.0 |
 | **Phase** | Release +1: Stabilization & Documentation |
 | **Status** | 🔄 In Progress |
 
@@ -35,10 +33,10 @@ Release +1 (Stabilization & Documentation)
 
 | Item | Progress |
 |------|:--------:|
-| Troubleshooting documentation expansion | 60% |
-| Error message improvements | 50% |
-| Integration test coverage | 30% |
-| Connector tool simplification | 25% |
+| Troubleshooting documentation expansion | ✅ Complete |
+| Error message improvements | ✅ Complete |
+| Integration test coverage | 🔄 In Progress |
+| Connector tool simplification | 🔄 In Progress |
 
 ### What's Being Worked On
 
@@ -50,10 +48,12 @@ Stabilization, documentation expansion, and addressing known pain points from th
 
 | Phase | Status | Description |
 |-------|:------:|-------------|
-| **Past Releases** | ✅ Completed | v1.0.0 initial release with core issue management |
-| **Current Development** | 🔄 In Progress | Release +1: Stabilization & documentation |
-| **Upcoming Features** | 📋 Planned | Release +2: Feature enhancements & integrations |
-| **Future Vision** | 🔮 Long-term | Release +3: Strategic expansion |
+| **v1.0** | ✅ Completed | Initial release with core issue management |
+| **v1.1** | ✅ Completed | Mattermost integration, PMO tools, wiki connector |
+| **v1.2** | ✅ Completed | Troubleshooting docs, error improvements, test coverage |
+| **Release +1** | 🔄 In Progress | Finalizing stabilization & documentation |
+| **Release +2** | 📋 Planned | Feature enhancements & integrations |
+| **Future Vision** | 🔮 Long-term | Strategic expansion |
 
 ### Release Timeline Overview
 
@@ -71,16 +71,16 @@ Stabilization, documentation expansion, and addressing known pain points from th
 
 | Item | Description | Progress |
 |------|-------------|:--------:|
-| 📚 Troubleshooting Documentation | Expand troubleshooting with documented solutions | 🔴 60% |
-| 💬 Improved Error Messages | Add actionable context to error messages | 🔴 50% |
+| 📚 Troubleshooting Documentation | Expand troubleshooting with documented solutions | ✅ 100% |
+| 💬 Improved Error Messages | Add actionable context to error messages | ✅ 100% |
 
 ### 🟠 Medium Priority
 
 | Item | Description | Progress |
 |------|-------------|:--------:|
-| 🧪 Integration Test Coverage | Increase test coverage by 25% | 🟠 30% |
-| 🔧 Connector Tool Simplification | Simplify connector tool onboarding | 🟠 25% |
-| 📖 API Documentation Examples | Add request/response examples for all endpoints | 🟠 40% |
+| 🧪 Integration Test Coverage | Increase test coverage by 25% | 🔄 40% |
+| 🔧 Connector Tool Simplification | Simplify connector tool onboarding | 🔄 30% |
+| 📖 API Documentation Examples | Add request/response examples for all endpoints | 🔄 50% |
 
 ---
 
@@ -112,8 +112,6 @@ We welcome your input to shape ABO's future! Here's how you can contribute:
 | 💡 Ideas | Participate in GitHub Discussions |
 | 🐛 Bug Reports | Include reproduction steps and environment details |
 
-> 📖 See the [full contribution guide](./future-roadmap-abo-project#5-how-to-contribute) for detailed guidelines.
-
 ---
 
 ## Related Pages
@@ -125,7 +123,8 @@ We welcome your input to shape ABO's future! Here's how you can contribute:
 | 🚀 Getting Started | [Getting Started](./1-Getting-Started/Home) |
 | ⚙️ Workflows | [Workflows Overview](./7-Workflows/workflows-overview) |
 | 🔧 Troubleshooting | [Troubleshooting](./8-Troubleshooting/Home) |
-| ⚙️ Configuration | [Configuration Overview](./5-Configuration/configuration-overview) |
+| ⚙️ Configuration | [Configuration Overview](./5-Configuration/configuration-appsettings) |
+| 📦 Version History | [Changelog](./changelog) |
 
 ---
 
