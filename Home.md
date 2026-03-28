@@ -50,8 +50,8 @@ Want to extend or integrate ABO? Start here:
 ## Project Resources
 
 - [Changelog](changelog)
+- [Contributing](contributing)
 - [Roadmap](Roadmap)
-- [Contributing](9-roadmap-roadmap-future#5-how-to-contribute)
 
 ---
 
