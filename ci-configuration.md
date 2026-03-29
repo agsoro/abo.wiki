@@ -1,6 +1,6 @@
 # CI Configuration Guide
 
-This document describes the CI pipeline configuration needed to support the test categorization system.
+This document describes the CI pipeline configuration needed to support the test categorization system implemented in [#417](https://github.com/agsoro/abo/issues/417).
 
 ## Test Categories
 
@@ -8,6 +8,28 @@ Tests are categorized using xUnit's `Trait` attribute:
 
 - **Unit Tests** (`Category=Unit`) - Fast tests with no external dependencies
 - **Integration Tests** (`Category=Integration`) - Tests requiring external services (GitHub, XpectoLive)
+
+### Current Test Classification
+
+The test suite contains the following categorized tests:
+
+**Unit Tests (10 test files):**
+- `AgentSupervisorTests.cs`
+- `DashboardAgentFeedbackIntegrationTests.cs`
+- `DashboardApiEndpointTests.cs`
+- `GitHubIssueTrackerConnectorPrefixTests.cs`
+- `GitHubWikiConnectorPrefixTests.cs`
+- `LlmConsumptionTests.cs`
+- `MattermostTypingIndicatorTests.cs`
+- `PatchFileToolTests.cs`
+- `PatchWikiPageToolTests.cs`
+- `ReadFileToolTests.cs`
+- `RunPythonAsyncTests.cs`
+- `WriteFileToolTests.cs`
+
+**Integration Tests (2 test files):**
+- `GitHubIssueTrackerConnectorIntegrationTests.cs`
+- `XpectoLiveWikiClientIntegrationTests.cs`
 
 ### Running Tests Locally
 
@@ -43,6 +65,8 @@ stages:
 ```
 
 ### Recommended GitHub Actions Workflow
+
+Create `.github/workflows/tests.yml` with the following content:
 
 ```yaml
 name: Tests
@@ -103,8 +127,8 @@ jobs:
       
       - name: Run Integration Tests
         env:
-          Integrations:GitHub:Token: ${{ secrets.INTEGRATIONS_GITHUB_TOKEN }}
-          Integrations:XpectoLive:ApiKey: ${{ secrets.INTEGRATIONS_XPECTOLIVE_APIKEY }}
+          Integrations__GitHub__Token: ${{ secrets.INTEGRATIONS_GITHUB_TOKEN }}
+          Integrations__XpectoLive__ApiKey: ${{ secrets.INTEGRATIONS_XPECTOLIVE_APIKEY }}
         run: dotnet test --filter "Category=Integration" --configuration Release --no-build --verbosity normal
 ```
 
