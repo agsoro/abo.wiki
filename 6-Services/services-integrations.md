@@ -4,9 +4,17 @@ ABO integrates with external platforms via typed `HttpClient` services. HTTP inf
 
 ---
 
+## Table of Contents
+
+- [Mattermost](#mattermost)
+- [XpectoLive](#xpectolive)
+- [GitHub](#github)
+- [HTTP Architecture Pattern](#http-architecture-pattern)
+
 ## Mattermost
 
 ### `MattermostClient`
+
 - **Namespace**: `Abo.Integrations.Mattermost`
 - **Type**: Typed `HttpClient` (DI-registered via `IHttpClientFactory`)
 - **Purpose**: REST communication with the Mattermost API (`/api/v4/`).
@@ -25,6 +33,7 @@ ABO integrates with external platforms via typed `HttpClient` services. HTTP inf
 ## XpectoLive
 
 ### `XpectoLiveClient`
+
 - **Namespace**: `Abo.Integrations.XpectoLive`
 - **Type**: Typed `HttpClient`
 - **Purpose**: Communication with the XpectoLive Backoffice REST API.
@@ -40,6 +49,7 @@ ABO integrates with external platforms via typed `HttpClient` services. HTTP inf
 ---
 
 ### `XpectoLiveWikiClient`
+
 - **Namespace**: `Abo.Integrations.XpectoLive`
 - **Purpose**: Full implementation for the XpectoLive Wiki API.
 
@@ -62,11 +72,13 @@ ABO integrates with external platforms via typed `HttpClient` services. HTTP inf
 ## GitHub
 
 ### `GitHubIssueTrackerConnector`
+
 - **Namespace**: `Abo.Integrations.GitHub`
 - **Purpose**: Full GitHub API integration for issue tracking and project board management.
 - **APIs Used**: GitHub REST API (issues, comments) + GitHub GraphQL API (project board assignment).
 
 ### `GitHubWikiConnector`
+
 - **Namespace**: `Abo.Integrations.GitHub`
 - **Purpose**: Reads and writes wiki pages via a local git clone of the GitHub wiki repository.
 - **Local Clone**: `.github-wiki/` in the repository root.
@@ -100,4 +112,12 @@ This pattern prevents LLM tools from being bloated with authentication and HTTP 
 
 ---
 
-*See also: [Background Services](services-background) | [Application Services](services-application) | [Configuration – Secrets](../5-Configuration/configuration-secrets) | [Architecture – Connectors](../2-Architecture/architecture-connectors)*
+*See also: [Background Services](./services-background) | [Application Services](./services-application) | [Configuration – Secrets](../5-Configuration/configuration-secrets) | [Architecture – Connectors](../2-Architecture/architecture-connectors)*
+
+---
+
+| Property | Value |
+|---|---|
+| Last Updated | 2025-01-27 |
+| Audience | Developers |
+| Maintained By | Architecture Team |
