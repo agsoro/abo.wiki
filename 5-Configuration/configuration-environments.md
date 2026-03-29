@@ -4,6 +4,13 @@ Environments map physical directories to specific issue trackers and wikis. This
 
 ---
 
+## Table of Contents
+
+- [environments.json](#environmentsjson)
+- [Technology Field](#technology-field)
+- [Issue Tracker Types](#issue-tracker-types)
+- [Wiki Types](#wiki-types)
+
 ## `environments.json`
 
 Located at `Data/Environments/environments.json` (relative to the `Abo.Pm` working directory at runtime).
@@ -118,4 +125,12 @@ The `Technology` field tells the `SpecialistAgent` which runtime tools to make a
 
 ---
 
-*See also: [Architecture – Runtime Data](../2-Architecture/architecture-runtime-data) | [Secrets Configuration](configuration-secrets)*
+*See also: [Architecture – Runtime Data](../2-Architecture/architecture-runtime-data) | [Secrets Configuration](./configuration-secrets)*
+
+---
+
+| Property | Value |
+|---|---|
+| Last Updated | 2025-01-27 |
+| Audience | Developers |
+| Maintained By | Architecture Team |
