@@ -131,7 +131,7 @@ jobs:
       
       - name: Configure Environment
         run: |
-          echo "${{ secrets.DATA_ENVIRONMENTS_JSON }}" | base64 -d > Data/environments.json
+          echo "${{ secrets.DATA_ENVIRONMENTS_JSON }}" | base64 -d > Abo.Pm/Data/environments.json
       
       - name: Run Integration Tests
         env:
@@ -139,6 +139,17 @@ jobs:
           Integrations__XpectoLive__ApiKey: ${{ secrets.INTEGRATIONS_XPECTOLIVE_APIKEY }}
         run: dotnet test --filter "Category=Integration" --configuration Release --no-build --verbosity normal
 ```
+
+### Environment File Location
+
+**Important:** The `environments.json` file must be placed at `Abo.Pm/Data/environments.json` (not at the repository root `Data/environments.json`).
+
+This is because the integration tests use the path:
+```csharp
+Path.Combine(AppContext.BaseDirectory, @"..\..\..\..\Abo.Pm"), "Data", "environments.json")
+```
+
+From the test binary location (`Abo.Tests/bin/Release/net9.0/`), this resolves to `<repo_root>/Abo.Pm/Data/environments.json`.
 
 ## Environment Configuration
 
