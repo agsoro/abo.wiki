@@ -64,9 +64,17 @@ stages:
   - integration-tests # dotnet test --filter "Category=Integration" (with secrets)
 ```
 
-### Recommended GitHub Actions Workflow
+## GitHub Actions Workflow
 
-Create `.github/workflows/tests.yml` with the following content:
+The CI workflow is defined in `.github/workflows/tests.yml`. Key points:
+
+1. **Unit Tests Job**: Runs on every push/PR without any secrets
+2. **Integration Tests Job**: 
+   - Depends on unit tests passing first
+   - Requires secrets to be configured
+   - Won't run on PRs from forks (GitHub Actions security limitation)
+
+### Workflow Configuration
 
 ```yaml
 name: Tests
@@ -141,3 +149,4 @@ The `Data/environments.json` file should be configured with appropriate test env
 - Unit tests should **always pass** without requiring any external configuration
 - Integration tests are skipped in PRs from forks (GitHub Actions limitation)
 - The integration tests stage depends on the unit tests stage passing first
+- **Note**: Pushes of workflow files via Personal Access Token require the `workflow` scope
