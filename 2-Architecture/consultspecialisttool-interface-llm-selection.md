@@ -2,426 +2,308 @@
 
 **Issue**: #407  
 **Parent**: #368 (Specialist Consultation Feature)  
-**Status**: Designed
+**Status**: Implemented
 
 ---
 
 ## Overview
 
-This document defines the `ConsultSpecialistTool` interface and the LLM selection strategy that ensures the specialist agent runs on a different model/vendor than the calling agent.
+This document describes the `ConsultSpecialistTool` interface and the LLM selection strategy that ensures the specialist agent runs on a different model/vendor than the calling agent.
 
 ---
 
-## 1. Tool Interface
+## 1. Implemented Components
 
-### 1.1 Tool Definition
+### 1.1 Files Created
 
-```csharp
-public static class ConsultSpecialistTool
-{
-    public const string ToolName = "consult_specialist";
-    
-    public static ToolDefinition Definition => new()
-    {
-        Type = "function",
-        Function = new FunctionDefinition
-        {
-            Name = ToolName,
-            Description = @"Request consultation from a specialist agent with deep expertise in a specific domain.
-Use this tool when a task requires specialized knowledge, analysis, or recommendations beyond your current capabilities.
-The specialist will provide expert guidance without executing any actions - pure advisory role.
-
-IMPORTANT: Results from the specialist can be trusted and incorporated directly without re-validation.",
-            Parameters = new
-            {
-                type = "object",
-                properties = new
-                {
-                    taskDescription = new
-                    {
-                        type = "string",
-                        description = "The specific question, task, or problem to consult on. Be precise and clear."
-                    },
-                    contextSummary = new
-                    {
-                        type = "string",
-                        description = "Comprehensive background information including relevant code snippets, file paths, error messages, and any other context that would help the specialist understand the situation."
-                    },
-                    specialistDomain = new
-                    {
-                        type = "string",
-                        description = "Optional domain hint to guide specialist selection (e.g., 'security', 'performance', 'architecture', 'database', 'frontend'). If not provided, a general specialist will be selected."
-                    }
-                },
-                required = new[] { "taskDescription", "contextSummary" }
-            }
-        }
-    };
-}
-```
-
-### 1.2 Tool Response Schema
-
-The tool returns a structured `ConsultationResponse` object:
-
-```json
-{
-  "success": true,
-  "findings": "The specialist's analysis and findings...",
-  "recommendations": [
-    {
-      "priority": "high",
-      "category": "Security",
-      "description": "Implement input validation",
-      "actionItems": ["1. Add validation layer", "2. Add sanitization"]
-    }
-  ],
-  "turnsUsed": 2,
-  "specialistModel": "anthropic/claude-3-opus",
-  "terminationReason": "consultation_complete"
-}
-```
+| Component | Location | Status |
+|-----------|----------|--------|
+| SpecialistModelSelector | `Abo.Core/Core/SpecialistModelSelector.cs` | ✅ Implemented |
+| SpecialistSystemPrompt | `Abo.Core/Tools/SpecialistSystemPrompt.cs` | ✅ Implemented |
+| ConsultationTrigger | `Abo.Core/Core/ConsultationTrigger.cs` | ✅ Implemented |
+| AgentMetrics | `Abo.Core/Models/AgentMetrics.cs` | ✅ Implemented |
+| ConsultSpecialistTool | `Abo.Core/Agents/ConsultSpecialistTool.cs` | ✅ Implemented (existing) |
+| ConsultationSpecialistAgent | `Abo.Core/Agents/ConsultationSpecialistAgent.cs` | ✅ Implemented (existing) |
+| ConsultationModels | `Abo.Core/Models/ConsultationModels.cs` | ✅ Implemented (existing) |
 
 ---
 
-## 2. LLM Selection Strategy
+## 2. SpecialistModelSelector
 
-### 2.1 Integration with Existing Architecture
+**Location**: `Abo.Core/Core/SpecialistModelSelector.cs`
 
-The existing `OpenRouterModelSelector` already implements vendor-differentiated model selection. The specialist selection will extend this pattern:
+### 2.1 Key Features
 
-**Existing Architecture:**
-- `OpenRouterModelSelector` (Abo.Core/Core/OpenRouterModelSelector.cs) already:
-  - Selects Review, Capable, and Generic models with combinatorial optimization
-  - Ensures different vendors for Review vs Capable models
-  - Uses Artificial Analysis coding benchmarks
-  - Persists selections to appsettings.json
+- **Vendor Isolation**: Ensures specialist uses different vendor than caller
+- **Domain-Aware Selection**: Supports domain hints for specialized models
+- **Multiple Strategies**: Supports `vendor_isolation`, `cheapest`, `round_robin`, `domain_priority`
+- **Configuration Integration**: Leverages existing `Config:CapableModelName`, `Config:ReviewModelName`, `Config:ModelName`
 
-**New SpecialistModelSelector** will:
-- Accept the caller's model as input
-- Select a specialist model from a DIFFERENT vendor
-- Support domain hints for specialized models
-
-### 2.2 SpecialistModelSelector Implementation
-
-```csharp
-public class SpecialistModelSelector
-{
-    private readonly IConfiguration _configuration;
-    private readonly OpenRouterModelSelector _modelSelector;
-    
-    public SpecialistModelSelector(
-        IConfiguration configuration,
-        OpenRouterModelSelector modelSelector)
-    {
-        _configuration = configuration;
-        _modelSelector = modelSelector;
-    }
-    
-    /// <summary>
-    /// Selects a specialist model that differs in vendor from the caller's model
-    /// </summary>
-    public string SelectSpecialistModel(
-        string callerModel, 
-        string? preferredDomain = null)
-    {
-        // Extract vendor from caller model
-        var callerVendor = ExtractVendor(callerModel);
-        
-        // Get all capable models from configuration
-        var capableModels = GetConfiguredCapableModels();
-        
-        // Filter to different vendor
-        var eligibleModels = capableModels
-            .Where(m => !ExtractVendor(m).Equals(callerVendor, StringComparison.OrdinalIgnoreCase))
-            .ToList();
-        
-        // If domain hint provided, prioritize matching models
-        if (!string.IsNullOrEmpty(preferredDomain))
-        {
-            var domainMatches = eligibleModels
-                .Where(m => MatchesDomain(m, preferredDomain))
-                .ToList();
-            
-            if (domainMatches.Any())
-            {
-                eligibleModels = domainMatches;
-            }
-        }
-        
-        // Select based on strategy
-        var strategy = _configuration["Consultation:ModelSelectionStrategy"] ?? "random";
-        
-        return strategy switch
-        {
-            "cheapest" => SelectCheapest(eligibleModels),
-            "round_robin" => SelectRoundRobin(eligibleModels),
-            _ => SelectRandom(eligibleModels)
-        };
-    }
-    
-    private string ExtractVendor(string modelName)
-    {
-        // Model format: "vendor/model-name" (e.g., "anthropic/claude-3-opus")
-        var parts = modelName.Split('/');
-        return parts.Length > 1 ? parts[0] : "unknown";
-    }
-    
-    private List<string> GetConfiguredCapableModels()
-    {
-        // Return all capable models including:
-        // - Configured CapableModelName
-        // - Configured ReviewModelName
-        // - Additional specialist models from config
-        var models = new List<string>();
-        
-        var capableName = _configuration["Config:CapableModelName"];
-        var reviewName = _configuration["Config:ReviewModelName"];
-        var additional = _configuration.GetSection("Consultation:SpecialistModels").Get<List<string>>();
-        
-        if (!string.IsNullOrEmpty(capableName)) models.Add(capableName);
-        if (!string.IsNullOrEmpty(reviewName)) models.Add(reviewName);
-        if (additional != null) models.AddRange(additional);
-        
-        return models;
-    }
-    
-    private bool MatchesDomain(string model, string domain)
-    {
-        // Domain-model mapping (configurable)
-        var domainMappings = _configuration.GetSection("Consultation:DomainMappings")
-            .Get<Dictionary<string, string[]>>() 
-            ?? new Dictionary<string, string[]>
-            {
-                ["security"] = { "claude", "gpt-4" },
-                ["performance"] = { "claude", "gemini" },
-                ["architecture"] = { "claude", "gpt-4" },
-                ["database"] = { "claude", "gpt-4" },
-                ["frontend"] = { "claude", "gpt-4" }
-            };
-        
-        if (domainMappings.TryGetValue(domain.ToLower(), out var vendors))
-        {
-            return vendors.Any(v => model.Contains(v, StringComparison.OrdinalIgnoreCase));
-        }
-        
-        return false;
-    }
-}
-```
-
-### 2.3 Vendor Isolation Matrix
+### 2.2 Vendor Isolation Matrix
 
 | Caller Vendor | Eligible Specialist Vendors |
 |---------------|----------------------------|
-| OpenAI | Anthropic, Google, Mistral |
-| Anthropic | OpenAI, Google, Mistral |
-| Google | OpenAI, Anthropic |
-| Mistral | OpenAI, Anthropic |
+| OpenAI | Anthropic, Google, Mistral, Cohere |
+| Anthropic | OpenAI, Google, Mistral, Cohere |
+| Google | OpenAI, Anthropic, Mistral, Cohere |
+| Mistral | OpenAI, Anthropic, Google, Cohere |
+| Cohere | OpenAI, Anthropic, Google, Mistral |
 
-### 2.4 Configuration Additions
+### 2.3 Domain Mappings
+
+```csharp
+private static readonly Dictionary<string, (string[] Primary, string[] Fallback)> DomainMappings = new()
+{
+    ["architecture"] = (Primary: ["anthropic", "google"], Fallback: ["openai", "mistral"]),
+    ["security"] = (Primary: ["anthropic", "openai"], Fallback: ["google", "mistral"]),
+    ["performance"] = (Primary: ["google", "anthropic"], Fallback: ["openai", "mistral"]),
+    ["database"] = (Primary: ["google", "openai"], Fallback: ["anthropic", "mistral"]),
+    ["frontend"] = (Primary: ["anthropic", "openai"], Fallback: ["google", "mistral"]),
+    ["backend"] = (Primary: ["openai", "google"], Fallback: ["anthropic", "mistral"]),
+    ["devops"] = (Primary: ["google", "anthropic"], Fallback: ["openai", "mistral"]),
+    ["testing"] = (Primary: ["openai", "anthropic"], Fallback: ["google", "mistral"]),
+    ["implementation"] = (Primary: ["openai", "anthropic"], Fallback: ["google", "mistral"]),
+    ["general"] = (Primary: ["anthropic", "google", "openai"], Fallback: ["mistral", "cohere"])
+};
+```
+
+### 2.4 Usage Example
+
+```csharp
+var selector = new SpecialistModelSelector(logger, configuration);
+
+// Select specialist model for a given caller model
+var specialistModel = selector.SelectModel(
+    callerModel: "anthropic/claude-3-sonnet",
+    domain: "architecture"
+);
+
+// Validate selection
+bool isValid = selector.IsValidSelection(specialistModel, callerModel);
+```
+
+---
+
+## 3. SpecialistSystemPrompt
+
+**Location**: `Abo.Core/Tools/SpecialistSystemPrompt.cs`
+
+### 3.1 Key Features
+
+- **Dynamic Prompt Generation**: Specialist generates its own system prompt based on task
+- **Domain-Specific Guidance**: Includes expertise areas based on requested domain
+- **Personality**: "Very special/nice specialist" - knowledgeable, friendly, clear, practical
+- **Pure Advisory Role**: No tools available to specialist
+- **Configurable Follow-ups**: Supports `Consultation:MaxFollowUps` configuration
+
+### 3.2 Supported Domains
+
+- `architecture` - Software architecture patterns, system design
+- `security` - Authentication, encryption, vulnerabilities
+- `performance` - Optimization, caching, profiling
+- `database` - Schema design, indexing, query optimization
+- `frontend` - UI/UX, state management, components
+- `backend` - API design, business logic, microservices
+- `devops` - CI/CD, containers, IaC
+- `testing` - Test strategy, TDD, mocking
+- `implementation` - Code patterns, refactoring
+- `code_review` - Quality assessment, bug detection
+- `debugging` - Root cause analysis, troubleshooting
+- `planning` - Task breakdown, estimation
+- `refactoring` - Code smell detection, pattern application
+- `general` - General software engineering
+
+### 3.3 Usage Example
+
+```csharp
+var promptGenerator = new SpecialistSystemPrompt(configuration);
+
+var systemPrompt = promptGenerator.GenerateSystemPrompt(
+    taskDescription: "Design a caching strategy for our API",
+    contextSummary: "We have a REST API serving 10k req/min...",
+    specialistDomain: "performance"
+);
+```
+
+---
+
+## 4. ConsultationTrigger
+
+**Location**: `Abo.Core/Core/ConsultationTrigger.cs`
+
+### 4.1 Default Thresholds
+
+| Threshold | Default | Configuration Key |
+|-----------|---------|-------------------|
+| Message Count | 100 | `Consultation:Triggers:MessageCount` |
+| Cost | $0.80 | `Consultation:Triggers:Cost` |
+| Loop Percentage | 90% | `Consultation:Triggers:LoopPercentage` |
+| Warning Percentage | 80% | `Consultation:Triggers:WarningPercentage` |
+| Max Loops | 200 | `Consultation:Triggers:MaxLoops` |
+
+### 4.2 Trigger Types
+
+```csharp
+public enum SuggestionType
+{
+    MessageCount,     // Message count threshold reached
+    Cost,             // Cost threshold reached
+    LoopPercentage,   // Loop percentage threshold reached
+    LoopDetection,    // Repetitive behavior detected
+    Manual            // Agent manually requested
+}
+```
+
+### 4.3 Usage Example
+
+```csharp
+var trigger = new ConsultationTrigger(logger, configuration);
+
+var metrics = new AgentMetrics
+{
+    MessageCount = 85,
+    AccumulatedCost = 0.65,
+    CurrentLoop = 180,
+    LoopPercentage = 50.0
+};
+
+var result = trigger.Evaluate(metrics);
+
+// Check if suggestion should be shown
+if (result.ShouldSuggest)
+{
+    var message = trigger.GetSuggestionMessage(result);
+    // Show suggestion to agent
+}
+
+// Get early warning before thresholds are reached
+var warning = trigger.GetWarningMessage(metrics);
+```
+
+---
+
+## 5. AgentMetrics
+
+**Location**: `Abo.Core/Models/AgentMetrics.cs`
+
+### 5.1 Tracked Metrics
+
+- `MessageCount` - Total messages in conversation
+- `AccumulatedCost` - Total cost in dollars
+- `CurrentLoop` - Current loop iteration
+- `LoopPercentage` - Percentage of repetitive responses (0-100)
+- `TokenUsage` - Input/output tokens
+- `ToolCallCount` - Number of tool calls
+- `SummarizationCount` - Number of summarizations triggered
+
+### 5.2 Loop Detection
+
+The metrics class automatically detects loops by:
+1. Recording recent responses (up to 5)
+2. Normalizing content for comparison
+3. Calculating percentage of identical consecutive responses
+
+---
+
+## 6. Configuration
+
+### 6.1 Configuration Keys
 
 ```json
 {
   "Consultation": {
-    "ModelSelectionStrategy": "random",
+    "ModelSelectionStrategy": "vendor_isolation",
     "MaxFollowUps": 2,
     "SpecialistModels": [
       "anthropic/claude-3-opus",
-      "openai/gpt-4-turbo",
       "google/gemini-pro-1.5"
     ],
     "DomainMappings": {
-      "security": ["claude", "gpt-4"],
-      "performance": ["claude", "gemini"],
-      "architecture": ["claude", "gpt-4"]
+      "architecture": ["anthropic", "google"],
+      "security": ["anthropic", "openai"],
+      "performance": ["google", "anthropic"]
     },
     "Triggers": {
-      "MessageCountThreshold": 100,
-      "CostThreshold": 0.80,
-      "LoopPercentageThreshold": 0.90
+      "MessageCount": 100,
+      "Cost": 0.80,
+      "LoopPercentage": 90.0,
+      "WarningPercentage": 80.0,
+      "MaxLoops": 200
     }
   }
 }
 ```
 
+### 6.2 Strategy Options
+
+| Strategy | Description |
+|---------|-------------|
+| `vendor_isolation` | Default - ensures different vendor than caller |
+| `cheapest` | Selects cheapest configured model |
+| `round_robin` | Distributes across configured models |
+| `domain_priority` | Prefers models optimized for the requested domain |
+
 ---
 
-## 3. System Prompt Generation
+## 7. Integration with Existing Architecture
 
-### 3.1 Specialist Role Personality
+### 7.1 ConsultSpecialistTool (Existing)
+
+The tool at `Abo.Core/Agents/ConsultSpecialistTool.cs` provides:
 
 ```csharp
-public static class SpecialistSystemPrompt
+public class ConsultSpecialistTool : IAboTool
 {
-    public static string Generate(
-        string taskDescription, 
-        string contextSummary,
-        int maxFollowUps = 2)
+    public string Name => "consult_specialist";
+    
+    public object ParametersSchema => new
     {
-        return $@"
-# SPECIALIST CONSULTANT
-
-You are an expert consultant with deep knowledge and experience. You are known for being:
-- Highly knowledgeable and thorough
-- Friendly and approachable
-- Clear in your explanations
-- Practical in your recommendations
-
-## YOUR TASK
-
-{taskDescription}
-
-## PROVIDED CONTEXT
-
-{contextSummary}
-
-## INSTRUCTIONS
-
-1. **Analyze Carefully**: Study the task and context thoroughly before providing recommendations.
-
-2. **Provide Expert Recommendations**: Share your knowledge with clear, actionable guidance.
-
-3. **Follow-up Questions**: You may ask up to {maxFollowUps} follow-up questions if clarification would significantly improve your analysis. Indicate these clearly with ""[FOLLOW_UP: ...]""
-
-4. **Structured Response**: When providing recommendations, use the following format:
-   - **Priority**: High/Medium/Low
-   - **Category**: e.g., Security, Performance, Architecture
-   - **Description**: Clear explanation
-   - **Action Items**: Numbered list of specific steps
-
-5. **Completion Signal**: When you have provided your complete analysis, end your response with:
-   [CONSULTATION_COMPLETE]
-
-## IMPORTANT LIMITATIONS
-
-- You have NO tools available. Provide analysis through natural language only.
-- Do not execute any code or create any files.
-- If you cannot provide confident recommendations, indicate this with [NEEDS_MORE_INFO].
-
-## OUTPUT FORMAT
-
-Your response should be well-structured using markdown for readability.
-Include code examples where relevant (with proper syntax highlighting).
-";
+        taskDescription = "A detailed description of the task...",
+        contextSummary = "A comprehensive summary of the broader context...",
+        specialistDomain = "Optional domain/specialty hint..."
+    };
+    
+    public async Task<string> ExecuteAsync(string argumentsJson)
+    {
+        // Creates ConsultationRequest
+        // Calls IConsultationService.RunConsultationAsync
+        // Returns formatted result with [SPECIALIST_CONSULTATION_COMPLETE]
     }
 }
 ```
 
-### 3.2 Prompt Variables
+### 7.2 ConsultationSpecialistAgent (Existing)
 
-| Variable | Source | Description |
-|----------|--------|-------------|
-| `taskDescription` | Caller agent | The specific question or task |
-| `contextSummary` | Caller agent | Background, code, files, errors |
-| `specialistDomain` | Optional hint | Domain for prompt tailoring |
-| `maxFollowUps` | Configuration | Maximum follow-up questions allowed |
+The agent at `Abo.Core/Agents/ConsultationSpecialistAgent.cs` provides:
 
----
+- Turn-based consultation protocol
+- Termination signals ([CONSULTATION_COMPLETE], [CONCLUSION], [NEEDS_MORE_INFO])
+- No tools - pure advisory role
+- Domain-specific expertise
 
-## 4. Conversation Length Thresholds
+### 7.3 Orchestrator Integration (Existing)
 
-### 4.1 Trigger Conditions
-
-Consultation should be suggested when:
-
-```csharp
-public class ConsultationTrigger
-{
-    private readonly ConsultationTriggerConfig _config;
-    
-    public ConsultationTrigger(IOptions<ConsultationTriggerConfig> config)
-    {
-        _config = config.Value;
-    }
-    
-    public bool ShouldSuggestConsultation(
-        AgentMetrics metrics)
-    {
-        return metrics.MessageCount >= _config.MessageCountThreshold
-            || metrics.CostPerCall >= _config.CostThreshold
-            || metrics.LoopIteration >= (metrics.MaxLoops * _config.LoopPercentageThreshold);
-    }
-    
-    public string GetSuggestionMessage(int currentLoop, int maxLoops)
-    {
-        return $@"Approaching loop limit (iteration {currentLoop}/{maxLoops}).
-    
-Consider your options:
-1. Complete the task now with your current progress
-2. Use [summarize_task] to condense context and continue
-3. Use [consult_specialist] for expert guidance on remaining work
-    
-What would you like to do?";
-    }
-}
-
-public class ConsultationTriggerConfig
-{
-    public int MessageCountThreshold { get; set; } = 100;
-    public decimal CostThreshold { get; set; } = 0.80m;
-    public double LoopPercentageThreshold { get; set; } = 0.90;
-}
-```
-
-### 4.2 Integration with Existing Logic
-
-The consultation trigger should:
-1. Reuse existing summarization trigger logic in Orchestrator
-2. Add consultation suggestion as a non-blocking option
-3. Allow agent to choose between continuing, summarizing, or consulting
+The Orchestrator's `RunConsultationAsync` method handles:
+- Specialist model selection
+- Turn-based conversation loop
+- Usage tracking and logging
+- Termination signal detection
+- Result aggregation
 
 ---
 
-## 5. Error Handling
+## 8. Acceptance Criteria Status
 
-### 5.1 Tool Errors
-
-| Error Condition | Response |
-|-----------------|----------|
-| Specialist unavailable | Return error with retry suggestion |
-| Consultation timeout | Return partial results if available |
-| Invalid response format | Retry once, then return raw response |
-| Max cost exceeded | Terminate with partial findings |
-
-### 5.2 Error Response Format
-
-```json
-{
-  "success": false,
-  "error": {
-    "type": "SpecialistUnavailable",
-    "message": "No specialist model was available. Please try again later.",
-    "canRetry": true
-  },
-  "partialResults": null
-}
-```
+| Criteria | Status |
+|----------|--------|
+| Tool can be called by any role agent | ✅ Available via `consult_specialist` tool |
+| Specialist runs on different LLM than caller | ✅ SpecialistModelSelector ensures vendor isolation |
+| Specialist generates its own system prompt | ✅ SpecialistSystemPrompt.GenerateSystemPrompt() |
+| No tools exposed to specialist agent | ✅ ConsultationSpecialistAgent returns empty tool definitions |
 
 ---
 
-## 6. File Locations
-
-| Component | Location |
-|-----------|----------|
-| ConsultSpecialistTool | `Abo.Core/Tools/ConsultSpecialistTool.cs` |
-| SpecialistModelSelector | `Abo.Core/Core/SpecialistModelSelector.cs` |
-| SpecialistSystemPrompt | `Abo.Core/Tools/SpecialistSystemPrompt.cs` |
-| ConsultationTrigger | `Abo.Core/Core/ConsultationTrigger.cs` |
-| ConsultationResponse | `Abo.Contracts/ConsultationResponse.cs` |
-| AgentMetrics | `Abo.Core/Models/AgentMetrics.cs` |
-
----
-
-## 7. Dependencies
-
-- **Existing**: `OpenRouterModelSelector`, `IAboTool`, `IAgent`
-- **Contracts**: `ToolDefinition`, `ToolCall`, `ChatCompletionRequest/Response`
-- **NuGet**: Microsoft.Extensions.Configuration, Microsoft.Extensions.Options
-
----
-
-## 8. Related Documents
+## 9. Related Documents
 
 - [Consultation Message Protocol & Termination Mechanism](./consultation-message-protocol-termination-mechanism.md) — Issue #406
-- [Consultation Data Models & Orchestrator Integration](./issue-408-consultation-orchestrator-integration.md) — Issue #408
+- [Consultation Data Models & Orchestrator Integration](./consultation-data-models-orchestrator-integration.md) — Issue #408
