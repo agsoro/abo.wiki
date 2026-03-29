@@ -4,6 +4,13 @@ Tools in ABO are local C# methods that act as plugins and can be triggered by th
 
 ---
 
+## Table of Contents
+
+- [IAboTool Pattern](#iabotool-pattern)
+- [Security Model](#security-model)
+- [Tool Categories](#tool-categories)
+- [Tool Availability by Agent](#tool-availability-by-agent)
+
 ## IAboTool Pattern
 
 Since ABO uses pure .NET without proprietary SDKs, tools are standard C# classes implementing the `IAboTool` interface.
@@ -59,4 +66,12 @@ The tool execution model ensures the AI has **no direct access** to databases or
 
 ---
 
-*See also: [Global Tools](tools-general) | [PMO Tools](tools-pmo) | [Connector Tools](tools-connector) | [Roles Reference](../3-Agents/roles-reference) | [Agents Overview](../3-Agents/agents-overview)*
+*See also: [Global Tools](./tools-general) | [PMO Tools](./tools-pmo) | [Connector Tools](./tools-connector) | [Roles Reference](../3-Agents/roles-reference) | [Agents Overview](../3-Agents/agents-overview)*
+
+---
+
+| Property | Value |
+|---|---|
+| Last Updated | 2025-01-27 |
+| Audience | Developers |
+| Maintained By | Architecture Team |
