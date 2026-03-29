@@ -4,6 +4,13 @@ Application services are singleton services that provide core business logic and
 
 ---
 
+## Table of Contents
+
+- [SessionService](#sessionservice)
+- [UserService](#userservice)
+- [StartupStatusService](#startupstatusservice)
+- [TrafficLoggerService](#trafficloggerservice)
+
 ## `SessionService`
 
 - **Namespace**: `Abo.Core`
@@ -86,4 +93,12 @@ Application services are singleton services that provide core business logic and
 
 ---
 
-*See also: [Background Services](services-background) | [Integrations](services-integrations) | [Web API](../2-Architecture/architecture-web-api)*
+*See also: [Background Services](./services-background) | [Integrations](./services-integrations) | [Web API](../2-Architecture/architecture-web-api)*
+
+---
+
+| Property | Value |
+|---|---|
+| Last Updated | 2025-01-27 |
+| Audience | Developers |
+| Maintained By | Architecture Team |
