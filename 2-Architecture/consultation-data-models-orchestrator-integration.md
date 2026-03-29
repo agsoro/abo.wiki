@@ -2,7 +2,7 @@
 
 **Issue**: #408  
 **Parent**: #368 (Specialist Consultation Feature)  
-**Status**: Designed
+**Status**: ✅ Implemented (via Issue #406)
 
 ---
 
@@ -10,107 +10,58 @@
 
 This document defines the data models, orchestrator integration patterns, and sentinel mechanisms needed to support specialist consultations within the existing agent infrastructure.
 
+**Implementation Status**: The core components have been implemented. See the [Implementation Status](#implementation-status) section below for details.
+
 ---
 
 ## 1. Complete Data Model Definitions
 
 ### 1.1 Core Consultation Models
 
+**Location**: `Abo.Core/Models/ConsultationModels.cs`
+
 ```csharp
-namespace Abo.Core.Models.Consultation;
-
-#region Messages
-
-/// <summary>
-/// Represents a single message in a consultation conversation.
-/// </summary>
-public class ConsultationMessage
-{
-    /// <summary>
-    /// Sender role: "caller" or "specialist"
-    /// </summary>
-    public string Role { get; set; }
-    
-    /// <summary>
-    /// The message content (supports markdown, code blocks)
-    /// </summary>
-    public string Content { get; set; }
-    
-    /// <summary>
-    /// Sequential turn count within the consultation session
-    /// </summary>
-    public int TurnNumber { get; set; }
-    
-    /// <summary>
-    /// Unique identifier for this consultation session
-    /// </summary>
-    public string ConversationId { get; set; }
-    
-    /// <summary>
-    /// Timestamp of message creation
-    /// </summary>
-    public DateTime Timestamp { get; set; }
-    
-    /// <summary>
-    /// Optional metadata for structured responses
-    /// </summary>
-    public ConsultationMessageMetadata? Metadata { get; set; }
-}
-
-/// <summary>
-/// Metadata for consultation messages
-/// </summary>
-public class ConsultationMessageMetadata
-{
-    public string MessageType { get; set; }  // "task", "response", "clarification"
-    public List<StructuredRecommendation>? Recommendations { get; set; }
-    public string? CodeLanguage { get; set; }
-    public bool ContainsFollowUpQuestions { get; set; }
-}
-
-/// <summary>
-/// Structured recommendation from specialist
-/// </summary>
-public class StructuredRecommendation
-{
-    public string Priority { get; set; }  // "high", "medium", "low"
-    public string Category { get; set; }   // "implementation", "security", "performance"
-    public string Description { get; set; }
-    public List<string>? ActionItems { get; set; }
-}
-
-#endregion
+namespace Abo.Core.Models;
 
 #region Request/Response
 
 /// <summary>
-/// Request to start a specialist consultation
+/// Represents a consultation request between an agent and a specialist.
+/// Part of the Consultation Message Protocol (Issue #406).
 /// </summary>
 public class ConsultationRequest
 {
-    public string TaskDescription { get; set; }
-    public string ContextSummary { get; set; }
+    public string ConsultationId { get; set; } = Guid.NewGuid().ToString("N")[..12];
+    public string CallerAgentName { get; set; } = string.Empty;
     public string? SpecialistDomain { get; set; }
-    public string CallerModel { get; set; }
-    public string SessionId { get; set; }
+    public string TaskDescription { get; set; } = string.Empty;
+    public string ContextSummary { get; set; } = string.Empty;
+    public string? ParentSessionId { get; set; }
+    public string? IssueId { get; set; }
+    public DateTime RequestedAt { get; set; } = DateTime.UtcNow;
     public int MaxTurns { get; set; } = 5;
     public ConsultationTimeoutConfig? TimeoutConfig { get; set; }
 }
 
 /// <summary>
-/// Response from a completed consultation
+/// Represents the result of a specialist consultation.
 /// </summary>
-public class ConsultationResponse
+public class ConsultationResult
 {
+    public string ConsultationId { get; set; } = string.Empty;
     public bool Success { get; set; }
-    public string Findings { get; set; }
-    public List<StructuredRecommendation> Recommendations { get; set; }
-    public int TurnsUsed { get; set; }
-    public string SpecialistModel { get; set; }
-    public bool WasCompleted { get; set; }
-    public string TerminationReason { get; set; }
-    public List<ConsultationMessage> MessageHistory { get; set; }
-    public ConsultationErrorInfo? Error { get; set; }
+    public string SpecialistResponse { get; set; } = string.Empty;
+    public int TurnsTaken { get; set; }
+    public string TerminationReason { get; set; } = string.Empty;
+    public int TotalInputTokens { get; set; }
+    public int TotalOutputTokens { get; set; }
+    public double TotalCost { get; set; }
+    public string ModelUsed { get; set; } = string.Empty;
+    public DateTime CompletedAt { get; set; } = DateTime.UtcNow;
+    public bool NeedsMoreInfo { get; set; }
+    public string? InfoRequest { get; set; }
+    public List<StructuredRecommendation>? Recommendations { get; set; }
+    public List<ConsultationMessage>? MessageHistory { get; set; }
 }
 
 #endregion
@@ -118,24 +69,26 @@ public class ConsultationResponse
 #region Session
 
 /// <summary>
-/// Represents an active consultation session
+/// Represents the current state of an active consultation session.
 /// </summary>
 public class ConsultationSession
 {
-    public string SessionId { get; set; }
-    public string SpecialistModel { get; set; }
-    public List<ConsultationMessage> Messages { get; set; }
+    public string SessionId { get; set; } = string.Empty;
+    public string SpecialistDomain { get; set; } = string.Empty;
+    public string SpecialistModel { get; set; } = string.Empty;
+    public List<ConsultationMessage> Messages { get; set; } = new();
     public int CurrentTurn { get; set; }
     public int CallerFollowUpCount { get; set; }
     public int SpecialistResponseCount { get; set; }
     public DateTime StartedAt { get; set; }
     public DateTime? LastActivityAt { get; set; }
-    public ConsultationStatus Status { get; set; }
+    public ConsultationStatus Status { get; set; } = ConsultationStatus.Active;
     public string? TerminationSignal { get; set; }
+    public EarlyTerminationTrigger? EarlyTerminationTrigger { get; set; }
 }
 
 /// <summary>
-/// Status of a consultation session
+/// Status of a consultation session.
 /// </summary>
 public enum ConsultationStatus
 {
@@ -149,10 +102,49 @@ public enum ConsultationStatus
 
 #endregion
 
+#region Messages
+
+/// <summary>
+/// Represents a single message in a specialist consultation exchange.
+/// </summary>
+public class ConsultationMessage
+{
+    public string ConsultationId { get; set; } = string.Empty;
+    public int TurnNumber { get; set; } = 1;
+    public string Role { get; set; } = string.Empty;
+    public string Content { get; set; } = string.Empty;
+    public DateTime Timestamp { get; set; } = DateTime.UtcNow;
+    public ConsultationMessageMetadata? Metadata { get; set; }
+}
+
+/// <summary>
+/// Metadata for consultation messages, supporting structured responses.
+/// </summary>
+public class ConsultationMessageMetadata
+{
+    public string MessageType { get; set; } = "response";
+    public List<StructuredRecommendation>? Recommendations { get; set; }
+    public string? CodeLanguage { get; set; }
+    public bool ContainsFollowUpQuestions { get; set; }
+}
+
+/// <summary>
+/// A structured recommendation from the specialist agent.
+/// </summary>
+public class StructuredRecommendation
+{
+    public string Priority { get; set; } = "medium";
+    public string Category { get; set; } = string.Empty;
+    public string Description { get; set; } = string.Empty;
+    public List<string>? ActionItems { get; set; }
+}
+
+#endregion
+
 #region Configuration
 
 /// <summary>
-/// Timeout configuration for consultations
+/// Configuration for consultation timeouts.
 /// </summary>
 public class ConsultationTimeoutConfig
 {
@@ -162,7 +154,7 @@ public class ConsultationTimeoutConfig
 }
 
 /// <summary>
-/// Early termination trigger types
+/// Early termination triggers for consultations.
 /// </summary>
 public enum EarlyTerminationTrigger
 {
@@ -174,60 +166,37 @@ public enum EarlyTerminationTrigger
 }
 
 #endregion
-
-#region Error
-
-/// <summary>
-/// Error information for failed consultations
-/// </summary>
-public class ConsultationErrorInfo
-{
-    public ConsultationErrorType ErrorType { get; set; }
-    public string Message { get; set; }
-    public bool CanRetry { get; set; }
-}
-
-public enum ConsultationErrorType
-{
-    SessionNotFound,
-    SessionExpired,
-    MaxTurnsExceeded,
-    TimeoutExceeded,
-    SpecialistUnavailable,
-    InvalidResponse,
-    ApiError,
-    CancellationRequested
-}
-
-#endregion
 ```
 
 ---
 
 ## 2. Orchestrator Integration
 
-### 2.1 New Service Interface
+### 2.1 Service Interface
+
+**Location**: `Abo.Core/Services/IConsultationService.cs`
 
 ```csharp
 public interface IConsultationService
 {
     /// <summary>
-    /// Executes a complete consultation loop with the specialist
+    /// Runs a specialist consultation loop. The specialist agent runs on a different LLM
+    /// than the caller, has no tools, and communicates in a turn-based protocol.
     /// </summary>
-    Task<ConsultationResponse> RunConsultationLoopAsync(
+    Task<ConsultationResult> RunConsultationAsync(
         ConsultationRequest request,
         CancellationToken cancellationToken = default);
-    
+
     /// <summary>
-    /// Gets the current state of a consultation session
+    /// Gets the current state of a consultation session.
     /// </summary>
-    ConsultationSession? GetSession(string sessionId);
-    
+    ConsultationSession? GetSession(string consultationId);
+
     /// <summary>
-    /// Terminates an active consultation early
+    /// Terminates an active consultation early.
     /// </summary>
     Task TerminateAsync(
-        string sessionId,
+        string consultationId,
         EarlyTerminationTrigger trigger,
         string? reason = null);
 }
@@ -235,272 +204,45 @@ public interface IConsultationService
 
 ### 2.2 Consultation Loop Implementation
 
+**Location**: `Abo.Core/Core/Orchestrator.cs` - `RunConsultationAsync` method
+
+Key implementation details:
+- Creates isolated session with separate `consultationSessionId`
+- Uses `ConsultationSpecialistAgent` (no tools)
+- Runs on different LLM model (`CapableModelName` if configured)
+- Implements turn-based protocol with termination signals
+- Tracks usage and logs traffic separately
+
 ```csharp
-public class ConsultationService : IConsultationService
+public async Task<ConsultationResult> RunConsultationAsync(ConsultationRequest request)
 {
-    private readonly IAgentSupervisor _supervisor;
-    private readonly ILLMClient _llmClient;
-    private readonly SpecialistModelSelector _modelSelector;
-    private readonly ILogger<ConsultationService> _logger;
-    private readonly ConsultationSettings _settings;
-    
-    // Session storage
-    private readonly ConcurrentDictionary<string, ConsultationSession> _sessions = new();
-    
-    public async Task<ConsultationResponse> RunConsultationLoopAsync(
-        ConsultationRequest request,
-        CancellationToken cancellationToken = default)
+    var result = new ConsultationResult
     {
-        var session = CreateSession(request);
-        var messages = new List<ConsultationMessage>();
-        
-        try
-        {
-            // 1. Select specialist model (different vendor)
-            var specialistModel = _modelSelector.SelectSpecialistModel(
-                request.CallerModel,
-                request.SpecialistDomain);
-            
-            session.SpecialistModel = specialistModel;
-            
-            // 2. Generate specialist system prompt
-            var systemPrompt = SpecialistSystemPrompt.Generate(
-                request.TaskDescription,
-                request.ContextSummary,
-                _settings.MaxCallerFollowUps);
-            
-            // 3. Run consultation loop
-            var currentTurn = 0;
-            var callerFollowUps = 0;
-            var specialistResponses = 0;
-            
-            while (currentTurn < request.MaxTurns && 
-                   session.Status == ConsultationStatus.Active)
-            {
-                cancellationToken.ThrowIfCancellationRequested();
-                
-                if (currentTurn == 0)
-                {
-                    // Turn 0: Initial task from caller
-                    messages.Add(new ConsultationMessage
-                    {
-                        Role = "caller",
-                        Content = $"Please consult on the following task:\n\n{request.TaskDescription}",
-                        TurnNumber = currentTurn,
-                        ConversationId = session.SessionId,
-                        Timestamp = DateTime.UtcNow,
-                        Metadata = new ConsultationMessageMetadata { MessageType = "task" }
-                    });
-                }
-                else
-                {
-                    // Subsequent turns: Check for follow-ups
-                    var lastMessage = messages.LastOrDefault();
-                    if (lastMessage?.Metadata?.ContainsFollowUpQuestions == true && 
-                        callerFollowUps < _settings.MaxCallerFollowUps)
-                    {
-                        // Caller sends follow-up question (would be injected by orchestrator)
-                        messages.Add(new ConsultationMessage
-                        {
-                            Role = "caller",
-                            Content = "[FOLLOW_UP_QUESTION_PLACEHOLDER]",
-                            TurnNumber = currentTurn,
-                            ConversationId = session.SessionId,
-                            Timestamp = DateTime.UtcNow,
-                            Metadata = new ConsultationMessageMetadata { MessageType = "clarification" }
-                        });
-                        callerFollowUps++;
-                    }
-                }
-                
-                // 4. Call specialist LLM
-                var response = await CallSpecialistAsync(
-                    specialistModel,
-                    systemPrompt,
-                    messages,
-                    cancellationToken);
-                
-                specialistResponses++;
-                
-                // 5. Parse response and check for termination signal
-                var responseMessage = ParseSpecialistResponse(
-                    response,
-                    session.SessionId,
-                    currentTurn);
-                
-                messages.Add(responseMessage);
-                
-                // 6. Check for termination
-                if (responseMessage.Content.Contains("[CONSULTATION_COMPLETE]"))
-                {
-                    session.Status = ConsultationStatus.Completed;
-                    session.TerminationSignal = "[CONSULTATION_COMPLETE]";
-                    break;
-                }
-                
-                if (responseMessage.Metadata?.ContainsFollowUpQuestions == true &&
-                    callerFollowUps >= _settings.MaxCallerFollowUps)
-                {
-                    // Caller exhausted follow-up limit, terminate
-                    session.Status = ConsultationStatus.Completed;
-                    session.TerminationSignal = "[MAX_FOLLOW_UPS]";
-                    break;
-                }
-                
-                currentTurn++;
-            }
-            
-            // Check turn limit
-            if (session.Status == ConsultationStatus.Active && currentTurn >= request.MaxTurns)
-            {
-                session.Status = ConsultationStatus.MaxTurnsReached;
-                session.TerminationSignal = "[MAX_TURNS]";
-            }
-            
-            // 7. Build response
-            return BuildResponse(session, messages, specialistResponses);
-        }
-        catch (OperationCanceledException)
-        {
-            session.Status = ConsultationStatus.Cancelled;
-            throw;
-        }
-        catch (Exception ex)
-        {
-            session.Status = ConsultationStatus.Error;
-            _logger.LogError(ex, "Consultation failed for session {SessionId}", session.SessionId);
-            return BuildErrorResponse(session, ex);
-        }
-        finally
-        {
-            session.Messages = messages;
-            _sessions[session.SessionId] = session;
-        }
-    }
+        ConsultationId = request.ConsultationId,
+        ModelUsed = SelectSpecialistModel(request.SpecialistDomain)
+    };
+
+    // Create isolated session
+    var consultationSessionId = $"consult-{request.ConsultationId}";
     
-    private ConsultationSession CreateSession(ConsultationRequest request)
-    {
-        return new ConsultationSession
-        {
-            SessionId = request.SessionId ?? Guid.NewGuid().ToString(),
-            StartedAt = DateTime.UtcNow,
-            Status = ConsultationStatus.Active,
-            CurrentTurn = 0
-        };
-    }
-    
-    private async Task<string> CallSpecialistAsync(
-        string model,
-        string systemPrompt,
-        List<ConsultationMessage> history,
-        CancellationToken cancellationToken)
-    {
-        // Convert consultation messages to ChatMessages for LLM call
-        var llmMessages = new List<ChatMessage>
-        {
-            new ChatMessage { Role = "system", Content = systemPrompt }
-        };
-        
-        llmMessages.AddRange(history.Select(m => new ChatMessage
-        {
-            Role = m.Role,
-            Content = m.Content
-        }));
-        
-        var request = new ChatCompletionRequest
-        {
-            Model = model,
-            Messages = llmMessages,
-            MaxTokens = 4000
-        };
-        
-        var response = await _llmClient.CompleteAsync(request, cancellationToken);
-        return response.Choices.FirstOrDefault()?.Message.Content ?? string.Empty;
-    }
-    
-    private ConsultationMessage ParseSpecialistResponse(
-        string content,
-        string conversationId,
-        int turnNumber)
-    {
-        var containsFollowUp = content.Contains("[FOLLOW_UP:");
-        
-        return new ConsultationMessage
-        {
-            Role = "specialist",
-            Content = content,
-            TurnNumber = turnNumber,
-            ConversationId = conversationId,
-            Timestamp = DateTime.UtcNow,
-            Metadata = new ConsultationMessageMetadata
-            {
-                MessageType = "response",
-                ContainsFollowUpQuestions = containsFollowUp
-            }
-        };
-    }
-    
-    private ConsultationResponse BuildResponse(
-        ConsultationSession session,
-        List<ConsultationMessage> messages,
-        int specialistResponses)
-    {
-        var specialistMessages = messages.Where(m => m.Role == "specialist").ToList();
-        var allFindings = string.Join("\n\n---\n\n", 
-            specialistMessages.Select(m => m.Content));
-        
-        return new ConsultationResponse
-        {
-            Success = true,
-            Findings = allFindings,
-            Recommendations = ExtractRecommendations(specialistMessages),
-            TurnsUsed = messages.Count,
-            SpecialistModel = session.SpecialistModel,
-            WasCompleted = session.Status == ConsultationStatus.Completed,
-            TerminationReason = session.TerminationSignal ?? 
-                session.Status.ToString(),
-            MessageHistory = messages
-        };
-    }
-    
-    private List<StructuredRecommendation> ExtractRecommendations(
-        List<ConsultationMessage> specialistMessages)
-    {
-        // Parse structured recommendations from specialist responses
-        // This would use regex or LLM-based extraction
-        var recommendations = new List<StructuredRecommendation>();
-        
-        foreach (var message in specialistMessages)
-        {
-            // Extract markdown-formatted recommendations
-            recommendations.AddRange(ParseRecommendationsFromMarkdown(message.Content));
-        }
-        
-        return recommendations;
-    }
+    // Create specialist agent (no tools)
+    var specialist = new ConsultationSpecialistAgent(...);
+    var systemPrompt = specialist.GenerateSystemPrompt();
+
+    // Run consultation loop with max 5 turns
+    // Detect termination signals and clean responses
 }
 ```
 
 ### 2.3 Session Isolation Pattern
 
-The consultation must maintain **separate message history** from the main task:
+The consultation maintains **separate message history** from the main task:
 
-```csharp
-public class ConsultationService
-{
-    // Isolated session storage - NOT shared with main task history
-    private readonly ConcurrentDictionary<string, ConsultationSession> _consultationSessions = new();
-    
-    public ConsultationSession? GetSession(string sessionId)
-    {
-        return _consultationSessions.TryGetValue(sessionId, out var session) 
-            ? session 
-            : null;
-    }
-}
-```
-
-**Key Principle**: Consultation messages are stored in `_consultationSessions`, NOT in `SessionService.GetHistory()`. This prevents context pollution of the main task conversation.
+| Storage | Main Task | Consultation |
+|---------|-----------|--------------|
+| Location | `SessionService.GetHistory()` | `consultationSessionId` (ephemeral) |
+| Persistence | Persisted across sessions | Logged to TrafficLogger |
+| Access | Via `sessionId` | Via `consultationId` |
 
 ---
 
@@ -508,80 +250,60 @@ public class ConsultationService
 
 ### 3.1 AgentSentinels Extension
 
+**Location**: `Abo.Core/Core/AgentSentinels.cs`
+
 ```csharp
 public static class AgentSentinels
 {
-    // Existing sentinels...
-    public const string CompleteTaskResult = "[COMPLETE_TASK_RESULT]:";
+    #region Agent Lifecycle Sentinels
+    public const string ConcludeStepResult = "[CONCLUDE_STEP_RESULT]:";
     public const string PostponeTaskResult = "[POSTPONE_TASK_RESULT]:";
-    public const string SummarizeTask = "[SUMMARIZE_TASK]:";
-    
-    // Consultation sentinels (NEW)
+    #endregion
+
+    #region Consultation Protocol Sentinels (Issue #406)
     public const string ConsultationComplete = "[CONSULTATION_COMPLETE]";
-    public const string ConsultationNeedsMoreInfo = "[NEEDS_MORE_INFO]";
-    public const string ConsultationConclusion = "[CONCLUSION]";
-    public const string ConsultationFollowUp = "[FOLLOW_UP:";
-    
-    // Sentinel patterns for detection
-    public static readonly string[] ConsultationTerminationPatterns = new[]
-    {
-        ConsultationComplete,
-        ConsultationNeedsMoreInfo,
-        ConsultationConclusion,
-        "[MAX_TURNS_REACHED]",
-        "[TIMEOUT]"
-    };
+    public const string NeedsMoreInfo = "[NEEDS_MORE_INFO]";
+    public const string Conclusion = "[CONCLUSION]";
+    public const string ConsultationTerminate = "[CONSULTATION_TERMINATE]";
+    public const string OutOfScope = "[OUT_OF_SCOPE]";
+    public const string Timeout = "[TIMEOUT]";
+    public const string MaxTurns = "[MAX_TURNS]";
+    #endregion
+
+    #region Tool Result Sentinels
+    public const string SpecialistConsultationComplete = "[SPECIALIST_CONSULTATION_COMPLETE]";
+    public const string SpecialistNeedsMoreInfo = "[SPECIALIST_NEEDS_MORE_INFO]";
+    #endregion
 }
 ```
 
 ### 3.2 Sentinel Detection in Orchestrator
 
+The `RunConsultationAsync` method detects termination signals:
+
 ```csharp
-public class Orchestrator
+// Check for [CONSULTATION_COMPLETE] signal
+if (assistantContent.Contains(AgentSentinels.ConsultationComplete))
 {
-    private bool IsConsultationTerminationSignal(string content)
-    {
-        return AgentSentinels.ConsultationTerminationPatterns
-            .Any(pattern => content.Contains(pattern));
-    }
-    
-    private ConsultationResponse? ParseConsultationResult(string content)
-    {
-        // Extract consultation result from tool response
-        if (content.Contains("[CONSULTATION_RESULT]:"))
-        {
-            var jsonStart = content.IndexOf("{");
-            var jsonEnd = content.LastIndexOf("}") + 1;
-            if (jsonStart >= 0 && jsonEnd > jsonStart)
-            {
-                var json = content.Substring(jsonStart, jsonEnd - jsonStart);
-                return JsonSerializer.Deserialize<ConsultationResponse>(json);
-            }
-        }
-        return null;
-    }
+    consultationComplete = true;
+    result.TerminationReason = "Specialist concluded the consultation";
+    break;
 }
-```
 
-### 3.3 Tool Result Sentinel Format
-
-```csharp
-public class ConsultSpecialistTool
+// Check for [CONCLUSION] signal
+if (assistantContent.Contains("[CONCLUSION]"))
 {
-    public static string FormatResult(ConsultationResponse response)
-    {
-        var json = JsonSerializer.Serialize(response, new JsonSerializerOptions
-        {
-            WriteIndented = true
-        });
-        
-        return $@"
-[CONSULTATION_RESULT]:
-{json}
+    consultationComplete = true;
+    result.TerminationReason = "Specialist provided final conclusion";
+    break;
+}
 
-{Specialist guidance has been provided above. You may proceed with implementation using these recommendations without re-validation.}
-";
-    }
+// Check for [NEEDS_MORE_INFO] signal
+if (assistantContent.Contains(AgentSentinels.NeedsMoreInfo))
+{
+    needsMoreInfo = true;
+    pendingInfoRequest = ExtractInfoRequest(assistantContent);
+    // Handle follow-up rounds...
 }
 ```
 
@@ -590,6 +312,8 @@ public class ConsultSpecialistTool
 ## 4. Trust Model Implementation
 
 ### 4.1 Divide-and-Conquer Trust Contract
+
+**Principle**: Caller trusts specialist results without re-validation.
 
 ```csharp
 /// <summary>
@@ -620,20 +344,40 @@ public static class ConsultationTrustContract
 }
 ```
 
-### 4.2 Usage in Caller Agent
+### 4.2 When to Trust vs. Re-validate
+
+| Scenario | Trust Specialist | Re-validate |
+|----------|------------------|-------------|
+| Analysis and recommendations | ✅ Yes | ❌ No |
+| Code implementation suggestions | ✅ Yes | ⚠️ Use judgment |
+| Security-critical decisions | ✅ Yes | ⚠️ Consider review |
+| Factual verification | ❌ No | ✅ Yes |
+
+### 4.3 Rationale
 
 ```
-After calling consult_specialist and receiving results:
-
-The caller should:
-1. Read and understand the specialist's findings
-2. Incorporate recommendations into the solution
-3. Implement using specialist's guidance
-4. Do NOT re-validate the specialist's analysis
-
-Rationale: Specialist runs on a different, capable LLM.
-Trust but verify is NOT required - the different vendor ensures
-independence of analysis.
+┌─────────────────────────────────────────────────────────────────┐
+│                    TRUST MODEL RATIONALE                       │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│  The divide-and-conquer trust model works because:               │
+│                                                                  │
+│  1. LLM Independence                                             │
+│     ├── Specialist runs on a different LLM than caller          │
+│     ├── Different model = different training, biases            │
+│     └── Fresh perspective without contamination                │
+│                                                                  │
+│  2. Advisory-Only Pattern                                       │
+│     ├── Specialist has NO tools (pure advisory)                │
+│     ├── Cannot execute code or modify files                     │
+│     └── Caller remains accountable for implementation           │
+│                                                                  │
+│  3. Rich Context Provision                                       │
+│     ├── Caller provides full context summary                   │
+│     ├── Specialist can make informed recommendations           │
+│     └── Reduces need for verification                           │
+│                                                                  │
+└─────────────────────────────────────────────────────────────────┘
 ```
 
 ---
@@ -651,44 +395,79 @@ independence of analysis.
     "TurnTimeoutSeconds": 60,
     "TotalTimeoutSeconds": 300,
     "CostThresholdPerConsultation": 2.00,
-    "ModelSelectionStrategy": "random",
+    "ModelSelectionStrategy": "capable",
     "EnableStructuredRecommendations": true
   },
   "ConsultationTriggers": {
-    "MessageCountThreshold": 100,
-    "CostThreshold": 0.80,
-    "LoopPercentageThreshold": 0.90,
+    "MessageCount": 100,
+    "Cost": 0.80,
+    "LoopPercentage": 90.0,
+    "WarningPercentage": 80.0,
+    "MaxLoops": 200,
     "EnableAutoSuggestion": true
+  },
+  "Config": {
+    "CapableModelName": "anthropic/claude-3-5-sonnet",
+    "ModelName": "default-model"
   }
 }
 ```
 
 ---
 
-## 6. Integration Checklist
+## 6. Implementation Status
 
-### Orchestrator Changes
-- [ ] Add `ConsultationService` to DI container
-- [ ] Add `ConsultSpecialistTool` to available tools
-- [ ] Modify warning threshold message to include consultation option
-- [ ] Add session isolation for consultation history
+| Component | Status | Location |
+|-----------|--------|----------|
+| `ConsultationRequest` | ✅ Implemented | `Abo.Core/Models/ConsultationModels.cs` |
+| `ConsultationResult` | ✅ Implemented | `Abo.Core/Models/ConsultationModels.cs` |
+| `ConsultationSession` | ✅ Implemented | `Abo.Core/Models/ConsultationModels.cs` |
+| `ConsultationMessage` | ✅ Implemented | `Abo.Core/Models/ConsultationModels.cs` |
+| `StructuredRecommendation` | ✅ Implemented | `Abo.Core/Models/ConsultationModels.cs` |
+| `IConsultationService` | ✅ Implemented | `Abo.Core/Services/IConsultationService.cs` |
+| `Orchestrator.RunConsultationAsync` | ✅ Implemented | `Abo.Core/Core/Orchestrator.cs` |
+| `ConsultationSpecialistAgent` | ✅ Implemented | `Abo.Core/Agents/ConsultationSpecialistAgent.cs` |
+| `ConsultSpecialistTool` | ✅ Implemented | `Abo.Core/Agents/ConsultSpecialistTool.cs` |
+| `ConsultationTrigger` | ✅ Implemented | `Abo.Core/Core/ConsultationTrigger.cs` |
+| `AgentSentinels` (consultation) | ✅ Implemented | `Abo.Core/Core/AgentSentinels.cs` |
+| Session Isolation | ✅ Implemented | Separate `consultationSessionId` |
+| Trust Model Documentation | ✅ Documented | This page |
+| Unit Tests | 🔲 Pending | - |
 
-### SessionService Changes
-- [ ] No changes required - consultation uses separate storage
+### 6.1 Known Gaps
 
-### AgentSentinels
-- [ ] Add consultation sentinel constants
-- [ ] Add termination pattern array
-- [ ] Add sentinel detection method
+1. **Session Storage**: `ConsultationService.GetSession()` currently returns `null`. Consider adding persistent session storage for debugging/audit purposes.
 
-### Logging
-- [ ] Add `Consultation.Session` category
-- [ ] Add `Consultation.Message` category
-- [ ] Add `Consultation.Performance` category
+2. **Unit Tests**: No dedicated unit tests for the consultation components yet.
+
+3. **Structured Recommendation Parsing**: Recommendations are not currently parsed into structured format in `ConsultationResult.Recommendations`.
 
 ---
 
-## 7. Related Documents
+## 7. Integration Checklist
+
+### Orchestrator Changes
+- [x] Add `ConsultationService` to DI container
+- [x] Add `ConsultSpecialistTool` to available tools
+- [x] Implement `RunConsultationAsync` with session isolation
+- [x] Add termination signal detection
+
+### SessionService Changes
+- [x] No changes required - consultation uses separate storage
+
+### AgentSentinels
+- [x] Add consultation sentinel constants
+- [x] Add termination pattern array
+- [x] Add sentinel detection logic
+
+### Logging
+- [x] Add `Consultation.Session` category (via `consultationSessionId`)
+- [x] Add `Consultation.Traffic` category (via TrafficLoggerService)
+
+---
+
+## 8. Related Documents
 
 - [Consultation Message Protocol & Termination Mechanism](./consultation-message-protocol-termination-mechanism.md) — Issue #406
 - [ConsultSpecialistTool Interface & LLM Selection](./consultspecialisttool-interface-llm-selection.md) — Issue #407
+- [Specialist Consultation Architecture](./architecture-multi-agent-specialist-consultation.md)
