@@ -4,11 +4,18 @@ Common issues, error codes, and debugging guides for ABO.
 
 ---
 
+## Table of Contents
+
+- [Common Issues](#common-issues)
+- [Getting Help](#getting-help)
+
 ## Common Issues
 
 *(Documentation coming soon)*
 
-### Getting Help
+---
+
+## Getting Help
 
 If you encounter issues not covered here:
 
@@ -19,3 +26,11 @@ If you encounter issues not covered here:
 ---
 
 *See also: [Architecture Overview](../2-Architecture/architecture-overview) | [Configuration](../5-Configuration/configuration-appsettings)*
+
+---
+
+| Property | Value |
+|---|---|
+| Last Updated | 2025-01-27 |
+| Audience | All |
+| Maintained By | Documentation Team |
