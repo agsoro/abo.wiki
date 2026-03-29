@@ -60,6 +60,74 @@ ABO exposes a minimal REST API (ASP.NET Core Minimal APIs) and a static Web UI.
 
 ---
 
+### `GET /api/issues/{id}/notes`
+**Description**: Retrieves the notes/annotations for a specific issue.  
+**Parameters**: `id` — The issue ID (e.g., `372`).  
+**Response (200)**:
+```json
+{
+  "notes": "Additional context about this issue..."
+}
+```
+**Response (404)**: If no issue with this ID is found.
+
+> **Note**: For GitHub issues, notes are stored using a `--- **ABO Notes:**` delimiter in the issue body. This endpoint extracts and returns just the notes content.
+
+---
+
+### `PATCH /api/issues/{id}/notes`
+**Description**: Updates the notes/annotations for a specific issue without modifying the issue body or other fields.  
+**Parameters**: `id` — The issue ID (e.g., `372`).  
+**Request Body** (`application/json`):
+```json
+{
+  "notes": "Updated notes content for this issue."
+}
+```
+**Response (200)**:
+```json
+{
+  "success": true,
+  "notes": "Updated notes content for this issue."
+}
+```
+**Response (404)**: If no issue with this ID is found.
+
+> **Note**: For GitHub issues, this endpoint preserves the original issue body and only updates the notes section (delimited by `--- **ABO Notes:**`).
+
+---
+
+### `GET /api/issues/{id}/details`
+**Description**: Returns comprehensive details for a specific issue, including notes and comments.  
+**Parameters**: `id` — The issue ID (e.g., `372`).  
+**Response (200)**:
+```json
+{
+  "id": "372",
+  "title": "feature: abo: add annotation/note functionality to dashboard",
+  "description": "Add the ability to annotate or add notes to issues directly through the dashboard interface...",
+  "status": "open",
+  "type": "feature",
+  "labels": ["size: M", "env: abo"],
+  "environmentName": "abo",
+  "project": "release-current",
+  "notes": "Additional context about this issue...",
+  "comments": [
+    {
+      "id": 1,
+      "body": "First comment on this issue",
+      "author": "user@example.com",
+      "createdAt": "2025-05-22T10:30:00Z"
+    }
+  ],
+  "createdAt": "2025-05-20T08:00:00Z",
+  "updatedAt": "2025-05-22T14:45:00Z"
+}
+```
+**Response (404)**: If no issue with this ID is found.
+
+---
+
 ### `GET /api/open-work`
 **Description**: Returns all open (non-closed) issues with their current workflow step.  
 **Response (200)**: JSON array of issue objects with `issueId`, `title`, `currentStep`, `environmentName`, `status`, `lastUpdated`.
