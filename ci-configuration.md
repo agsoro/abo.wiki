@@ -131,6 +131,7 @@ jobs:
       
       - name: Configure Environment
         run: |
+          mkdir -p Abo.Pm/Data
           echo "${{ secrets.DATA_ENVIRONMENTS_JSON }}" | base64 -d > Abo.Pm/Data/environments.json
       
       - name: Run Integration Tests
@@ -143,6 +144,12 @@ jobs:
 ### Environment File Location
 
 **Important:** The `environments.json` file must be placed at `Abo.Pm/Data/environments.json` (not at the repository root `Data/environments.json`).
+
+The workflow creates the directory and places the file:
+```bash
+mkdir -p Abo.Pm/Data
+echo "${{ secrets.DATA_ENVIRONMENTS_JSON }}" | base64 -d > Abo.Pm/Data/environments.json
+```
 
 This is because the integration tests use the path:
 ```csharp
