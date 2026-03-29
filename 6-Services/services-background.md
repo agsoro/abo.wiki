@@ -4,6 +4,12 @@ Background services in ABO are `IHostedService` implementations that run continu
 
 ---
 
+## Table of Contents
+
+- [MattermostListenerService](#mattermostlistenerservice)
+- [CronjobAutoStartService](#cronjobautostartservice)
+- [EnvironmentValidationService](#environmentvalidationservice)
+
 ## `MattermostListenerService`
 
 - **Namespace**: `Abo.Integrations.Mattermost`
@@ -49,4 +55,12 @@ Requires `Integrations:Mattermost:BaseUrl` and `Integrations:Mattermost:BotToken
 
 ---
 
-*See also: [Application Services](services-application) | [Integrations](services-integrations) | [Configuration – Environments](../5-Configuration/configuration-environments)*
+*See also: [Application Services](./services-application) | [Integrations](./services-integrations) | [Configuration – Environments](../5-Configuration/configuration-environments)*
+
+---
+
+| Property | Value |
+|---|---|
+| Last Updated | 2025-01-27 |
+| Audience | Developers |
+| Maintained By | Architecture Team |
