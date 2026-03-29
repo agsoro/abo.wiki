@@ -4,6 +4,13 @@ ABO is designed to be completely independent of the AI backend in use. It can se
 
 ---
 
+## Table of Contents
+
+- [appsettings.json](#appsettingsjson)
+- [All Configuration Keys (Config Section)](#all-configuration-keys-config-section)
+- [Setup Steps](#setup-steps)
+- [LLM Traffic Log](#llm-traffic-log)
+
 ## `appsettings.json`
 
 The AI backend is treated as a simple service endpoint:
@@ -60,4 +67,12 @@ ABO automatically logs all AI API requests and responses to a JSONL file:
 
 ---
 
-*See also: [Secrets & Integrations](configuration-secrets) | [Environments Configuration](configuration-environments)*
+*See also: [Secrets & Integrations](./configuration-secrets) | [Environments Configuration](./configuration-environments)*
+
+---
+
+| Property | Value |
+|---|---|
+| Last Updated | 2025-01-27 |
+| Audience | Developers |
+| Maintained By | Architecture Team |
