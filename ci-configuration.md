@@ -13,7 +13,7 @@ Tests are categorized using xUnit's `Trait` attribute:
 
 The test suite contains the following categorized tests:
 
-**Unit Tests (10 test files):**
+**Unit Tests (12 test files):**
 - `AgentSupervisorTests.cs`
 - `DashboardAgentFeedbackIntegrationTests.cs`
 - `DashboardApiEndpointTests.cs`
