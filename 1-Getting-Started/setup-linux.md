@@ -4,6 +4,20 @@ This guide covers how to install, configure, and run ABO on Ubuntu or Debian Lin
 
 ---
 
+## Table of Contents
+
+- [Prerequisites](#prerequisites)
+- [Clone ABO](#clone-abo)
+- [Install pyenv (No Sudo Required)](#install-pyenv-no-sudo-required)
+- [Install a Python Version via pyenv](#install-a-python-version-via-pyenv)
+- [Set Python Version per Repository](#set-python-version-per-repository)
+- [Configure `environments.json` for Linux](#configure-environmentsjson-for-linux)
+- [Configure Secrets](#configure-secrets)
+- [Build and Run ABO](#build-and-run-abo)
+- [OS-Aware Python Execution](#os-aware-python-execution)
+- [Troubleshooting](#troubleshooting)
+- [See also](#see-also)
+
 ## Prerequisites
 
 | Requirement | Version | Install Command |
@@ -218,3 +232,11 @@ Ensure the directory is owned by your user: `ls -la ~/repos/abo`. ABO never requ
 ---
 
 *See also: [Configuration – Environments](../5-Configuration/configuration-environments) | [Secrets Configuration](../5-Configuration/configuration-secrets) | [Tools – Connector](../4-Tools/tools-connector)*
+
+---
+
+| Property | Value |
+|---|---|
+| Last Updated | 2025-01-27 |
+| Audience | End Users |
+| Maintained By | Documentation Team |
