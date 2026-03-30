@@ -122,4 +122,12 @@ The ABO solution is organized into focused projects with clear separation of con
 
 ---
 
-*See also: [Architecture Overview](architecture-overview) | [Connectors](architecture-connectors)*
+*See also: [Architecture Overview](./architecture-overview) | [Connectors](./architecture-connectors)*
+
+---
+
+| Property | Value |
+|---|---|
+| Last Updated | 2025-01-27 |
+| Audience | Developers |
+| Maintained By | Architecture Team |
