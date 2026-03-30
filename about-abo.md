@@ -134,14 +134,14 @@ From creating issues to updating workflow states, ABO automates repetitive PM ta
 
 | Category | Page |
 |----------|------|
-| 🚀 Getting Started | [Quickstart](./quickstart), [Installation](1-Getting-Started/setup-linux) |
+| 🚀 Getting Started | [Quickstart](./1-Getting-Started/quickstart), [Installation](1-Getting-Started/setup-linux) |
 | 🏗️ Architecture | [Architecture Overview](2-Architecture/architecture-overview), [Agents](3-Agents/agents-overview) |
 | 📋 Workflows | [Workflows Overview](7-Workflows/workflows-overview), [Roles Reference](3-Agents/roles-reference) |
 | 🔧 Configuration | [Configuration](5-Configuration/configuration-appsettings), [Environments](5-Configuration/configuration-environments) |
 
 ---
 
-*See also: [Quickstart](./quickstart) | [Installation](1-Getting-Started/setup-linux)*
+*See also: [Quickstart](./1-Getting-Started/quickstart) | [Installation](1-Getting-Started/setup-linux)*
 
 ---
 
