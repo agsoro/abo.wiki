@@ -10,7 +10,7 @@
 
 ## 🚀 Quick Navigation
 
-| [Quickstart](quickstart) | [Roadmap](roadmap) | [Installation](#-for-end-users) | [Architecture](#-for-developers) |
+| [Quickstart](./quickstart) | [Roadmap](./roadmap) | [Installation](#-for-end-users) | [Architecture](#-for-developers) |
 
 ---
 
@@ -18,8 +18,8 @@
 
 | Page | Purpose | Target Audience |
 |------|---------|-----------------|
-| **[Quickstart](quickstart)** | 5-step setup guide | End Users |
-| **[Roadmap](roadmap)** | Project milestones, progress | All |
+| **[Quickstart](./quickstart)** | 5-step setup guide | End Users |
+| **[Roadmap](./roadmap)** | Project milestones, progress | All |
 
 ---
 
@@ -29,10 +29,10 @@ If you're using ABO to manage your project, start here:
 
 | Page | Purpose |
 |------|---------|
-| **[Installation](1-Getting-Started/setup-linux)** | Prerequisites, install steps |
-| **[Configuration](5-Configuration/configuration-appsettings)** | appsettings, secrets, environments |
-| **[Usage Guide](usage-guide)** | Basic operations, common workflows |
-| **[Troubleshooting](8-Troubleshooting/Home)** | FAQ, common issues |
+| **[Installation](./1-Getting-Started/setup-linux)** | Prerequisites, install steps |
+| **[Configuration](./5-Configuration/configuration-appsettings)** | appsettings, secrets, environments |
+| **[Usage Guide](./usage-guide)** | Basic operations, common workflows |
+| **[Troubleshooting](./8-Troubleshooting/Home)** | FAQ, common issues |
 
 ---
 
@@ -42,8 +42,8 @@ Curious about what ABO does? Start here:
 
 | Page | Purpose |
 |------|---------|
-| **[About ABO](about-abo)** | Overview, key features, security model |
-| **[Architecture Overview](2-Architecture/architecture-overview)** | High-level diagram, concepts |
+| **[About ABO](./about-abo)** | Overview, key features, security model |
+| **[Architecture Overview](./2-Architecture/architecture-overview)** | High-level diagram, concepts |
 
 ---
 
@@ -53,13 +53,13 @@ Want to extend or integrate ABO? Start here:
 
 | Page | Purpose |
 |------|---------|
-| **[Architecture](2-Architecture/architecture-overview)** | Agent loop, connectors, runtime data |
-| **[Agents](3-Agents/agents-overview)** | ManagerAgent, SpecialistAgent |
-| **[Tools](4-Tools/tools-overview)** | IAboTool pattern, all tools |
-| **[Services](6-Services/services-background)** | Background services, integrations |
-| **[Workflows](7-Workflows/workflows-overview)** | BPMN workflow phases |
-| **[Roles Reference](3-Agents/roles-reference)** | Per-role tool lists |
-| **[Directory Structure](2-Architecture/architecture-directory-structure)** | Code organization |
+| **[Architecture](./2-Architecture/architecture-overview)** | Agent loop, connectors, runtime data |
+| **[Agents](./3-Agents/agents-overview)** | ManagerAgent, SpecialistAgent |
+| **[Tools](./4-Tools/tools-overview)** | IAboTool pattern, all tools |
+| **[Services](./6-Services/services-background)** | Background services, integrations |
+| **[Workflows](./7-Workflows/workflows-overview)** | BPMN workflow phases |
+| **[Roles Reference](./3-Agents/roles-reference)** | Per-role tool lists |
+| **[Directory Structure](./2-Architecture/architecture-directory-structure)** | Code organization |
 
 ---
 
@@ -67,8 +67,8 @@ Want to extend or integrate ABO? Start here:
 
 | Page | Purpose |
 |------|---------|
-| **[Changelog](changelog)** | Version history |
-| **[Contributing](contributing)** | Dev setup, PR guidelines |
+| **[Changelog](./changelog)** | Version history |
+| **[Contributing](./contributing)** | Dev setup, PR guidelines |
 
 ---
 
@@ -87,10 +87,10 @@ Want to extend or integrate ABO? Start here:
 
 | Section | Pages |
 |---------|-------|
-| Getting Started | [Home](1-Getting-Started/Home), [Quickstart](quickstart), [Installation](1-Getting-Started/setup-linux), [Testing](1-Getting-Started/testing-overview) |
-| Architecture | [Overview](2-Architecture/architecture-overview), [Connectors](2-Architecture/architecture-connectors), [Agents](3-Agents/agents-overview), [Tools](4-Tools/tools-overview) |
-| Configuration & Usage | [Configuration](5-Configuration/configuration-appsettings), [Environments](5-Configuration/configuration-environments), [Secrets](5-Configuration/configuration-secrets), [Workflows](7-Workflows/workflows-overview) |
-| Support | [Troubleshooting](8-Troubleshooting/Home), [Roadmap](roadmap) |
+| Getting Started | [Home](./1-Getting-Started/Home), [Quickstart](./quickstart), [Installation](./1-Getting-Started/setup-linux), [Testing](./1-Getting-Started/testing-overview) |
+| Architecture | [Overview](./2-Architecture/architecture-overview), [Connectors](./2-Architecture/architecture-connectors), [Agents](./3-Agents/agents-overview), [Tools](./4-Tools/tools-overview) |
+| Configuration & Usage | [Configuration](./5-Configuration/configuration-appsettings), [Environments](./5-Configuration/configuration-environments), [Secrets](./5-Configuration/configuration-secrets), [Workflows](./7-Workflows/workflows-overview) |
+| Support | [Troubleshooting](./8-Troubleshooting/Home), [Roadmap](./roadmap) |
 
 ---
 
@@ -102,3 +102,11 @@ Want to extend or integrate ABO? Start here:
 - Integration test coverage expansion
 
 *For repository-level entry points see the [README](https://github.com/agsoro/abo#readme). Non-documentation artifacts (`wiki_schemas.json`, `xpectolive-swagger.json`) remain in `/Abo.Pm/Docs/`.*
+
+---
+
+| Property | Value |
+|---|---|
+| Last Updated | 2025-01-27 |
+| Audience | All |
+| Maintained By | Documentation Team |
