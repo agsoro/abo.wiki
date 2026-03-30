@@ -42,7 +42,7 @@ Before using ABO, ensure you have:
 
 ---
 
-*See also: [Quickstart](../quickstart) | [Configuration](../5-Configuration/configuration-appsettings)*
+*See also: [Quickstart](quickstart) | [Configuration](../5-Configuration/configuration-appsettings)*
 
 ---
 
