@@ -4,6 +4,15 @@ The `SpecialistAgent` is a dynamically instantiated worker agent. It takes on a 
 
 ---
 
+## Table of Contents
+
+- [Properties](#properties)
+- [Lifecycle](#lifecycle)
+- [Loop-Limit Behaviour](#loop-limit-behaviour)
+- [Lifecycle Tools](#lifecycle-tools)
+- [Connector Tools](#connector-tools)
+- [Workflow Instructions](#workflow-instructions)
+
 ## Properties
 
 | Property | Value |
@@ -115,4 +124,12 @@ Connector tools are mounted during `InitializeWorkspaceAsync()`. Which tools are
 
 ---
 
-*See also: [ManagerAgent](agents-manager-agent) | [Connector Tools Reference](../4-Tools/tools-connector) | [Roles Reference](roles-reference) | [Workflows Overview](../7-Workflows/workflows-overview)*
+*See also: [ManagerAgent](./agents-manager-agent) | [Connector Tools Reference](../4-Tools/tools-connector) | [Roles Reference](./roles-reference) | [Workflows Overview](../7-Workflows/workflows-overview)*
+
+---
+
+| Property | Value |
+|---|---|
+| Last Updated | 2025-01-27 |
+| Audience | Developers |
+| Maintained By | Architecture Team |
