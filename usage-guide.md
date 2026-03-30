@@ -16,7 +16,7 @@ A practical guide for end users to perform common operations and workflows in **
 
 ### First-Time Setup Overview
 
-If you haven't set up ABO yet, follow the [Quickstart Guide](./quickstart) for a step-by-step installation process. The setup typically takes about 10 minutes.
+If you haven't set up ABO yet, follow the [Quickstart Guide](./1-Getting-Started/quickstart) for a step-by-step installation process. The setup typically takes about 10 minutes.
 
 ### Basic Concepts
 
@@ -311,7 +311,7 @@ Watch active sessions in real-time:
 
 | Resource | Purpose |
 |----------|---------|
-| [Quickstart](./quickstart) | First-time setup guide |
+| [Quickstart](./1-Getting-Started/quickstart) | First-time setup guide |
 | [Configuration](./5-Configuration/configuration-appsettings) | Advanced configuration options |
 | [Troubleshooting](./8-Troubleshooting/Home) | Common issues and solutions |
 | [Architecture](./2-Architecture/architecture-overview) | Technical overview of the system |
@@ -322,7 +322,7 @@ Watch active sessions in real-time:
 
 ---
 
-*See also: [Quickstart](./quickstart) | [Troubleshooting](./8-Troubleshooting/Home)*
+*See also: [Quickstart](./1-Getting-Started/quickstart) | [Troubleshooting](./8-Troubleshooting/Home)*
 
 ---
 
