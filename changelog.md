@@ -109,7 +109,7 @@ The ABO project follows [Semantic Versioning](https://semver.org/) (SemVer):
 | [Architecture Overview](./2-Architecture/architecture-overview) | Agent loop, connectors, and technical context |
 | [Directory Structure](./2-Architecture/architecture-directory-structure) | Code organization and project layout |
 | [Contributing](./contributing) | Developer contribution guidelines |
-| [Quickstart](./quickstart) | Getting started guide |
+| [Quickstart](./1-Getting-Started/quickstart) | Getting started guide |
 
 ---
 
@@ -126,7 +126,7 @@ When preparing a new release, update this page with:
 
 ---
 
-*See also: [Quickstart](./quickstart) | [Contributing](./contributing)*
+*See also: [Quickstart](./1-Getting-Started/quickstart) | [Contributing](./contributing)*
 
 ---
 
