@@ -6,6 +6,12 @@ PMO tools are connector tools available to `SpecialistAgent` for issue managemen
 
 ---
 
+## Table of Contents
+
+- [update_issue](#update_issue)
+- [create_sub_issue](#create_sub_issue)
+- [Comparison with Global Issue Tools (ManagerAgent)](#comparison-with-global-issue-tools-manageragent)
+
 ## `update_issue`
 
 - **Class**: `UpdateIssueTool`
@@ -54,4 +60,12 @@ PMO tools are connector tools available to `SpecialistAgent` for issue managemen
 
 ---
 
-*See also: [Tools Overview](tools-overview) | [Connector Tools](tools-connector) | [Roles Reference](../3-Agents/roles-reference) | [Agents Overview](../3-Agents/agents-overview)*
+*See also: [Tools Overview](./tools-overview) | [Connector Tools](./tools-connector) | [Roles Reference](../3-Agents/roles-reference) | [Agents Overview](../3-Agents/agents-overview)*
+
+---
+
+| Property | Value |
+|---|---|
+| Last Updated | 2025-01-27 |
+| Audience | Developers |
+| Maintained By | Architecture Team |
