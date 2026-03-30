@@ -6,20 +6,18 @@
 
 ## Table of Contents
 
-1. [Introduction](#1-introduction)
-2. [Short-Term Priorities (Release +1)](#2-short-term-priorities-release-1)
-3. [Medium-Term Goals (Release +2)](#3-medium-term-goals-release-2)
-4. [Long-Term Vision (Release +3)](#4-long-term-vision-release-3)
-5. [How to Contribute](#5-how-to-contribute)
-6. [Appendix](#6-appendix)
+- [Introduction](#introduction)
+- [Short-Term Priorities (Release +1)](#short-term-priorities-release-1)
+- [Medium-Term Goals (Release +2)](#medium-term-goals-release-2)
+- [Long-Term Vision (Release +3)](#long-term-vision-release-3)
+- [How to Contribute](#how-to-contribute)
+- [Appendix](#appendix)
 
----
-
-## 1. Introduction
+## Introduction
 
 ### Vision Statement
 
-ABO (AgSoro Bot Orchestrator) aims to be the **most efficient AI-powered issue management orchestrator**. We achieve this through:
+ABO (Agsoro Bot Orchestrator) aims to be the **most efficient AI-powered issue management orchestrator**. We achieve this through:
 
 - **Privacy-first architecture**: All data processing happens locally; AI services only see anonymized summaries
 - **Intelligent automation**: AI agents handle routine tasks while humans focus on decisions
@@ -39,7 +37,7 @@ Each section prioritizes user needs over technical elegance, with achievable mil
 
 ---
 
-## 2. Short-Term Priorities (Release +1)
+## Short-Term Priorities (Release +1)
 
 **Focus:** Stabilization, documentation, and addressing known pain points
 
@@ -65,14 +63,14 @@ These improvements can be delivered rapidly and provide immediate value:
 
 ### Deliverables (Release +1)
 
-- [ ] Expand troubleshooting documentation in [8-Troubleshooting/Home.md](../8-Troubleshooting/Home)
+- [ ] Expand troubleshooting documentation in [8-Troubleshooting/Home](./8-Troubleshooting/Home)
 - [ ] Improve error messages with actionable guidance
 - [ ] Increase integration test coverage by 25%
 - [ ] Simplify connector tool onboarding
 
 ---
 
-## 3. Medium-Term Goals (Release +2)
+## Medium-Term Goals (Release +2)
 
 **Focus:** Feature enhancements and integrations
 
@@ -102,11 +100,11 @@ These improvements can be delivered rapidly and provide immediate value:
 | Communication | Slack, Teams | 🟡 Medium |
 | CI/CD | GitHub Actions, GitLab CI | 🟡 Medium |
 
-> 💡 **See also:** [Abo.Workflow README](../../Ideas/Abo.Workflow) for parked BPMN integration concepts
+> 💡 **See also:** [Abo.Workflow README](../Ideas/Abo.Workflow) for parked BPMN integration concepts
 
 ---
 
-## 4. Long-Term Vision (Release +3)
+## Long-Term Vision (Release +3)
 
 **Focus:** Strategic direction and ambitious goals
 
@@ -131,11 +129,11 @@ These concepts are in early exploration phases:
 
 > ⚠️ **Note:** Experimental features may be parked or revived based on user demand and resource availability.
 
-> 💡 **Reference:** [Ideas Directory](../../Ideas/) contains technical documentation for Abo.Quiz and Abo.Workflow
+> 💡 **Reference:** [Ideas Directory](../Ideas/) contains technical documentation for Abo.Quiz and Abo.Workflow
 
 ---
 
-## 5. How to Contribute
+## How to Contribute
 
 We welcome input from users and contributors to shape ABO's future.
 
@@ -165,27 +163,27 @@ We welcome input from users and contributors to shape ABO's future.
 
 ---
 
-## 6. Appendix
+## Appendix
 
 ### Related Documentation
 
 | Topic | Link |
 |-------|------|
-| Architecture Overview | [2-Architecture/architecture-overview](../2-Architecture/architecture-overview) |
-| Workflows | [7-Workflows/workflows-overview](../7-Workflows/workflows-overview) |
-| Troubleshooting | [8-Troubleshooting/Home](../8-Troubleshooting/Home) |
-| Configuration | [5-Configuration/configuration-overview](../5-Configuration/configuration-overview) |
+| Architecture Overview | [2-Architecture/architecture-overview](./2-Architecture/architecture-overview) |
+| Workflows | [7-Workflows/workflows-overview](./7-Workflows/workflows-overview) |
+| Troubleshooting | [8-Troubleshooting/Home](./8-Troubleshooting/Home) |
+| Configuration | [5-Configuration/configuration-appsettings](./5-Configuration/configuration-appsettings) |
 
 ### Parked Ideas
 
 | Project | Description | Location |
 |---------|-------------|----------|
-| Abo.Workflow | BPMN workflow visualization | [Ideas/Abo.Workflow](../../Ideas/Abo.Workflow) |
-| Abo.Quiz | Assessment features | [Ideas/Abo.Quiz](../../Ideas/Abo.Quiz) |
+| Abo.Workflow | BPMN workflow visualization | [Ideas/Abo.Workflow](../Ideas/Abo.Workflow) |
+| Abo.Quiz | Assessment features | [Ideas/Abo.Quiz](../Ideas/Abo.Quiz) |
 
 ### Recent Implementation Context
 
-For context on recent development patterns, see [TESTING_SUMMARY_ISSUE_297.md](../../TESTING_SUMMARY_ISSUE_297.md) covering end-to-end testing and integration practices.
+For context on recent development patterns, see [TESTING_SUMMARY_ISSUE_297.md](../TESTING_SUMMARY_ISSUE_297.md) covering end-to-end testing and integration practices.
 
 ### Changelog
 
@@ -195,5 +193,8 @@ For context on recent development patterns, see [TESTING_SUMMARY_ISSUE_297.md](.
 
 ---
 
-*Last updated: Roadmap documentation established*  
-*Maintained by: Release team*
+| Property | Value |
+|---|---|
+| Last Updated | 2025-01-27 |
+| Audience | All |
+| Maintained By | Product Team |
