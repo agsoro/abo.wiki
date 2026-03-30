@@ -4,6 +4,15 @@ This document provides an overview of the ABO testing infrastructure, including 
 
 ---
 
+## Table of Contents
+
+- [Test Suite Structure](#test-suite-structure)
+- [Test Categories](#test-categories)
+- [Performance Benchmarks](#performance-benchmarks)
+- [Test Execution](#test-execution)
+- [Architecture Integration Points](#architecture-integration-points)
+- [Related Documentation](#related-documentation)
+
 ## Test Suite Structure
 
 The testing infrastructure consists of test classes in the `Abo.Tests` project:
@@ -117,3 +126,15 @@ dotnet test Abo.Tests/Abo.Tests.csproj /p:CollectCoverage=true
 - [Architecture Overview](../2-Architecture/architecture-overview) — Core system architecture
 - [Web API](../2-Architecture/architecture-web-api) — API endpoint reference
 - [Connectors](../2-Architecture/architecture-connectors) — Connector security model
+
+---
+
+*See also: [CI Configuration](./ci-configuration) | [Contributing](./contributing)*
+
+---
+
+| Property | Value |
+|---|---|
+| Last Updated | 2025-01-27 |
+| Audience | Developers |
+| Maintained By | QA Team |
