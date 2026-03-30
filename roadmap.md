@@ -6,9 +6,18 @@
 
 ---
 
+## Table of Contents
+
+- [Project Vision](#project-vision)
+- [Current Phase Status](#current-phase-status)
+- [Milestone Timeline](#milestone-timeline)
+- [Quick Wins & Priorities](#quick-wins--priorities)
+- [How to Contribute to Roadmap](#how-to-contribute-to-roadmap)
+- [Related Pages](#related-pages)
+
 ## Project Vision
 
-ABO (AgSoro Bot Orchestrator) aims to be the **most efficient AI-powered issue management orchestrator**. We achieve this through:
+ABO (Agsoro Bot Orchestrator) aims to be the **most efficient AI-powered issue management orchestrator**. We achieve this through:
 
 - **Privacy-first architecture** — All data processing happens locally; AI services only see anonymized summaries
 - **Intelligent automation** — AI agents handle routine tasks while humans focus on decisions
@@ -129,3 +138,11 @@ We welcome your input to shape ABO's future! Here's how you can contribute:
 ---
 
 *This roadmap reflects current priorities and is subject to change based on user feedback and project evolution.*
+
+---
+
+| Property | Value |
+|---|---|
+| Last Updated | 2025-01-27 |
+| Audience | All |
+| Maintained By | Product Team |
