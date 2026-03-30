@@ -10,7 +10,7 @@
 
 ## 🚀 Quick Navigation
 
-| [Quickstart](./quickstart) | [About ABO](./about-abo) | [Roadmap](./roadmap) | [Installation](#-for-end-users) | [Architecture](#-for-developers) |
+| [Quickstart](./1-Getting-Started/quickstart) | [About ABO](./about-abo) | [Roadmap](./roadmap) | [Installation](#-for-end-users) | [Architecture](#-for-developers) |
 
 ---
 
@@ -18,7 +18,7 @@
 
 | Page | Purpose | Target Audience |
 |------|---------|-----------------|
-| **[Quickstart](./quickstart)** | 5-step setup guide | End Users |
+| **[Quickstart](./1-Getting-Started/quickstart)** | 5-step setup guide | End Users |
 | **[Roadmap](./roadmap)** | Project milestones, progress | All |
 
 ---
@@ -88,7 +88,7 @@ Want to extend or integrate ABO? Start here:
 
 | Section | Pages |
 |---------|-------|
-| Getting Started | [Home](./1-Getting-Started/Home), [Quickstart](./quickstart), [Installation](./1-Getting-Started/setup-linux), [Testing](./1-Getting-Started/testing-overview) |
+| Getting Started | [Home](./1-Getting-Started/Home), [Quickstart](./1-Getting-Started/quickstart), [Installation](./1-Getting-Started/setup-linux), [Testing](./1-Getting-Started/testing-overview) |
 | Architecture | [Overview](./2-Architecture/architecture-overview), [Connectors](./2-Architecture/architecture-connectors), [Agents](./3-Agents/agents-overview), [Tools](./4-Tools/tools-overview) |
 | Configuration & Usage | [Configuration](./5-Configuration/configuration-appsettings), [Environments](./5-Configuration/configuration-environments), [Secrets](./5-Configuration/configuration-secrets), [Workflows](./7-Workflows/workflows-overview) |
 | Support | [Troubleshooting](./8-Troubleshooting/Home), [Roadmap](./roadmap) |
