@@ -4,6 +4,13 @@ ABO supports a specialized multi-agent architecture. A **Supervisor** coordinate
 
 ---
 
+## Table of Contents
+
+- [AgentSupervisor](#agentsupervisor)
+- [IAgent Interface](#iagent-interface)
+- [Registered Agents](#registered-agents)
+- [Roles](#roles)
+
 ## AgentSupervisor
 
 The `AgentSupervisor` is the entry point for all user interactions. It uses the LLM to analyze the user's intent and selects the most appropriate registered agent based on each agent's `Name` and `Description`.
@@ -60,4 +67,12 @@ Roles are defined in `Abo.Core/Core/AvailableRoles.cs` (authoritative source). E
 
 ---
 
-*See also: [ManagerAgent](agents-manager-agent) | [SpecialistAgent](agents-specialist-agent) | [Workflows](../7-Workflows/workflows-overview)*
+*See also: [ManagerAgent](./agents-manager-agent) | [SpecialistAgent](./agents-specialist-agent) | [Workflows](../7-Workflows/workflows-overview)*
+
+---
+
+| Property | Value |
+|---|---|
+| Last Updated | 2025-01-27 |
+| Audience | Developers |
+| Maintained By | Architecture Team |
