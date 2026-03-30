@@ -4,6 +4,14 @@ ABO uses a **connector pattern** to give the `SpecialistAgent` secure, confined 
 
 ---
 
+## Table of Contents
+
+- [LocalWorkspaceConnector](#localworkspaceconnector)
+- [Available Connector Tools](#available-connector-tools)
+- [Wiki Connectors](#wiki-connectors)
+- [Issue Tracker Connectors](#issue-tracker-connectors)
+- [HttpGet Security Architecture](#httpget-security-architecture)
+
 ## LocalWorkspaceConnector
 
 The primary connector for filesystem and shell operations. It is instantiated automatically by `ManagerAgent.HandleDelegateTaskAsync` (via `SpecialistAgent.InitializeWorkspaceAsync`) before the agent loop starts.
@@ -109,3 +117,11 @@ The `http_get` tool enforces a multi-layered security model via `HttpGetSecurity
 ---
 
 *See also: [Connector Tools Reference](../4-Tools/tools-connector) | [Environments Configuration](../5-Configuration/configuration-environments)*
+
+---
+
+| Property | Value |
+|---|---|
+| Last Updated | 2025-01-27 |
+| Audience | Developers |
+| Maintained By | Architecture Team |
