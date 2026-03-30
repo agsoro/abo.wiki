@@ -2,24 +2,21 @@
 
 A practical guide for end users to perform common operations and workflows in **ABO (Agsoro Bot Orchestrator)**.
 
-> **Last updated:** January 2025 | **Target audience:** End Users
-
 ---
 
 ## Table of Contents
 
-1. [Getting Started with ABO](#1-getting-started-with-abo)
-2. [Common Operations](#2-common-operations)
-3. [Workflow Walkthroughs](#3-workflow-walkthroughs)
-4. [FAQ](#4-faq)
+- [Getting Started with ABO](#getting-started-with-abo)
+- [Common Operations](#common-operations)
+- [Workflow Walkthroughs](#workflow-walkthroughs)
+- [FAQ](#faq)
+- [Related Resources](#related-resources)
 
----
-
-## 1. Getting Started with ABO
+## Getting Started with ABO
 
 ### First-Time Setup Overview
 
-If you haven't set up ABO yet, follow the [Quickstart Guide](quickstart) for a step-by-step installation process. The setup typically takes about 10 minutes.
+If you haven't set up ABO yet, follow the [Quickstart Guide](./quickstart) for a step-by-step installation process. The setup typically takes about 10 minutes.
 
 ### Basic Concepts
 
@@ -48,7 +45,7 @@ User creates issue → ManagerAgent assigns → SpecialistAgent works → Status
 
 ---
 
-## 2. Common Operations
+## Common Operations
 
 ### Creating Issues
 
@@ -161,7 +158,7 @@ type:bug priority:high status:open
 
 ---
 
-## 3. Workflow Walkthroughs
+## Workflow Walkthroughs
 
 ### Typical User Workflow: Bug Fix
 
@@ -231,7 +228,7 @@ When the agent completes work:
 
 ---
 
-## 4. FAQ
+## FAQ
 
 ### General Questions
 
@@ -257,7 +254,7 @@ A: Not directly. The ManagerAgent assigns work based on role requirements and ag
 
 | Issue | Solution |
 |-------|----------|
-| **Agent not responding** | Check the [Troubleshooting guide](8-Troubleshooting/Home) for health check steps |
+| **Agent not responding** | Check the [Troubleshooting guide](./8-Troubleshooting/Home) for health check steps |
 | **Issue not being processed** | Verify the issue has all required fields; check for validation errors |
 | **Wrong agent assigned** | Review the role assignment; ensure issue type matches required role |
 | **Status not updating** | Refresh the page; check if the session is still active in the dashboard |
@@ -265,8 +262,8 @@ A: Not directly. The ManagerAgent assigns work based on role requirements and ag
 
 #### Getting Help
 
-1. **Check the Troubleshooting page** — [Common Issues](8-Troubleshooting/Home)
-2. **Review configuration** — See [Configuration Guide](5-Configuration/configuration-appsettings)
+1. **Check the Troubleshooting page** — [Common Issues](./8-Troubleshooting/Home)
+2. **Review configuration** — See [Configuration Guide](./5-Configuration/configuration-appsettings)
 3. **Ask in Mattermost** — `@abo help` for available commands
 4. **Open an issue** — On [GitHub](https://github.com/agsoro/abo/issues) with details
 
@@ -314,11 +311,19 @@ Watch active sessions in real-time:
 
 | Resource | Purpose |
 |----------|---------|
-| [Quickstart](quickstart) | First-time setup guide |
-| [Configuration](5-Configuration/configuration-appsettings) | Advanced configuration options |
-| [Troubleshooting](8-Troubleshooting/Home) | Common issues and solutions |
-| [Architecture](2-Architecture/architecture-overview) | Technical overview of the system |
+| [Quickstart](./quickstart) | First-time setup guide |
+| [Configuration](./5-Configuration/configuration-appsettings) | Advanced configuration options |
+| [Troubleshooting](./8-Troubleshooting/Home) | Common issues and solutions |
+| [Architecture](./2-Architecture/architecture-overview) | Technical overview of the system |
 
 ---
 
-*For technical reference and API documentation, see the [Web API](2-Architecture/architecture-web-api) page.*
+*For technical reference and API documentation, see the [Web API](./2-Architecture/architecture-web-api) page.*
+
+---
+
+| Property | Value |
+|---|---|
+| Last Updated | 2025-01-27 |
+| Audience | End Users |
+| Maintained By | Documentation Team |
