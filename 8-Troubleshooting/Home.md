@@ -25,7 +25,7 @@ If you encounter issues not covered here:
 
 ---
 
-*See also: [Architecture Overview](./2-Architecture/architecture-overview) | [Configuration – appsettings](./5-Configuration/configuration-appsettings)*
+*See also: [Architecture Overview](../2-Architecture/architecture-overview) | [Configuration – appsettings](../5-Configuration/configuration-appsettings)*
 
 ---
 
