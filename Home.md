@@ -10,7 +10,7 @@
 
 ## 🚀 Quick Navigation
 
-| [Quickstart](./quickstart) | [Roadmap](./roadmap) | [Installation](#-for-end-users) | [Architecture](#-for-developers) |
+| [Quickstart](./quickstart) | [About ABO](./about-abo) | [Roadmap](./roadmap) | [Installation](#-for-end-users) | [Architecture](#-for-developers) |
 
 ---
 
@@ -23,27 +23,27 @@
 
 ---
 
-## 👤 For End Users
-
-If you're using ABO to manage your project, start here:
-
-| Page | Purpose |
-|------|---------|
-| **[Installation](./1-Getting-Started/setup-linux)** | Prerequisites, install steps |
-| **[Configuration](./5-Configuration/configuration-appsettings)** | appsettings, secrets, environments |
-| **[Usage Guide](./usage-guide)** | Basic operations, common workflows |
-| **[Troubleshooting](./8-Troubleshooting/Home)** | FAQ, common issues |
-
----
-
 ## 🌐 For Guests
 
 Curious about what ABO does? Start here:
 
-| Page | Purpose |
-|------|---------|
-| **[About ABO](./about-abo)** | Overview, key features, security model |
-| **[Architecture Overview](./2-Architecture/architecture-overview)** | High-level diagram, concepts |
+| Page | Purpose | Target Audience |
+|------|---------|-----------------|
+| **[About ABO](./about-abo)** | Overview, key features, security model | Guests |
+| **[Architecture Overview](./2-Architecture/architecture-overview)** | High-level diagram, concepts | Guests |
+
+---
+
+## 👤 For End Users
+
+If you're using ABO to manage your project, start here:
+
+| Page | Purpose | Target Audience |
+|------|---------|-----------------|
+| **[Installation](./1-Getting-Started/setup-linux)** | Prerequisites, install steps | End Users |
+| **[Configuration](./5-Configuration/configuration-appsettings)** | appsettings, secrets, environments | End Users |
+| **[Usage Guide](./usage-guide)** | Basic operations, common workflows | End Users |
+| **[Troubleshooting](./8-Troubleshooting/Home)** | FAQ, common issues | End Users |
 
 ---
 
@@ -51,24 +51,25 @@ Curious about what ABO does? Start here:
 
 Want to extend or integrate ABO? Start here:
 
-| Page | Purpose |
-|------|---------|
-| **[Architecture](./2-Architecture/architecture-overview)** | Agent loop, connectors, runtime data |
-| **[Agents](./3-Agents/agents-overview)** | ManagerAgent, SpecialistAgent |
-| **[Tools](./4-Tools/tools-overview)** | IAboTool pattern, all tools |
-| **[Services](./6-Services/services-background)** | Background services, integrations |
-| **[Workflows](./7-Workflows/workflows-overview)** | BPMN workflow phases |
-| **[Roles Reference](./3-Agents/roles-reference)** | Per-role tool lists |
-| **[Directory Structure](./2-Architecture/architecture-directory-structure)** | Code organization |
+| Page | Purpose | Target Audience |
+|------|---------|-----------------|
+| **[Architecture](./2-Architecture/architecture-overview)** | Agent loop, connectors, runtime data | Developers |
+| **[Agents](./3-Agents/agents-overview)** | ManagerAgent, SpecialistAgent | Developers |
+| **[Tools](./4-Tools/tools-overview)** | IAboTool pattern, all tools | Developers |
+| **[Services](./6-Services/services-background)** | Background services, integrations | Developers |
+| **[Workflows](./7-Workflows/workflows-overview)** | BPMN workflow phases | Developers |
+| **[Roles Reference](./3-Agents/roles-reference)** | Per-role tool lists | Developers |
+| **[Directory Structure](./2-Architecture/architecture-directory-structure)** | Code organization | Developers |
 
 ---
 
-## 📦 Project
+## 📦 Project Resources
 
-| Page | Purpose |
-|------|---------|
-| **[Changelog](./changelog)** | Version history |
-| **[Contributing](./contributing)** | Dev setup, PR guidelines |
+| Page | Purpose | Target Audience |
+|------|---------|-----------------|
+| **[Roadmap](./roadmap)** | Project milestones, progress | All |
+| **[Changelog](./changelog)** | Version history | All |
+| **[Contributing](./contributing)** | Dev setup, PR guidelines | Developers |
 
 ---
 
