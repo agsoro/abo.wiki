@@ -2,6 +2,22 @@
 
 This document describes the CI pipeline configuration needed to support the test categorization system implemented in [#417](https://github.com/agsoro/abo/issues/417).
 
+---
+
+## Table of Contents
+
+- [Test Categories](#test-categories)
+- [Current Test Classification](#current-test-classification)
+- [Running Tests Locally](#running-tests-locally)
+- [CI Pipeline Structure](#ci-pipeline-structure)
+- [Required Secrets](#required-secrets)
+- [Pipeline Stages](#pipeline-stages)
+- [GitHub Actions Workflow](#github-actions-workflow)
+- [Workflow Configuration](#workflow-configuration)
+- [Environment File Location](#environment-file-location)
+- [Environment Configuration](#environment-configuration)
+- [Notes](#notes)
+
 ## Test Categories
 
 Tests are categorized using xUnit's `Trait` attribute:
@@ -9,7 +25,7 @@ Tests are categorized using xUnit's `Trait` attribute:
 - **Unit Tests** (`Category=Unit`) - Fast tests with no external dependencies
 - **Integration Tests** (`Category=Integration`) - Tests requiring external services (GitHub, XpectoLive)
 
-### Current Test Classification
+## Current Test Classification
 
 The test suite contains the following categorized tests:
 
@@ -31,7 +47,7 @@ The test suite contains the following categorized tests:
 - `GitHubIssueTrackerConnectorIntegrationTests.cs`
 - `XpectoLiveWikiClientIntegrationTests.cs`
 
-### Running Tests Locally
+## Running Tests Locally
 
 ```bash
 # Run all tests
@@ -74,7 +90,7 @@ The CI workflow is defined in `.github/workflows/tests.yml`. Key points:
    - Requires secrets to be configured
    - Won't run on PRs from forks (GitHub Actions security limitation)
 
-### Workflow Configuration
+## Workflow Configuration
 
 ```yaml
 name: Tests
@@ -127,7 +143,7 @@ jobs:
         run: dotnet restore Abo.sln
       
       - name: Build
-        run: dotnet build Abo.sln --configuration Release --no-restore
+        run: dotnet build Abo.sln --configuration Release --no-build
       
       - name: Configure Environment
         run: |
@@ -141,7 +157,7 @@ jobs:
         run: dotnet test --filter "Category=Integration" --configuration Release --no-build --verbosity normal
 ```
 
-### Environment File Location
+## Environment File Location
 
 **Important:** The `environments.json` file must be placed at `Abo.Pm/Data/environments.json` (not at the repository root `Data/environments.json`).
 
@@ -160,7 +176,7 @@ From the test binary location (`Abo.Tests/bin/Release/net9.0/`), this resolves t
 
 ## Environment Configuration
 
-The `Data/environments.json` file should be configured with appropriate test environment settings. See [Configuration – Environments](https://github.com/agsoro/abo/wiki/configuration-environments) for details.
+The `Data/environments.json` file should be configured with appropriate test environment settings. See [Configuration – Environments](./5-Configuration/configuration-environments) for details.
 
 ## Notes
 
@@ -168,3 +184,11 @@ The `Data/environments.json` file should be configured with appropriate test env
 - Integration tests are skipped in PRs from forks (GitHub Actions limitation)
 - The integration tests stage depends on the unit tests stage passing first
 - **Note**: Pushes of workflow files via Personal Access Token require the `workflow` scope
+
+---
+
+| Property | Value |
+|---|---|
+| Last Updated | 2025-01-27 |
+| Audience | Developers |
+| Maintained By | DevOps Team |
