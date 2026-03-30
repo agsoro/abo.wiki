@@ -243,6 +243,10 @@ This release includes:
 
 ---
 
+*See also: [Linux Setup Guide](./1-Getting-Started/setup-linux) | [Configuration Guide](./5-Configuration/configuration-appsettings)*
+
+---
+
 | Property | Value |
 |---|---|
 | Last Updated | 2025-01-27 |
