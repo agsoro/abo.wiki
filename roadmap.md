@@ -12,6 +12,8 @@
 - [Current Phase Status](#current-phase-status)
 - [Milestone Timeline](#milestone-timeline)
 - [Quick Wins & Priorities](#quick-wins--priorities)
+- [Medium-Term Goals (Release +2)](#medium-term-goals-release-2)
+- [Long-Term Vision (Release +3)](#long-term-vision-release-3)
 - [How to Contribute to Roadmap](#how-to-contribute-to-roadmap)
 - [Related Pages](#related-pages)
 
@@ -93,6 +95,69 @@ Stabilization, documentation expansion, and addressing known pain points from th
 
 ---
 
+## Medium-Term Goals (Release +2)
+
+**Focus:** Feature enhancements and integrations
+
+### Potential New Features
+
+| Feature | Description | User Value |
+|---------|-------------|------------|
+| 🚀 **Abo.Workflow Revival** | BPMN workflow visualization and management | Visual process insights |
+| 🔗 **Additional Issue Trackers** | Support for Jira, Linear, Azure DevOps | Flexibility for teams |
+| 📊 **Enhanced Dashboard Analytics** | Better metrics and visualization | Data-driven decisions |
+| 🔄 **Advanced Session Management** | Improved concurrency handling | Reliability |
+
+### Architectural Improvements
+
+| Improvement | Description | Benefit |
+|-------------|-------------|---------|
+| 🧩 **Plugin/Extensibility Architecture** | Allow custom tools and integrations | Flexibility |
+| 🤖 **Better AI Model Flexibility** | Support for multiple LLM providers | Vendor independence |
+| 🔒 **Enhanced Security Features** | Rate limiting, audit logging | Production readiness |
+| 📦 **Package Distribution** | NuGet packages for components | Easier adoption |
+
+### Integration Opportunities
+
+| Integration | Partner/Platform | Priority |
+|-------------|------------------|----------|
+| Project Management | Jira, Linear, Azure DevOps | 🟠 High |
+| Communication | Slack, Teams | 🟡 Medium |
+| CI/CD | GitHub Actions, GitLab CI | 🟡 Medium |
+
+> 💡 **See also:** [Abo.Workflow README](../Ideas/Abo.Workflow) for parked BPMN integration concepts
+
+---
+
+## Long-Term Vision (Release +3)
+
+**Focus:** Strategic direction and ambitious goals
+
+### Strategic Initiatives
+
+| Initiative | Description | Timeline |
+|------------|-------------|----------|
+| 📱 **Multi-Platform Support** | Mobile and web experiences | 6-9 months |
+| ⚡ **Advanced Automation** | Complex workflow automation | 6-9 months |
+| 📚 **Knowledge Base Expansion** | Self-service documentation and tutorials | 9-12 months |
+| 🤝 **Cross-Organization Collaboration** | Multi-team coordination features | 9-12 months |
+
+### Experimental Ideas
+
+These concepts are in early exploration phases:
+
+| Idea | Description | Status |
+|------|-------------|--------|
+| 🧪 **Abo.Quiz** | Assessment and quiz features for training | 🔬 Experimental |
+| 📈 **Abo.Workflow** | BPMN integration with visual process designer | 🔬 Experimental |
+| 📉 **Advanced Analytics Module** | ML-powered insights and predictions | 🔬 Experimental |
+
+> ⚠️ **Note:** Experimental features may be parked or revived based on user demand and resource availability.
+
+> 💡 **Reference:** [Ideas Directory](../Ideas/) contains technical documentation for Abo.Quiz and Abo.Workflow
+
+---
+
 ## How to Contribute to Roadmap
 
 We welcome your input to shape ABO's future! Here's how you can contribute:
@@ -127,7 +192,6 @@ We welcome your input to shape ABO's future! Here's how you can contribute:
 
 | Category | Page |
 |----------|------|
-| 📋 Detailed Roadmap | [Future Roadmap](./future-roadmap-abo-project) |
 | 🏗️ Architecture | [Architecture Overview](./2-Architecture/architecture-overview) |
 | 🚀 Getting Started | [Getting Started](./1-Getting-Started/Home) |
 | ⚙️ Workflows | [Workflows Overview](./7-Workflows/workflows-overview) |
