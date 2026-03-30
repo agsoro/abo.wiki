@@ -4,6 +4,12 @@ Welcome to ABO! This section covers everything you need to get up and running.
 
 ---
 
+## Table of Contents
+
+- [Quick Links](#quick-links)
+- [Prerequisites](#prerequisites)
+- [Next Steps](#next-steps)
+
 ## Quick Links
 
 - **[Linux Setup](setup-linux)** — Install and configure ABO on Ubuntu/Debian
@@ -33,3 +39,15 @@ Before using ABO, ensure you have:
 ---
 
 *For general configuration, see [Configuration](../5-Configuration/configuration-appsettings)*
+
+---
+
+*See also: [Quickstart](../quickstart) | [Configuration](../5-Configuration/configuration-appsettings)*
+
+---
+
+| Property | Value |
+|---|---|
+| Last Updated | 2025-01-27 |
+| Audience | All |
+| Maintained By | Documentation Team |
