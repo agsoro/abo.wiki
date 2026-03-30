@@ -116,7 +116,7 @@ dotnet user-secrets set "Integrations:GitHub:Token" "your-github-token" --projec
 dotnet user-secrets set "Integrations:Mattermost:BotToken" "your-bot-token" --project Abo.Pm
 ```
 
-> 🔧 **Tip:** See [Configuration – Secrets](./5-Configuration/configuration-secrets) for detailed secret management options.
+> 🔧 **Tip:** See [Secrets Configuration](./5-Configuration/configuration-secrets) for detailed secret management options.
 
 ---
 
@@ -227,7 +227,7 @@ Now that ABO is running, explore these resources:
 - 🔧 **[Configuration Guide](./5-Configuration/configuration-appsettings)** — Advanced configuration options
 - 🤖 **[Agent System](./3-Agents/agents-overview)** — Learn about ManagerAgent and SpecialistAgent
 - 💬 **[Mattermost Integration](./6-Services/services-integrations)** — Connect to your team chat
-- 📋 **[Usage Guide](usage-guide)** — Common workflows and operations
+- 📋 **[Usage Guide](./usage-guide)** — Common workflows and operations
 
 ---
 
