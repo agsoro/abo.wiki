@@ -13,6 +13,7 @@ Thank you for your interest in contributing to the ABO (Agsoro Bot Orchestrator)
 - [PR Submission Process](#pr-submission-process)
 - [Code Review Guidelines](#code-review-guidelines)
 - [Testing Requirements](#testing-requirements)
+- [Documentation Guidelines](#documentation-guidelines)
 - [Related Documentation](#related-documentation)
 - [Getting Help](#getting-help)
 
@@ -32,7 +33,7 @@ Before you begin, ensure you have the following installed on your development ma
 
 | Tool | Version | Purpose |
 |------|---------|---------|
-| .NET SDK | 8.0 or later | Build and run the application |
+| .NET SDK | 9.0 or later | Build and run the application |
 | Git | Latest stable | Version control |
 | IDE | VS Code, Rider, or Visual Studio | Code editing |
 
@@ -228,6 +229,25 @@ dotnet test Abo.Tests/Abo.Tests.csproj
 ### Directory Structure
 
 To understand the project layout better, see [Directory Structure](./2-Architecture/architecture-directory-structure).
+
+---
+
+## Documentation Guidelines
+
+### Wiki Documentation
+
+When updating the wiki:
+
+1. **Follow the structure** — Place pages in appropriate directories (1-Getting-Started, 2-Architecture, etc.)
+2. **Use consistent formatting** — Include table of contents, headers, and metadata tables
+3. **Target your audience** — Clearly indicate if content is for guests, end users, or developers
+4. **Link related pages** — Use cross-references to help readers navigate
+
+### Code Comments
+
+- Use XML documentation for public APIs
+- Add inline comments for complex logic
+- Update comments when modifying code
 
 ---
 
