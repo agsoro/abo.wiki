@@ -10,6 +10,11 @@ Each role specifies:
 
 ---
 
+## Table of Contents
+
+- [All Roles](#all-roles)
+- [Summary Table](#summary-table)
+
 ## All Roles
 
 ### `Role_Productmanager` — Product Manager
@@ -89,4 +94,14 @@ Each role specifies:
 
 *Authoritative source: `Abo.Core/Core/AvailableRoles.cs`*
 
-*See also: [Agents Overview](agents-overview) | [Workflows Overview](../7-Workflows/workflows-overview) | [Tools – PMO Tools](../4-Tools/tools-pmo) | [Connector Tools](../4-Tools/tools-connector)*
+---
+
+*See also: [Agents Overview](./agents-overview) | [Workflows Overview](../7-Workflows/workflows-overview) | [Tools – PMO Tools](../4-Tools/tools-pmo) | [Connector Tools](../4-Tools/tools-connector)*
+
+---
+
+| Property | Value |
+|---|---|
+| Last Updated | 2025-01-27 |
+| Audience | Developers |
+| Maintained By | Architecture Team |
