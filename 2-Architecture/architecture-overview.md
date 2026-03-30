@@ -4,6 +4,15 @@ The Agsoro Bot Orchestrator (ABO) is built on a **Controller-Worker** loop that 
 
 ---
 
+## Table of Contents
+
+- [The Agent Loop](#the-agent-loop)
+- [Lightweight Architecture (vs. MCP)](#lightweight-architecture-vs-mcp)
+- [Data Privacy](#data-privacy)
+- [Sentinel-Based Loop Termination](#sentinel-based-loop-termination)
+- [Issue and Project Management](#issue-and-project-management)
+- [External Integration Pattern](#external-integration-pattern)
+
 ## The Agent Loop
 
 The core orchestration loop ensures that the AI never has direct, uncontrolled access to internal data. All actions are mediated by the C# orchestrator:
@@ -68,4 +77,12 @@ This pattern prevents LLM tools from being bloated with authentication and HTTP 
 
 ---
 
-*See also: [Connectors](architecture-connectors) | [Runtime Data](architecture-runtime-data) | [Web API](architecture-web-api) | [Directory Structure](architecture-directory-structure)*
+*See also: [Connectors](./architecture-connectors) | [Runtime Data](./architecture-runtime-data) | [Web API](./architecture-web-api) | [Directory Structure](./architecture-directory-structure)*
+
+---
+
+| Property | Value |
+|---|---|
+| Last Updated | 2025-01-27 |
+| Audience | Developers |
+| Maintained By | Architecture Team |
