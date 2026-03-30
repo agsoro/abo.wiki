@@ -4,6 +4,14 @@ The `/Data/` directory (located under `bin/{config}/net9.0/Data/` at runtime) co
 
 ---
 
+## Table of Contents
+
+- [Directory Structure](#directory-structure)
+- [Key Data Files](#key-data-files)
+- [environments.json Example](#environmentsjson-example)
+- [LLM Traffic Log](#llm-traffic-log)
+- [TrafficLoggerService](#trafficloggerservice)
+
 ## Directory Structure
 
 ```
@@ -12,7 +20,7 @@ The `/Data/` directory (located under `bin/{config}/net9.0/Data/` at runtime) co
     environments.json       - Configured connector environments (name → dir, issue tracker, wiki)
   /Roles/
     (role definitions if overridden)
-  users.json                - All users (Mattermost ID, username, roles)
+  users.json                - All users (Mattermost ID, username, roles array)
   llm_traffic.jsonl         - LLM requests/responses log (JSONL format)
   llm_consumption.jsonl     - LLM token/cost tracking per agent run (JSONL format)
 ```
@@ -92,4 +100,12 @@ The `TrafficLoggerService` centralizes and standardizes LLM logging:
 
 ---
 
-*See also: [Environments Configuration](../5-Configuration/configuration-environments) | [Web API](architecture-web-api)*
+*See also: [Environments Configuration](../5-Configuration/configuration-environments) | [Web API](./architecture-web-api)*
+
+---
+
+| Property | Value |
+|---|---|
+| Last Updated | 2025-01-27 |
+| Audience | Developers |
+| Maintained By | Architecture Team |
