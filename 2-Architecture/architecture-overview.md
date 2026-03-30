@@ -12,6 +12,7 @@ The Agsoro Bot Orchestrator (ABO) is built on a **Controller-Worker** loop that 
 - [Sentinel-Based Loop Termination](#sentinel-based-loop-termination)
 - [Issue and Project Management](#issue-and-project-management)
 - [External Integration Pattern](#external-integration-pattern)
+- [Authentication Architecture](#authentication-architecture)
 
 ## The Agent Loop
 
@@ -74,6 +75,18 @@ When ABO interacts with external services (e.g., XpectoLive or Mattermost), HTTP
 - **`/Tools/{Domain}`**: Lightweight C# plugins implementing `IAboTool`. These receive LLM arguments as JSON, request the needed client via DI, and convert responses into plain text for the LLM.
 
 This pattern prevents LLM tools from being bloated with authentication and HTTP retry logic.
+
+---
+
+## Authentication Architecture
+
+ABO implements a comprehensive authentication system with session-based token authentication and secure credential management:
+
+- **[Authentication Overview](./abo-authentication-architecture)** - Core AuthService vs API authentication, CEO initialization flow
+- **[AuthService Architecture](./authservice-architecture)** - Core authentication infrastructure, models, and services
+- **[Auth API Architecture](./auth-api-architecture)** - API endpoints, DTOs, and configuration
+- **[Auth API Endpoints (Issue #410)](./auth-api-endpoints-issue-410)** - Implementation details and sub-issues
+- **[HTTP Context Authentication Extension](./abo-pm-http-context-authentication-extension)** - HttpContext extension for Bearer token validation
 
 ---
 
