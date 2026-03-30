@@ -46,6 +46,7 @@ Release +1 (Stabilization & Documentation)
 |------|:--------:|
 | Troubleshooting documentation expansion | ✅ Complete |
 | Error message improvements | ✅ Complete |
+| Wiki restructuring and consolidation | ✅ Complete |
 | Integration test coverage | 🔄 In Progress |
 | Connector tool simplification | 🔄 In Progress |
 
@@ -84,6 +85,7 @@ Stabilization, documentation expansion, and addressing known pain points from th
 |------|-------------|:--------:|
 | 📚 Troubleshooting Documentation | Expand troubleshooting with documented solutions | ✅ 100% |
 | 💬 Improved Error Messages | Add actionable context to error messages | ✅ 100% |
+| 📖 Wiki Restructuring | Consolidate and reorganize documentation | ✅ 100% |
 
 ### 🟠 Medium Priority
 
