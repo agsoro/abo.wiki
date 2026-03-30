@@ -2,6 +2,20 @@
 
 Thank you for your interest in contributing to the ABO (Agsoro Bot Orchestrator) project! This document provides guidelines and instructions for developers who want to contribute to the project.
 
+---
+
+## Table of Contents
+
+- [Introduction](#introduction)
+- [Development Environment Setup](#development-environment-setup)
+- [Coding Standards](#coding-standards)
+- [Branch Naming Conventions](#branch-naming-conventions)
+- [PR Submission Process](#pr-submission-process)
+- [Code Review Guidelines](#code-review-guidelines)
+- [Testing Requirements](#testing-requirements)
+- [Related Documentation](#related-documentation)
+- [Getting Help](#getting-help)
+
 ## Introduction
 
 Welcome to the ABO contributor community! Your contributions are essential to making this lightweight, privacy-first AI orchestration platform better for everyone. Whether you're fixing bugs, adding new features, improving documentation, or suggesting ideas, every contribution helps grow and improve the project.
@@ -56,7 +70,7 @@ Follow these steps to set up your local development environment:
    dotnet test Abo.sln
    ```
 
-> **Note:** For detailed environment configuration, see the [Architecture Overview](2-Architecture/architecture-overview).
+> **Note:** For detailed environment configuration, see the [Architecture Overview](./2-Architecture/architecture-overview).
 
 ---
 
@@ -209,20 +223,20 @@ Run specific test projects:
 dotnet test Abo.Tests/Abo.Tests.csproj
 ```
 
-> **Note:** For detailed testing information, see [Testing Overview](1-Getting-Started/testing-overview).
+> **Note:** For detailed testing information, see [Testing Overview](./1-Getting-Started/testing-overview).
 
 ### Directory Structure
 
-To understand the project layout better, see [Directory Structure](2-Architecture/architecture-directory-structure).
+To understand the project layout better, see [Directory Structure](./2-Architecture/architecture-directory-structure).
 
 ---
 
 ## Related Documentation
 
-- [Architecture Overview](2-Architecture/architecture-overview) — Agent loop, connectors, runtime data, web API
-- [Directory Structure](2-Architecture/architecture-directory-structure) — Project structure and organization
-- [Testing Overview](1-Getting-Started/testing-overview) — Testing strategies and tools
-- [Changelog](changelog) — Release history and notable changes
+- [Architecture Overview](./2-Architecture/architecture-overview) — Agent loop, connectors, runtime data, web API
+- [Directory Structure](./2-Architecture/architecture-directory-structure) — Project structure and organization
+- [Testing Overview](./1-Getting-Started/testing-overview) — Testing strategies and tools
+- [Changelog](./changelog) — Release history and notable changes
 
 ---
 
@@ -239,3 +253,11 @@ If you have questions or need assistance:
 **Last Updated:** January 2025  
 **Audience:** Developers  
 **Maintained By:** ABO Contributors
+
+---
+
+| Property | Value |
+|---|---|
+| Last Updated | 2025-01-27 |
+| Audience | Developers |
+| Maintained By | ABO Contributors |
