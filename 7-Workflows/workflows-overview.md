@@ -4,6 +4,19 @@ ABO uses a code-based workflow engine (`WorkflowEngine.cs`) to route issues thro
 
 ---
 
+## Table of Contents
+
+- [Workflow Phases](#workflow-phases)
+- [Triage Flow](#triage-flow)
+- [Release Planning Flow](#release-planning-flow)
+- [Plan Flow](#plan-flow)
+- [Dev Flow](#dev-flow)
+- [QA Flow](#qa-flow)
+- [Release Flow](#release-flow)
+- [Special States](#special-states)
+- [Issue Priority Queue](#issue-priority-queue)
+- [Release Completion Alert](#release-completion-alert)
+
 ## Workflow Phases
 
 | # | Phase | Role | Start State | Description |
@@ -123,3 +136,11 @@ When all `release-current` issues transition to `done`, the system automatically
 ---
 
 *See also: [Roles Reference](../3-Agents/roles-reference) | [ManagerAgent](../3-Agents/agents-manager-agent) | [SpecialistAgent](../3-Agents/agents-specialist-agent)*
+
+---
+
+| Property | Value |
+|---|---|
+| Last Updated | 2025-01-27 |
+| Audience | Developers |
+| Maintained By | Architecture Team |
