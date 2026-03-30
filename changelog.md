@@ -31,13 +31,14 @@
 #### Added
 
 - **Troubleshooting documentation** — Expanded common issues section with documented solutions for startup and configuration problems
-- **Wiki documentation restructure** — Unified documentation wiki with improved navigation structure
+- **Wiki documentation restructure** — Unified documentation wiki with improved navigation structure and audience-based organization
+- **Configuration validation** — Improved startup validation messages with actionable guidance
 
 #### Changed
 
-- **Configuration validation** — Improved startup validation messages
-- **Documentation structure** — Reorganized wiki sections for better discoverability
 - **Error messages** — More actionable guidance in error responses
+- **Documentation structure** — Reorganized wiki sections for better discoverability
+- **Home page navigation** — Clearer separation for guests, end users, and developers
 
 #### Fixed
 
