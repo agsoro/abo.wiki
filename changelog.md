@@ -4,6 +4,14 @@
 
 ---
 
+## Table of Contents
+
+- [Version History](#version-history)
+- [Release Notes](#release-notes)
+- [Versioning Policy](#versioning-policy)
+- [Cross-References](#cross-references)
+- [Adding Release Notes](#adding-release-notes)
+
 ## Version History
 
 | Version | Date | Status | Notes |
@@ -98,10 +106,10 @@ The ABO project follows [Semantic Versioning](https://semver.org/) (SemVer):
 
 | Topic | Description |
 |-------|-------------|
-| [Architecture Overview](2-Architecture/architecture-overview) | Agent loop, connectors, and technical context |
-| [Directory Structure](2-Architecture/architecture-directory-structure) | Code organization and project layout |
-| [Contributing](contributing) | Developer contribution guidelines |
-| [Quickstart](quickstart) | Getting started guide |
+| [Architecture Overview](./2-Architecture/architecture-overview) | Agent loop, connectors, and technical context |
+| [Directory Structure](./2-Architecture/architecture-directory-structure) | Code organization and project layout |
+| [Contributing](./contributing) | Developer contribution guidelines |
+| [Quickstart](./quickstart) | Getting started guide |
 
 ---
 
@@ -120,6 +128,6 @@ When preparing a new release, update this page with:
 
 | Property | Value |
 |---|---|
-| Last Updated | 2025-01-20 |
-| Audience | All (developers and end users) |
-| Maintained By | Release team |
+| Last Updated | 2025-01-27 |
+| Audience | All |
+| Maintained By | Release Team |
