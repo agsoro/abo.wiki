@@ -6,6 +6,15 @@ Connector tools are automatically mounted during `SpecialistAgent.InitializeWork
 
 ---
 
+## Table of Contents
+
+- [Lifecycle Tools](#lifecycle-tools)
+- [Filesystem Tools](#filesystem-tools)
+- [Shell Tools](#shell-tools)
+- [HTTP Tool](#http-tool)
+- [Issue Tracker Tools](#issue-tracker-tools)
+- [Wiki Tools](#wiki-tools)
+
 ## Lifecycle Tools
 
 These are always available to `SpecialistAgent` regardless of role.
@@ -95,4 +104,12 @@ These are always available to `SpecialistAgent` regardless of role.
 
 ---
 
-*See also: [Tools Overview](tools-overview) | [PMO Tools](tools-pmo) | [SpecialistAgent](../3-Agents/agents-specialist-agent) | [Roles Reference](../3-Agents/roles-reference) | [Connectors](../2-Architecture/architecture-connectors)*
+*See also: [Tools Overview](./tools-overview) | [PMO Tools](./tools-pmo) | [SpecialistAgent](../3-Agents/agents-specialist-agent) | [Roles Reference](../3-Agents/roles-reference) | [Connectors](../2-Architecture/architecture-connectors)*
+
+---
+
+| Property | Value |
+|---|---|
+| Last Updated | 2025-01-27 |
+| Audience | Developers |
+| Maintained By | Architecture Team |
