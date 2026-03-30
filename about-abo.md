@@ -141,6 +141,10 @@ From creating issues to updating workflow states, ABO automates repetitive PM ta
 
 ---
 
+*See also: [Quickstart](./quickstart) | [Installation](1-Getting-Started/setup-linux)*
+
+---
+
 | Property | Value |
 |---|---|
 | Last Updated | 2025-01-27 |
