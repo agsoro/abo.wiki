@@ -4,6 +4,12 @@ ABO interacts with multiple internal and external systems (e.g., XpectoLive Back
 
 ---
 
+## Table of Contents
+
+- [Where Are Secrets Stored?](#where-are-secrets-stored)
+- [Global Integration Secrets](#global-integration-secrets)
+- [Using APIs in Tools via Dependency Injection](#using-apis-in-tools-via-dependency-injection)
+
 ## Where Are Secrets Stored?
 
 Secrets should **never** be stored in plain text in `appsettings.json` or checked into version control.
@@ -84,4 +90,12 @@ Named `HttpClient` instances (e.g., `"XpectoLiveClient"`, `"MattermostClient"`) 
 
 ---
 
-*See also: [appsettings Configuration](configuration-appsettings) | [Environments Configuration](configuration-environments) | [Services – Integrations](../6-Services/services-integrations)*
+*See also: [appsettings Configuration](./configuration-appsettings) | [Environments Configuration](./configuration-environments) | [Services – Integrations](../6-Services/services-integrations)*
+
+---
+
+| Property | Value |
+|---|---|
+| Last Updated | 2025-01-27 |
+| Audience | Developers |
+| Maintained By | Architecture Team |
