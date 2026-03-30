@@ -54,6 +54,7 @@ Want to extend or integrate ABO? Start here:
 | Page | Purpose | Target Audience |
 |------|---------|-----------------|
 | **[Architecture](./2-Architecture/architecture-overview)** | Agent loop, connectors, runtime data | Developers |
+| **[Authentication Architecture](./2-Architecture/abo-authentication-architecture)** | Auth system, CEO initialization | Developers |
 | **[Agents](./3-Agents/agents-overview)** | ManagerAgent, SpecialistAgent | Developers |
 | **[Tools](./4-Tools/tools-overview)** | IAboTool pattern, all tools | Developers |
 | **[Services](./6-Services/services-background)** | Background services, integrations | Developers |
@@ -89,7 +90,7 @@ Want to extend or integrate ABO? Start here:
 | Section | Pages |
 |---------|-------|
 | Getting Started | [Home](./1-Getting-Started/Home), [Quickstart](./1-Getting-Started/quickstart), [Installation](./1-Getting-Started/setup-linux), [Testing](./1-Getting-Started/testing-overview) |
-| Architecture | [Overview](./2-Architecture/architecture-overview), [Connectors](./2-Architecture/architecture-connectors), [Agents](./3-Agents/agents-overview), [Tools](./4-Tools/tools-overview) |
+| Architecture | [Overview](./2-Architecture/architecture-overview), [Authentication](./2-Architecture/abo-authentication-architecture), [Connectors](./2-Architecture/architecture-connectors), [Agents](./3-Agents/agents-overview), [Tools](./4-Tools/tools-overview) |
 | Configuration & Usage | [Configuration](./5-Configuration/configuration-appsettings), [Environments](./5-Configuration/configuration-environments), [Secrets](./5-Configuration/configuration-secrets), [Workflows](./7-Workflows/workflows-overview) |
 | Support | [Troubleshooting](./8-Troubleshooting/Home), [Roadmap](./roadmap) |
 
