@@ -4,6 +4,15 @@ The `ManagerAgent` is the Project Lead. It oversees running issues and delegates
 
 ---
 
+## Table of Contents
+
+- [Properties](#properties)
+- [Tools](#tools)
+- [Workflow](#workflow)
+- [delegate_task Internals](#delegate_task-internals)
+- [Delegation Session Tracking](#delegation-session-tracking)
+- [Related Documentation](#related-documentation)
+
 ## Properties
 
 | Property | Value |
@@ -98,3 +107,15 @@ When `delegate_task` is called, ManagerAgent creates a sub-session for the Speci
 - [Agents Overview](agents-overview) — AgentSupervisor, IAgent, agent selection
 - [Roles Reference](roles-reference) — Per-role tool lists and system prompts
 - [Workflows Overview](../7-Workflows/workflows-overview) — Workflow phases and transitions
+
+---
+
+*See also: [SpecialistAgent](./agents-specialist-agent) | [Workflows Overview](../7-Workflows/workflows-overview)*
+
+---
+
+| Property | Value |
+|---|---|
+| Last Updated | 2025-01-27 |
+| Audience | Developers |
+| Maintained By | Architecture Team |
