@@ -36,7 +36,7 @@ The `/Data/` directory (located under `bin/{config}/net9.0/Data/` at runtime) co
 | `environments.json` | Maps environment names (e.g., `abo`) to local directory paths, issue tracker configs, and wiki configs. Used by the connector for path resolution. |
 | `users.json` | Persisted user data: Mattermost ID, username, roles array. |
 | `llm_traffic.jsonl` | Debug log: every AI API request and response is logged as a JSON line. Useful for error analysis. Can grow large under heavy usage. |
-| `llm_consumption.jsonl` | Token and cost tracking per agent run (prompt tokens, completion tokens, total tokens, cost in USD, session ID). |
+| `llm_consumption.jsonl` | Token and cost tracking per agent run (prompt tokens, completion tokens, total tokens, cost in USD). |
 
 ---
 
