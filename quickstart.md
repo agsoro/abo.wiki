@@ -2,9 +2,19 @@
 
 Get up and running with **ABO (Agsoro Bot Orchestrator)** in under 10 minutes. This guide walks you through the essential setup steps to start automating your issue management workflows.
 
-> **Last updated:** January 2025 | **Version:** `v1.2`
-
 ---
+
+## Table of Contents
+
+- [Prerequisites](#prerequisites)
+- [Step 1: Installation](#step-1-installation)
+- [Step 2: Configuration](#step-2-configuration)
+- [Step 3: First Run](#step-3-first-run)
+- [Step 4: Basic Operations](#step-4-basic-operations)
+- [Step 5: Verify Setup](#step-5-verify-setup)
+- [Troubleshooting](#troubleshooting)
+- [Next Steps](#next-steps)
+- [What's New in v1.2](#whats-new-in-v12)
 
 ## Prerequisites
 
@@ -106,7 +116,7 @@ dotnet user-secrets set "Integrations:GitHub:Token" "your-github-token" --projec
 dotnet user-secrets set "Integrations:Mattermost:BotToken" "your-bot-token" --project Abo.Pm
 ```
 
-> 🔧 **Tip:** See [Configuration – Secrets](5-Configuration/configuration-secrets) for detailed secret management options.
+> 🔧 **Tip:** See [Configuration – Secrets](./5-Configuration/configuration-secrets) for detailed secret management options.
 
 ---
 
@@ -204,7 +214,7 @@ Expected: `200 OK` with wiki connectivity confirmed.
 | Tests failing | Run `dotnet restore` before `dotnet build` |
 | Port already in use | Change port in `appsettings.json` or stop conflicting service |
 
-> 🔧 **Tip:** For detailed troubleshooting, see [Troubleshooting](8-Troubleshooting/Home).
+> 🔧 **Tip:** For detailed troubleshooting, see [Troubleshooting](./8-Troubleshooting/Home).
 
 ---
 
@@ -212,11 +222,11 @@ Expected: `200 OK` with wiki connectivity confirmed.
 
 Now that ABO is running, explore these resources:
 
-- 📖 **[Linux Setup Guide](1-Getting-Started/setup-linux)** — Full production setup instructions for Ubuntu/Debian
-- 🏗️ **[Architecture Overview](2-Architecture/architecture-overview)** — Understand the agent system and data flow
-- 🔧 **[Configuration Guide](5-Configuration/configuration-appsettings)** — Advanced configuration options
-- 🤖 **[Agent System](3-Agents/agents-overview)** — Learn about ManagerAgent and SpecialistAgent
-- 💬 **[Mattermost Integration](6-Services/services-integrations)** — Connect to your team chat
+- 📖 **[Linux Setup Guide](./1-Getting-Started/setup-linux)** — Full production setup instructions for Ubuntu/Debian
+- 🏗️ **[Architecture Overview](./2-Architecture/architecture-overview)** — Understand the agent system and data flow
+- 🔧 **[Configuration Guide](./5-Configuration/configuration-appsettings)** — Advanced configuration options
+- 🤖 **[Agent System](./3-Agents/agents-overview)** — Learn about ManagerAgent and SpecialistAgent
+- 💬 **[Mattermost Integration](./6-Services/services-integrations)** — Connect to your team chat
 - 📋 **[Usage Guide](usage-guide)** — Common workflows and operations
 
 ---
@@ -230,3 +240,11 @@ This release includes:
 - Integration test coverage improvements
 
 *Need help? Open an issue on [GitHub](https://github.com/agsoro/abo/issues) or contact the maintainers.*
+
+---
+
+| Property | Value |
+|---|---|
+| Last Updated | 2025-01-27 |
+| Audience | End Users |
+| Maintained By | Documentation Team |
