@@ -4,6 +4,11 @@ ABO exposes a minimal REST API (ASP.NET Core Minimal APIs) and a static Web UI.
 
 ---
 
+## Table of Contents
+
+- [Endpoints](#endpoints)
+- [Static Web UI](#static-web-ui)
+
 ## Endpoints
 
 ### `GET /api/status`
@@ -234,4 +239,12 @@ ABO serves static files from `wwwroot/`:
 
 ---
 
-*See also: [Architecture Overview](architecture-overview) | [Services](../6-Services/services-background)*
+*See also: [Architecture Overview](./architecture-overview) | [Services](../6-Services/services-background)*
+
+---
+
+| Property | Value |
+|---|---|
+| Last Updated | 2025-01-27 |
+| Audience | Developers |
+| Maintained By | Architecture Team |
