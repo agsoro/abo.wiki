@@ -86,7 +86,7 @@ ABO implements a comprehensive authentication system with session-based token au
 - **[AuthService Architecture](./authservice-architecture)** - Core authentication infrastructure, models, and services
 - **[Auth API Architecture](./auth-api-architecture)** - API endpoints, DTOs, and configuration
 - **[Auth API Endpoints (Issue #410)](./auth-api-endpoints-issue-410)** - Implementation details and sub-issues
-- **[HTTP Context Authentication Extension](./abo-pm-http-context-authentication-extension)** - HttpContext extension for Bearer token validation
+- **[HTTP Context Authentication Extension](./architecture-httpcontext-authentication-extension)** - HttpContext extension for Bearer token validation
 
 ---
 
