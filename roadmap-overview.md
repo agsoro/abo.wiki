@@ -1,9 +1,12 @@
-# Roadmap
+# Archived
 
-This directory contains roadmap documentation for the ABO project.
+> ⚠️ **This page has been archived.** The content has been consolidated into the main [Roadmap](./roadmap) page.
 
-## Contents
+This page was an overview/index for roadmap documentation. Please refer to the consolidated roadmap for the most up-to-date information.
 
-- [Future Roadmap](./roadmap-future.md) - Strategic direction and planned features
+**Redirect:** [Go to consolidated Roadmap](./roadmap)
 
-For questions or suggestions about the roadmap, please open a GitHub issue with the `roadmap` label.
+---
+
+*Archived on: 2025-01-27*  
+*Consolidated into: roadmap.md*
