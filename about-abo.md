@@ -6,6 +6,15 @@ ABO combines the power of multi-agent AI with a privacy-first design philosophy.
 
 ---
 
+## Table of Contents
+
+- [Overview](#overview)
+- [Security Model](#security-model)
+- [Key Features](#key-features)
+- [Architecture at a Glance](#architecture-at-a-glance)
+- [Learn More](#learn-more)
+- [Related Pages](#related-pages)
+
 ## Overview
 
 ### What is ABO?
@@ -134,5 +143,6 @@ From creating issues to updating workflow states, ABO automates repetitive PM ta
 
 | Property | Value |
 |---|---|
-| Last Updated | 2025-01-20 |
-| Audience | Guests |
+| Last Updated | 2025-01-27 |
+| Audience | All |
+| Maintained By | Architecture Team |
