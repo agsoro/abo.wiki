@@ -1,3 +1,16 @@
-> **Moved to:** [releasenotes-v1-4.md](./releasenotes-v1-4)
+# Release Notes v1.4
 
-This file has been replaced with the correctly named release notes document.
+> **Note:** This page has been replaced. Please use the correctly named document instead.
+
+---
+
+## Redirect
+
+Please use: [releasenotes-v1-4.md](./releasenotes-v1-4.md)
+
+---
+
+| Property | Value |
+|---|---|
+| Audience | All Users |
+| Maintained By | Release Team |
