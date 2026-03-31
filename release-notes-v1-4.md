@@ -5,16 +5,6 @@
 
 ---
 
-## Table of Contents
-
-- [New Features](#new-features)
-- [Configuration Changes](#configuration-changes)
-- [Architecture Updates](#architecture-updates)
-- [How to Run](#how-to-run)
-- [Migration Notes](#migration-notes)
-
----
-
 ## New Features
 
 ### Specialist Consultation System
@@ -152,11 +142,8 @@
 ### Running with Consultation Enabled
 
 1. **Update configuration** — Add consultation settings to `appsettings.json`
-
 2. **Configure capable model** — Set `Config:CapableModelName` to a model from a different vendor than your primary model
-
 3. **Start the application** — The consultation system activates automatically
-
 4. **Monitor consultations** — Check logs for consultation triggers and completions
 
 ### Triggering a Consultation Manually
