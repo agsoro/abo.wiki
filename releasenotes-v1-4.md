@@ -1,4 +1,4 @@
-# v1.4 (2025-02-10)
+# v1.4 (2025-02-15)
 
 **Status:** latest
 
@@ -8,11 +8,30 @@
   - `ConsultantAgent` — Advisory agent with no tools, runs on different LLM than caller
   - `ConsultSpecialistTool` — Tool for requesting specialist consultation
   - `ConsultationService` — Orchestration service for consultation loops
-  - `ConsultationModels` — Data models for structured consultation requests/responses
-  - `ConsultationTrigger` — Automatic threshold evaluation system
+  - `ConsultationModels` — Data models for structured consultation requests and responses
+  - `ConsultationTrigger` — Automatic threshold evaluation system for proactive nudging
 
 #### Configuration
 
-- `Config:NudgeSpecialistThreshold` (default: 50) — Loop count threshold for nudge
-- `Config:CapableModelName` — Different LLM for consultant
-- `Consultation:Triggers` — MessageCount, Cost, LoopPercentage thresholds
+- `Config:NudgeSpecialistThreshold` (default: 50) — Loop count threshold for triggering specialist consultation nudge
+- `Config:CapableModelName` — Different LLM model name for consultant (provides perspective diversity)
+- `Consultation:Triggers` — Configurable threshold settings for automatic consultation suggestions
+  - `MessageCount` — Message count threshold
+  - `Cost` — Cost percentage threshold
+  - `LoopPercentage` — Loop percentage threshold
+  - `WarningPercentage` — Warning level threshold (80%)
+  - `MaxLoops` — Maximum allowed loops
+
+#### Key Features
+
+- **Automatic nudging** — Agents prompted to use consultation when conversations exceed threshold
+- **Different LLM selection** — Consultant runs on different vendor than caller for perspective diversity
+- **Clear termination signals** — `[CONSULTATION_COMPLETE]`, `[NEEDS_MORE_INFO]`, `[CONCLUSION]`
+- **Divide-and-conquer trust model** — Caller trusts specialist results without re-validation
+
+---
+
+| Property | Value |
+|---|---|
+| Audience | All |
+| Maintained By | Release Team |
