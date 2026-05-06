@@ -19,7 +19,7 @@ ABO combines the power of multi-agent AI with a privacy-first design philosophy.
 
 ### What is ABO?
 
-ABO is a self-hosted AI orchestration platform that automates issue management and project workflows using specialized AI agents. Instead of relying on external cloud services for every task, ABO runs locally and connects to your existing tools — wiki, issue tracker, and team communication.
+ABO is a AI orchestration platform that automates issue management and project workflows using specialized AI agents. Instead of relying on external cloud services for every task, ABO runs locally and connects to your existing tools — wiki, issue tracker, and team communication.
 
 ### Key Value Proposition
 
